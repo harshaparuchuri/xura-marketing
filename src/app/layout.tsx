@@ -13,6 +13,7 @@ import { GoogleAnalytics } from "@/components/common/google-analytics";
 import { AdaptiveGrid } from "@/components/common/grid";
 import { ReducedMotion } from "@/components/common/reduced-motion";
 import { AiHelpAgent } from "@/components/graphics/ai-help-agent";
+import { MobileDeckPrompt } from "@/components/common/mobile-deck-prompt";
 import { CookieBanner } from "@/components/common/cookie-banner";
 import { SkipLink } from "@/components/common/skip-link";
 import { ScrollLayout } from "@/layouts/scroll-layout";
@@ -63,6 +64,7 @@ export default function RootLayout({
           <ReducedMotion />
           {children}
           <AiHelpAgent />
+          <MobileDeckPrompt />
           <CookieBanner />
           <AnalyticsEvents />
         </ScrollLayout>

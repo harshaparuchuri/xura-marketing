@@ -17,8 +17,10 @@ import { siteConfig } from "@/lib/site";
  * away and closes the panel. The last email used is prefilled next time
  * (localStorage, best-effort).
  *
+ * `variant="sheet"` renders the same form as a bottom sheet for phones.
+ *
  * Accessible dialog: focus moves to the email field on open and back to the
- * orb on close; Escape and an outside click close it. Spring-animated.
+ * trigger on close; Escape and an outside click close it. Spring-animated.
  */
 
 const STORAGE_KEY = "xura-deck-email";
@@ -56,11 +58,15 @@ export const OrbMenu = ({
   open,
   onClose,
   returnFocus,
+  variant = "panel",
 }: {
   open: boolean;
   onClose: () => void;
   returnFocus: () => void;
+  /** `panel` floats above the orb (desktop); `sheet` slides up from the bottom (phones, `MobileDeckPrompt`). */
+  variant?: "panel" | "sheet";
 }) => {
+  const sheet = variant === "sheet";
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -102,7 +108,7 @@ export const OrbMenu = ({
       const target = e.target as Node;
       if (
         panelRef.current?.contains(target) ||
-        (target as Element).closest?.("[data-orb-trigger]")
+        (target as Element).closest?.("[data-orb-trigger], [data-deck-trigger]")
       )
         return;
       onClose();
@@ -153,10 +159,16 @@ export const OrbMenu = ({
   };
 
   const transitions = useTransition(open, {
-    from: { opacity: 0, y: 12, scale: 0.97 },
+    from: sheet
+      ? { opacity: 1, y: 640, scale: 1 }
+      : { opacity: 0, y: 12, scale: 0.97 },
     enter: { opacity: 1, y: 0, scale: 1 },
-    leave: { opacity: 0, y: 8, scale: 0.98 },
-    config: { tension: 320, friction: 28 },
+    leave: sheet
+      ? { opacity: 1, y: 640, scale: 1 }
+      : { opacity: 0, y: 8, scale: 0.98 },
+    config: sheet
+      ? { tension: 260, friction: 30 }
+      : { tension: 320, friction: 28 },
   });
 
   return transitions(
@@ -165,9 +177,13 @@ export const OrbMenu = ({
         <animated.div
           ref={panelRef}
           role="dialog"
-          aria-modal="false"
+          aria-modal={sheet}
           aria-labelledby={titleId}
-          className="pointer-events-auto absolute bottom-[5.75rem] right-0 w-[22rem] origin-bottom-right overflow-hidden rounded-3xl border border-line bg-background text-foreground shadow-product"
+          className={
+            sheet
+              ? "pointer-events-auto fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto overflow-x-hidden rounded-t-3xl border-t border-line bg-background pb-[env(safe-area-inset-bottom)] text-foreground shadow-product"
+              : "pointer-events-auto absolute bottom-[5.75rem] right-0 w-[22rem] origin-bottom-right overflow-hidden rounded-3xl border border-line bg-background text-foreground shadow-product"
+          }
           style={{
             opacity: style.opacity,
             transform: style.y.to(
@@ -253,7 +269,10 @@ export const OrbMenu = ({
           <form onSubmit={submit} noValidate className="p-5">
             <ul className="space-y-1.5">
               {DECK_FORM.inside.map((t) => (
-                <li key={t} className="flex items-start gap-2 text-xs leading-4">
+                <li
+                  key={t}
+                  className="flex items-start gap-2 text-xs leading-4"
+                >
                   <span
                     aria-hidden
                     className="flex size-4 shrink-0 items-center justify-center rounded-full bg-line-soft text-[0.5625rem]"

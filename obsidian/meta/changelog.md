@@ -10,6 +10,11 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-01 — Deck prompt on phones (bar + bottom sheet)
+- New `common/mobile-deck-prompt.tsx` → `MobileDeckPrompt` (in the root layout, `md:hidden`). After 20 s a slim dark bar slides up from the bottom ("Get Xura capabilities deck · 22 slides · PDF", ✕). Tapping it opens the same form as a bottom sheet (`OrbMenu variant="sheet"`) over a dimmed page; submitting downloads the PDF. Not a full-screen pop-up, to avoid Google's mobile intrusive-interstitial penalty.
+- The 20 s timer moved into `hooks/use-deck-auto-open.ts` (`useDeckAutoOpen(media, onFire)`, `markDeckPromptDone()`), shared by the desktop orb and the phone bar; each owns its media query so only one fires. Same rules: once per visit, counts across pages, skipped on /trial and /privacy and for visitors who have the deck. New: waits while the cookie banner is on screen (re-checks every 3 s). GA event `deck_bar_shown`.
+- There is no floating WhatsApp button on phones; the old orb comment saying so was out of date and is fixed.
+
 ## 2026-12-01 — Deck form: shorter cover, simpler labels
 - Owner: cover band cut from h-44 to h-28 with smaller slide thumbnails; Xura mark and "Free download" removed; title "Get Xura capabilities deck". Close button on a dark disc so it stays visible over the slides.
 - Labels: "Email ID *" (required), "Name", "Company" — no "optional" hints.
