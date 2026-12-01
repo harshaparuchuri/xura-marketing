@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { hasDeck } from "@/components/common/orb-menu";
 
 /**
- * useDeckAutoOpen — fires `onFire` once per visit, 20 s after the visit
+ * useDeckAutoOpen — fires `onFire` once per visit, 7 s after the visit
  * started (start time in sessionStorage, so the count carries across pages).
  * Shared by the desktop orb (`AiHelpAgent`) and the phone bar
  * (`MobileDeckPrompt`); each passes the media query it owns, so only one of
@@ -15,7 +15,7 @@ import { hasDeck } from "@/components/common/orb-menu";
  * (`markDeckPromptDone`). Waits while the cookie banner is on screen.
  */
 
-const AUTO_OPEN_MS = 20_000;
+const AUTO_OPEN_MS = 7_000;
 const RETRY_MS = 3_000;
 const SKIP = ["/trial", "/privacy"];
 const SESSION_START = "xura-visit-start";

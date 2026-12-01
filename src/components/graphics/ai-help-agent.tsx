@@ -24,7 +24,7 @@ import { trackEvent } from "@/lib/analytics";
  * deck form (email → direct PDF download).
  *
  * Auto-open: `useDeckAutoOpen` opens the deck form by itself once per visit
- * after 20 s on the site (desktop). Phones get `MobileDeckPrompt` instead.
+ * after 7 s on the site (desktop). Phones get `MobileDeckPrompt` instead.
  *
  * Hidden on mobile, where the deck prompt is a bottom bar + sheet.
  */
