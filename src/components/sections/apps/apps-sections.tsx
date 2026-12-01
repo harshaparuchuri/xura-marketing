@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { HazeField } from "@/components/graphics/haze-field";
 import { Reveal, SectionHead } from "@/components/sections/home/reveal";
+import { DevicesSection } from "@/components/sections/shared/devices-section";
 import {
   APPS_ANATOMY,
   APPS_COMPARE,
@@ -142,57 +143,7 @@ export const AppsCompare = () => (
   </section>
 );
 
-/** Desktop and mobile — the Hiring app at laptop size beside its phone view (callers pass ScreenFit-wrapped screens). */
-export const AppsDevices = ({
-  desktop,
-  phone,
-}: {
-  desktop: ReactNode;
-  phone: ReactNode;
-}) => (
-  <section
-    aria-labelledby="apps-mobile-heading"
-    className="relative isolate overflow-hidden border-y border-line bg-line-soft py-24 md:py-32"
-  >
-    <div className="shell">
-      <SectionHead
-        id="apps-mobile-heading"
-        label={APPS_MOBILE.label}
-        heading={APPS_MOBILE.heading}
-        lead={APPS_MOBILE.lead}
-        center
-      />
-      <div className="mt-14 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] [&>*]:min-w-0">
-        <Reveal tag="figure">
-          {desktop}
-          <figcaption className="mt-4 text-center text-sm text-muted">
-            On a laptop
-          </figcaption>
-        </Reveal>
-        <Reveal
-          tag="figure"
-          delay={80}
-          className="mx-auto w-full max-w-[18rem]"
-        >
-          {phone}
-          <figcaption className="mt-4 text-center text-sm text-muted">
-            On a phone
-          </figcaption>
-        </Reveal>
-      </div>
-      <ul className="mx-auto mt-14 grid max-w-[48rem] gap-6 sm:grid-cols-2">
-        {APPS_MOBILE.points.map((p, i) => (
-          <Reveal
-            key={p.title}
-            tag="li"
-            delay={i * 40}
-            className="border-t border-line pt-5"
-          >
-            <h3 className="text-base font-medium">{p.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{p.body}</p>
-          </Reveal>
-        ))}
-      </ul>
-    </div>
-  </section>
+/** Desktop and mobile — the Hiring app at laptop size beside its phone view. */
+export const AppsDevices = ({ desktop, phone }: { desktop: ReactNode; phone: ReactNode }) => (
+  <DevicesSection id="apps-mobile-heading" {...APPS_MOBILE} desktop={desktop} phone={phone} />
 );

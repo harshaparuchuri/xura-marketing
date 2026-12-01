@@ -3,7 +3,9 @@
  * one branching flow. Node kinds match the product's flow graph
  * (Xura-main src/server/flows/flowExecutor.js: trigger, data, agent,
  * condition, approval, action). Static, monochrome, decorative. Below `md`
- * the canvas is replaced by a vertical list of the same steps.
+ * the canvas is replaced by a vertical list of the same steps — unless
+ * `fixed` is set: then it is always the canvas at 50 × 31.25rem (16:10), for
+ * use inside `ScreenFit` (/workflows).
  */
 
 type Kind = "Trigger" | "Data" | "AI step" | "Condition" | "Approval" | "Action";
@@ -37,19 +39,22 @@ const PHONE_ORDER: [string, string?][] = [["t"], ["d"], ["a"], ["c"], ["g", "Cri
 
 const PALETTE: Kind[] = ["Trigger", "Data", "AI step", "Condition", "Approval", "Action"];
 
-export const FlowBuilderPreview = ({ className = "" }: { className?: string }) => (
-  <div aria-hidden className={`overflow-hidden rounded-2xl bg-background text-foreground shadow-product ${className}`}>
+export const FlowBuilderPreview = ({ className = "", fixed = false }: { className?: string; fixed?: boolean }) => (
+  <div
+    aria-hidden
+    className={`overflow-hidden rounded-2xl bg-background text-foreground shadow-product ${fixed ? "h-[31.25rem] w-[50rem]" : ""} ${className}`}
+  >
     {/* Builder bar */}
     <div className="flex items-center gap-3 border-b border-line px-5 py-3 text-sm">
       <span className="text-muted">← Flows /</span>
       <span className="font-semibold">Deviation to CAPA</span>
-      <span className="ml-3 hidden rounded-full bg-line-soft px-2.5 py-0.5 text-xs text-muted sm:inline">Trigger: Deviation raised</span>
+      <span className={`ml-3 rounded-full bg-line-soft px-2.5 py-0.5 text-xs text-muted ${fixed ? "inline" : "hidden sm:inline"}`}>Trigger: Deviation raised</span>
       <span className="ml-auto rounded-full bg-foreground px-3 py-1 text-xs font-medium text-background">▶ Run</span>
     </div>
 
-    <div className="grid grid-cols-[1fr] md:grid-cols-[9rem_1fr]">
+    <div className={`grid ${fixed ? "h-full grid-cols-[9rem_1fr]" : "grid-cols-[1fr] md:grid-cols-[9rem_1fr]"}`}>
       {/* Node palette */}
-      <ul className="hidden space-y-1.5 border-r border-line p-3 md:block">
+      <ul className={`space-y-1.5 border-r border-line p-3 ${fixed ? "block" : "hidden md:block"}`}>
         <li className="px-1 pb-1 text-[0.6875rem] text-muted">Add a step</li>
         {PALETTE.map((k) => (
           <li key={k} className="rounded-lg border border-line px-2.5 py-1.5 text-xs">{k}</li>
@@ -58,7 +63,7 @@ export const FlowBuilderPreview = ({ className = "" }: { className?: string }) =
 
       {/* Canvas */}
       {/* Phones: the same flow as a vertical list of steps (the canvas needs width). */}
-      <ol className="space-y-2 p-4 md:hidden">
+      <ol className={`space-y-2 p-4 ${fixed ? "hidden" : "md:hidden"}`}>
         {PHONE_ORDER.map(([id, branch]) => {
           const n = byId(id);
           return (
@@ -74,9 +79,9 @@ export const FlowBuilderPreview = ({ className = "" }: { className?: string }) =
         })}
       </ol>
 
-      <div className="hidden overflow-x-auto md:block">
+      <div className={fixed ? "flex items-center" : "hidden overflow-x-auto md:block"}>
         <div
-          className="relative aspect-[16/9] min-w-[46rem]"
+          className={fixed ? "relative aspect-[16/9] w-full" : "relative aspect-[16/9] min-w-[46rem]"}
           style={{
             backgroundImage: "radial-gradient(var(--line) 1px, transparent 1px)",
             backgroundSize: "1.1rem 1.1rem",
@@ -112,7 +117,7 @@ export const FlowBuilderPreview = ({ className = "" }: { className?: string }) =
             return (
               <span
                 key={`${from}-${to}-label`}
-                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-line bg-background px-2 py-0.5 text-[0.625rem] text-muted"
+                className="absolute z-10 -translate-x-[115%] -translate-y-1/2 rounded-full border border-line bg-background px-2 py-0.5 text-[0.625rem] text-muted"
                 style={{ left: `${mid}%`, top: `${(a.y + b.y) / 2}%` }}
               >
                 {label}

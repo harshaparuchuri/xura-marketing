@@ -1,10 +1,14 @@
-import { PhoneFrame } from "@/components/graphics/app-builder-previews";
-import { TeamsMark, WhatsAppMark } from "@/components/graphics/channel-marks";
+import { PhoneFrame } from "@/components/graphics/screen-kit";
+import {
+  SlackMark,
+  TeamsMark,
+  WhatsAppMark,
+} from "@/components/graphics/channel-marks";
 
 /**
  * App reach previews for /apps (ADR 2026-12-01): the Hiring pipeline app
  * re-themed by three brand kits (`AppBrandTile`, 30 × 18.75rem, 16:10), and its
- * alerts arriving in Microsoft Teams, WhatsApp and email, each drawn inside the
+ * alerts arriving in Microsoft Teams, WhatsApp, email and Slack, each drawn inside the
  * real-proportion `PhoneFrame` (18 × 37rem). Wrap in `ScreenFit`. Server
  * components, decorative.
  */
@@ -335,7 +339,9 @@ export const EmailAlert = () => (
         {INBOX.slice(1).map((m) => (
           <li key={m.sub} className="py-1.5">
             <span className="flex justify-between">
-              <span className={"unread" in m ? "font-semibold" : ""}>{m.from}</span>
+              <span className={"unread" in m ? "font-semibold" : ""}>
+                {m.from}
+              </span>
               <span className="text-[0.5625rem] text-muted">{m.t}</span>
             </span>
             <span className="block">{m.sub}</span>
@@ -345,6 +351,88 @@ export const EmailAlert = () => (
           </li>
         ))}
       </ul>
+    </div>
+  </PhoneFrame>
+);
+
+/** Slack: an app alert in #hiring with a thread. */
+export const SlackAlert = () => (
+  <PhoneFrame screen="bg-background">
+    <div className="flex items-center gap-2 bg-slack-header px-4 py-2 text-xs text-background">
+      <SlackMark className="size-5 rounded bg-background p-0.5" />
+      <span>
+        <span className="block font-semibold"># hiring</span>
+        <span className="text-[0.625rem] opacity-70">13 members</span>
+      </span>
+    </div>
+    <div className="min-h-0 flex-1 space-y-3 overflow-hidden p-3 text-[0.6875rem]">
+      <div className="flex gap-2">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-app-brand text-[0.625rem] font-bold text-background">
+          X
+        </span>
+        <div className="min-w-0 flex-1">
+          <p>
+            <span className="font-semibold">Xura</span>{" "}
+            <span className="rounded bg-line-soft px-1 text-[0.5625rem] text-muted">
+              APP
+            </span>{" "}
+            <span className="text-[0.625rem] text-muted">9:02 AM</span>
+          </p>
+          <p className="mt-0.5 leading-relaxed">
+            <span className="font-semibold">
+              Offer stage is the biggest drop this week.
+            </span>{" "}
+            1 of 2 offers accepted (50%). Jon Bell&apos;s offer expires Friday.
+          </p>
+          <div className="mt-1.5 border-l-4 border-app-brand pl-2">
+            <p className="font-medium">Hiring pipeline · Overview</p>
+            <p className="text-muted">Offers out 1 · −50% vs last week</p>
+          </div>
+          <div className="mt-2 flex gap-1.5">
+            <span className="rounded-md border border-line px-2.5 py-1 font-medium">
+              Open app
+            </span>
+            <span className="rounded-md border border-line px-2.5 py-1">
+              Ask Xura
+            </span>
+          </div>
+          <p className="mt-1.5 text-[0.625rem] font-medium text-slack-link">
+            2 replies · Last reply 9:14 AM
+          </p>
+        </div>
+      </div>
+      <div className="flex gap-2">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-line text-[0.625rem] font-semibold">
+          PS
+        </span>
+        <div>
+          <p>
+            <span className="font-semibold">Priya Shah</span>{" "}
+            <span className="text-[0.625rem] text-muted">9:20 AM</span>
+          </p>
+          <p>Calling Jon today. @Xura what did he ask for in the last round?</p>
+        </div>
+      </div>
+      <div className="flex gap-2">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-app-brand text-[0.625rem] font-bold text-background">
+          X
+        </span>
+        <div>
+          <p>
+            <span className="font-semibold">Xura</span>{" "}
+            <span className="text-[0.625rem] text-muted">9:20 AM</span>
+          </p>
+          <p className="leading-relaxed">
+            A remote start in January and a sign-on bonus. Both are in the
+            interview notes from Nov 28.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div className="px-3 pb-6 pt-2">
+      <p className="rounded-lg border border-line px-3 py-1.5 text-[0.625rem] text-muted">
+        Message #hiring
+      </p>
     </div>
   </PhoneFrame>
 );

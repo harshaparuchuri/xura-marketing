@@ -73,6 +73,10 @@
   --raw-color-teams-purple: #5b5fc7;
   --raw-color-teams-surface: #f5f5f5;
 
+  /* Slack UI — used only by the coded Slack message mockup. */
+  --raw-color-slack-aubergine: #4a154b;
+  --raw-color-slack-link: #1264a3;
+
   /* Photo treatment (visual reference: wonderful.ai's soft, grainy photos). */
   /* Blur applies only toward the edges (lens falloff), never on the subject. */
   --raw-blur-photo: 10px;
@@ -147,6 +151,8 @@
   --app-negative: var(--raw-color-app-red-700);
   --teams-accent: var(--raw-color-teams-purple);
   --teams-surface: var(--raw-color-teams-surface);
+  --slack-header: var(--raw-color-slack-aubergine);
+  --slack-link: var(--raw-color-slack-link);
 
   --photo-blur: var(--raw-blur-photo);
   --photo-grain-opacity: var(--raw-opacity-photo-grain);
@@ -215,6 +221,8 @@
   --color-app-negative: var(--app-negative);
   --color-teams-accent: var(--teams-accent);
   --color-teams-surface: var(--teams-surface);
+  --color-slack-header: var(--slack-header);
+  --color-slack-link: var(--slack-link);
 }
 
 /* Section background palettes by page type (owner, 2026-11-16). FlowField,

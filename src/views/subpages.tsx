@@ -1,7 +1,17 @@
 import { AiOrb } from "@/components/graphics/ai-orb";
 import { EmployeeProfilePreview } from "@/components/graphics/employee-profile-preview";
 import { VideoSection } from "@/components/sections/shared/video-section";
+import { ScreenFit } from "@/components/common/screen-fit";
 import { FlowBuilderPreview } from "@/components/graphics/flow-builder-preview";
+import {
+  WfApprovalPhone,
+  WfApprovalsInbox,
+  WfCreateChat,
+  WfHistoryPanel,
+  WfRunPreview,
+  WfSetupPanel,
+} from "@/components/graphics/workflow-previews";
+import { DevicesSection } from "@/components/sections/shared/devices-section";
 import { HazeField } from "@/components/graphics/haze-field";
 import { LogoMarquee } from "@/components/graphics/logo-marquee";
 import { KnowledgeGraph } from "@/components/graphics/knowledge-graph";
@@ -29,6 +39,11 @@ import {
   SECURITY,
   TR_FIRST_JOBS,
   TRANSFORMATION,
+  WF_APPROVE,
+  WF_CREATE,
+  WF_MANAGE,
+  WF_RUN,
+  WF_SETUP,
   WF_TEMPLATES,
   WF_WALK,
   WORKFLOWS,
@@ -129,9 +144,68 @@ export const WorkflowsView = () => {
   return (
     <Shell palette="palette-violet">
       <Hero page={p} id="workflows-h1" variant={1}>
-        <FlowBuilderPreview />
+        <ScreenFit width={50} height={31.25}>
+          <FlowBuilderPreview fixed />
+        </ScreenFit>
       </Hero>
       <AnswerBlock id="wf-answer" {...ANSWERS.workflows} />
+      <SplitSection
+        id="wf-create"
+        {...WF_CREATE}
+        variant={0}
+        visual={
+          <ScreenFit width={40} height={25}>
+            <WfCreateChat />
+          </ScreenFit>
+        }
+      />
+      <SplitSection
+        id="wf-setup"
+        {...WF_SETUP}
+        variant={2}
+        flip
+        visual={
+          <ScreenFit width={40} height={25}>
+            <WfSetupPanel />
+          </ScreenFit>
+        }
+      />
+      <SplitSection
+        id="wf-run"
+        {...WF_RUN}
+        variant={1}
+        visual={
+          <ScreenFit width={40} height={25}>
+            <WfRunPreview />
+          </ScreenFit>
+        }
+      />
+      <DevicesSection
+        id="wf-approve"
+        {...WF_APPROVE}
+        captions={["Approvals inbox", "On WhatsApp"]}
+        desktop={
+          <ScreenFit width={50} height={31.25}>
+            <WfApprovalsInbox />
+          </ScreenFit>
+        }
+        phone={
+          <ScreenFit width={18} height={37}>
+            <WfApprovalPhone />
+          </ScreenFit>
+        }
+      />
+      <SplitSection
+        id="wf-manage"
+        {...WF_MANAGE}
+        variant={0}
+        flip
+        visual={
+          <ScreenFit width={40} height={25}>
+            <WfHistoryPanel />
+          </ScreenFit>
+        }
+      />
       <WalkthroughSection id="wf-walk" {...WF_WALK} variant={0} />
       <StepsSection id="wf-parts" {...p.parts} variant={1} />
       <GridSection id="wf-why" {...p.why} variant={2} />

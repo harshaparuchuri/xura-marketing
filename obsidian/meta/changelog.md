@@ -10,6 +10,11 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-01 — Screen kit groundwork + /workflows lifecycle
+- **Groundwork:** new `graphics/screen-kit.tsx` — `BrowserWindow` (desktop window, 40×25 or 50×31.25rem, full or collapsed icon menu), `PhoneFrame` (moved from `app-builder-previews`, still re-exported there), `ChatBubble` (you / xura / peer) and `Avatar`. New `sections/shared/devices-section.tsx` → `DevicesSection` (desktop + phone + points); /apps `AppsDevices` now wraps it. /apps screens use `BrowserWindow`. New `SlackAlert` phone in `app-reach-previews.tsx` with `--slack-*` tokens.
+- `FlowBuilderPreview` gains `fixed` (always the canvas, 50×31.25rem, for `ScreenFit`); default behaviour unchanged for /platform. Branch labels ("Critical", "Minor") now sit left of the connector and above the cards, so they are never hidden.
+- **/workflows:** hero flow builder at fixed size, then 01 Describe (`WfCreateChat`), 02 Set up (`WfSetupPanel`), 03 Run (`WfRunPreview`), Approve from anywhere (`DevicesSection`: `WfApprovalsInbox` + `WfApprovalPhone` on WhatsApp), 04 Manage (`WfHistoryPanel`), before the existing walkthrough. All on the Deviation to CAPA workflow. Copy: `WF_CREATE`, `WF_SETUP`, `WF_RUN`, `WF_APPROVE`, `WF_MANAGE` in `data/subpages.ts`. Home page untouched.
+
 ## 2026-12-01 — /apps lifecycle sections and mobile view
 - Realism pass (owner feedback): desktop screens are 16:10 (lifecycle 40×25rem, Hiring app 50×31.25rem clipped at the bottom, brand tiles 30×18.75rem mini apps with sidebar, KPIs and labelled funnel); phones use one `PhoneFrame` at real proportions (18×37rem). Teams, WhatsApp and email alerts are now full phone screens with message history. Lifecycle screens filled out: chat + live plan, settings with data/members/brand/alert channels, five-stage pipeline board with collapsed icon menu, change chat + versions + v4 diff.
 - All product screens on /apps now render at one fixed design size and scale uniformly (new `common/screen-fit.tsx` → `ScreenFit`), so phones show the same composition as desktop instead of a reflowed one. Stages: lifecycle 40×31.25rem, Hiring app 50×41.25rem, phone 18×34.625rem, brand tiles 20×17.5rem, alerts 20×25rem.

@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 
+import {
+  Avatar,
+  BrowserWindow,
+  PhoneFrame,
+} from "@/components/graphics/screen-kit";
+
+export { PhoneFrame };
+
 /**
  * App builder previews — coded replicas of the screens behind each stage of
  * building a Xura app, for the /apps lifecycle sections (ADR 2026-12-01). All
@@ -14,10 +22,18 @@ import type { ReactNode } from "react";
  * - `AppSetupPanel`   — data, members & access, brand, alert channels
  * - `AppBoardPreview` — the Pipeline board with a record's detail panel
  * - `AppManagePanel`  — a change asked in chat + version history and diff
- * - `PhoneFrame`      — realistic phone shell (rim, island, status bar, home bar)
+ * (`PhoneFrame` lives in `screen-kit.tsx`; re-exported here.)
  * - `HiringAppMobile` — the Hiring app's Overview inside `PhoneFrame`
  */
 
+const APP_MENU = [
+  { label: "Overview", icon: "▦" },
+  { label: "Pipeline", icon: "▥" },
+  { label: "Interviews", icon: "◷" },
+  { label: "Settings", icon: "⚙" },
+] as const;
+
+/** The Hiring app's window: `BrowserWindow` with the app menu (collapsed when `sidebar` is false). */
 const Frame = ({
   title,
   children,
@@ -29,67 +45,15 @@ const Frame = ({
   menu?: string;
   sidebar?: boolean;
 }) => (
-  <div
-    aria-hidden
-    className="flex h-[25rem] w-[40rem] flex-col overflow-hidden rounded-2xl bg-line-soft text-foreground shadow-product"
+  <BrowserWindow
+    crumb="Apps"
+    title={title}
+    menu={APP_MENU}
+    active={menu}
+    collapsed={!sidebar}
   >
-    <div className="flex items-center gap-3 px-4 py-2.5 text-xs">
-      <span className="flex gap-1">
-        <span className="size-2 rounded-full bg-line" />
-        <span className="size-2 rounded-full bg-line" />
-        <span className="size-2 rounded-full bg-line" />
-      </span>
-      <span className="ml-2 text-muted">← Apps /</span>
-      <span className="font-semibold">{title}</span>
-      <span className="ml-auto rounded-full border border-app-brand-soft bg-background px-2.5 py-0.5 text-[0.6875rem] font-medium text-app-brand">
-        ✦ Ask Xura
-      </span>
-    </div>
-    <div
-      className={`grid min-h-0 flex-1 gap-1.5 px-1.5 pb-1.5 ${sidebar ? "grid-cols-[6.5rem_1fr]" : "grid-cols-[2rem_1fr]"}`}
-    >
-      <ul
-        className={`space-y-0.5 pt-1 text-[0.6875rem] ${sidebar ? "" : "text-center"}`}
-      >
-        {/* Collapsed (sidebar={false}): an icon rail, as in the product's collapsed menu. */}
-        {[
-          ["Overview", "▦"],
-          ["Pipeline", "▥"],
-          ["Interviews", "◷"],
-          ["Settings", "⚙"],
-        ].map(([m, icon]) => (
-          <li
-            key={m}
-            className={`rounded-md py-1.5 ${sidebar ? "px-2.5" : ""} ${m === menu ? "bg-line font-medium" : "text-muted"}`}
-          >
-            {sidebar ? m : icon}
-          </li>
-        ))}
-      </ul>
-      <div className="min-h-0 overflow-hidden rounded-xl bg-background p-4">
-        {children}
-      </div>
-    </div>
-  </div>
-);
-
-const Avatar = ({
-  name,
-  tone = "bg-app-brand-soft",
-}: {
-  name: string;
-  tone?: string;
-}) => (
-  <span
-    className={`flex size-5 shrink-0 items-center justify-center rounded-full text-[0.5rem] font-semibold text-foreground ${tone}`}
-  >
-    {name
-      .split(" ")
-      .filter((w) => /^[A-Za-z]/.test(w))
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join("")}
-  </span>
+    {children}
+  </BrowserWindow>
 );
 
 /* ----------------------------------------------------------- Create */
@@ -490,56 +454,6 @@ export const AppManagePanel = () => (
         <li className="text-app-positive">+ Tag on candidate cards</li>
         <li className="text-muted">~ 128 candidates set to Normal</li>
       </ul>
-    </div>
-  </div>
-);
-
-/* ----------------------------------------------------------- Phone */
-
-/** Realistic phone shell, 18 × 37rem. Children fill the screen below the status bar. */
-export const PhoneFrame = ({
-  children,
-  screen = "bg-line-soft",
-}: {
-  children: ReactNode;
-  screen?: string;
-}) => (
-  <div aria-hidden className="relative h-[37rem] w-[18rem]">
-    <span className="absolute -left-[3px] top-[16%] h-6 w-[3px] rounded-l-sm bg-foreground/80" />
-    <span className="absolute -left-[3px] top-[24%] h-10 w-[3px] rounded-l-sm bg-foreground/80" />
-    <span className="absolute -left-[3px] top-[33%] h-10 w-[3px] rounded-l-sm bg-foreground/80" />
-    <span className="absolute -right-[3px] top-[27%] h-16 w-[3px] rounded-r-sm bg-foreground/80" />
-    <div className="h-full rounded-[3rem] bg-gradient-to-br from-muted via-foreground/70 to-muted p-[3px] shadow-product">
-      <div className="h-full rounded-[2.85rem] bg-foreground p-2.5">
-        <div
-          className={`relative flex h-full flex-col overflow-hidden rounded-[2.35rem] text-foreground ${screen}`}
-        >
-          <div className="flex items-center justify-between px-6 pb-1 pt-3 text-[0.6875rem] font-semibold">
-            <span>9:41</span>
-            <span className="absolute left-1/2 top-2 h-6 w-20 -translate-x-1/2 rounded-full bg-foreground" />
-            <span className="flex items-center gap-1">
-              <span className="flex items-end gap-px">
-                {["h-1", "h-1.5", "h-2", "h-2.5"].map((h) => (
-                  <span
-                    key={h}
-                    className={`w-[3px] rounded-[1px] bg-foreground ${h}`}
-                  />
-                ))}
-              </span>
-              <span className="text-[0.5625rem]">5G</span>
-              <span className="ml-0.5 h-2.5 w-5 rounded-[3px] border border-foreground/50 p-px">
-                <span className="block h-full w-3/4 rounded-[1px] bg-foreground" />
-              </span>
-            </span>
-          </div>
-          <div className="relative flex min-h-0 flex-1 flex-col">
-            {children}
-          </div>
-          <div className="absolute inset-x-0 bottom-1.5 flex justify-center">
-            <span className="h-1 w-24 rounded-full bg-foreground" />
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 );
