@@ -14,7 +14,7 @@ This is a human-curated log — not a mirror of `git log`.
 - The floating orb (`AiHelpAgent`, every page, desktop only) is now a button that opens `common/orb-menu.tsx` → `OrbMenu`: "Get our capabilities deck" or "Talk to the team". The deck needs a business email (name and company optional, honeypot field); then View / Download link to `siteConfig.deckUrl` (`/assets/deck/xura-capabilities-56608aa16e86.pdf`). Returning visitors skip the form (localStorage `xura-deck-email`).
 - Leads go to the same Google Sheet as /trial via the new shared `lib/lead-sheet.ts` (`SHEETS_URL`, `sendToSheet`, `CONSUMER_DOMAINS`, `businessEmailError`), with `source: "capabilities-deck"`, `stage: "deck"`, `page`. `TrialForm` now imports from it (behaviour unchanged). GA events: `deck_open_form`, `deck_request`, `deck_view`, `deck_download`.
 - `robots.txt` disallows `/assets/deck/`. Copy in `data/deck.ts`.
-- **The PDF is not in the repo yet** — add it at the path above.
+- Deck PDF added (22 slides, "Hi Xura"), images re-encoded from 15.4 MB to 3.0 MB (JPEG q78, max 1800 px) so it opens fast. Replace the file at the same path to update it.
 
 ## 2026-12-01 — Screen kit groundwork + /workflows lifecycle
 - **Groundwork:** new `graphics/screen-kit.tsx` — `BrowserWindow` (desktop window, 40×25 or 50×31.25rem, full or collapsed icon menu), `PhoneFrame` (moved from `app-builder-previews`, still re-exported there), `ChatBubble` (you / xura / peer) and `Avatar`. New `sections/shared/devices-section.tsx` → `DevicesSection` (desktop + phone + points); /apps `AppsDevices` now wraps it. /apps screens use `BrowserWindow`. New `SlackAlert` phone in `app-reach-previews.tsx` with `--slack-*` tokens.
