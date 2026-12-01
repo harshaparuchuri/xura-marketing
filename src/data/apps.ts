@@ -62,6 +62,7 @@ export const APPS_FAQ = [
   { q: "Where does an app's data come from?", a: "From the systems Xura is connected to in your workspace, plus anything your team adds in the app." },
   { q: "Who can see an app?", a: "Only the people you add. Each app has its own members and access." },
   { q: "Do apps work on a phone?", a: "Yes. Every app adapts to a phone screen, with the same pages, records and Ask Xura. There is nothing extra to build." },
+  { q: "Where do app alerts go?", a: "To Microsoft Teams, WhatsApp or email, for the people you choose. Each alert links back to the record in the app." },
   { q: "What if a change breaks something?", a: "Every change is saved as a version. You can see what changed and restore an earlier version at any time." },
   { q: "Can our team build apps for us?", a: "Yes. During a deployment our team builds apps around your processes, then your team can change them in chat." },
 ] as const;
@@ -119,5 +120,27 @@ export const APPS_MANAGE = {
     { title: "Ask for changes in plain words", body: "\"Add a priority field.\" \"Show offers by team.\" The app updates and you can check it before it goes live." },
     { title: "Every change is versioned", body: "See what changed and when, and restore an earlier version in one click." },
     { title: "Alerts when something needs attention", body: "Overdue records and failed syncs show up as tasks and alerts for the right people." },
+  ],
+} as const;
+
+export const APPS_BRAND = {
+  label: "Branding",
+  heading: "Every app looks like your company built it",
+  lead: "Xura reads your brand kit, its logo, colours and fonts, and applies it to every app automatically. Update the kit and every app follows.",
+  kits: [
+    { kit: "", company: "Northwind", initial: "N", font: "Inter" },
+    { kit: "app-kit-green", company: "Evergreen Labs", initial: "E", font: "Figtree" },
+    { kit: "app-kit-plum", company: "Plumline", initial: "P", font: "DM Sans" },
+  ],
+} as const;
+
+export const APPS_ALERTS = {
+  label: "Notifications",
+  heading: "Alerts reach your team where they already work",
+  lead: "When something in an app needs attention, Xura tells the right people in Microsoft Teams, on WhatsApp or by email. They can act from the message or open the app.",
+  channels: [
+    { title: "Microsoft Teams", body: "Posts to the team's channel, with the numbers and a button to open the app." },
+    { title: "WhatsApp", body: "A message with quick replies, so people can act from their phone in one tap." },
+    { title: "Email", body: "A daily or weekly summary of what changed and what needs attention." },
   ],
 } as const;

@@ -11,6 +11,9 @@ import type { ReactNode } from "react";
  * - `AppBoardPreview` — the Pipeline page (board) with a record's detail panel
  * - `AppManagePanel`  — a change asked in chat + the version history
  * - `HiringAppMobile` — the same app's Overview in a phone frame
+ *
+ * Each screen is drawn at a fixed design size; callers wrap it in
+ * `ScreenFit` so it scales like an image instead of reflowing.
  */
 
 const Frame = ({
@@ -24,7 +27,7 @@ const Frame = ({
 }) => (
   <div
     aria-hidden
-    className={`overflow-hidden rounded-2xl bg-line-soft text-foreground shadow-product ${className}`}
+    className={`flex h-full flex-col overflow-hidden rounded-2xl bg-line-soft text-foreground shadow-product ${className}`}
   >
     <div className="flex items-center gap-3 px-5 py-3 text-sm">
       <span className="text-muted">← Apps /</span>
@@ -33,8 +36,8 @@ const Frame = ({
         ✦ Ask Xura
       </span>
     </div>
-    <div className="px-2 pb-2">
-      <div className="rounded-xl bg-background p-5">{children}</div>
+    <div className="flex-1 px-2 pb-2">
+      <div className="h-full rounded-xl bg-background p-5">{children}</div>
     </div>
   </div>
 );
@@ -100,7 +103,7 @@ const MEMBERS = [
 
 export const AppSetupPanel = () => (
   <Frame title="Hiring pipeline · Settings">
-    <div className="grid gap-4 text-xs sm:grid-cols-2">
+    <div className="grid gap-4 text-xs grid-cols-2">
       <div className="rounded-xl border border-line p-3">
         <p className="font-semibold">Data</p>
         <ul className="mt-2 space-y-2">
@@ -131,7 +134,7 @@ export const AppSetupPanel = () => (
           ))}
         </ul>
       </div>
-      <div className="rounded-xl border border-line p-3 sm:col-span-2">
+      <div className="rounded-xl border border-line p-3 col-span-2">
         <div className="flex items-baseline justify-between">
           <p className="font-semibold">Brand</p>
           <p className="text-muted">From your brand kit</p>
@@ -174,14 +177,14 @@ const BOARD = [
 
 export const AppBoardPreview = () => (
   <Frame title="Hiring pipeline">
-    <div className="grid gap-3 text-xs md:grid-cols-[1fr_13rem]">
+    <div className="grid grid-cols-[1fr_12rem] gap-3 text-xs">
       <div>
         <p className="text-base font-semibold tracking-tight">Pipeline</p>
         <div className="mt-3 grid grid-cols-3 gap-2">
           {BOARD.map((col) => (
             <div key={col.stage} className="rounded-lg bg-line-soft p-2">
               <p className="flex justify-between gap-1 font-medium">
-                <span className="truncate">{col.stage}</span>
+                {col.stage}
                 <span className="text-muted">{col.cards.length}</span>
               </p>
               <ul className="mt-2 space-y-1.5">
@@ -289,10 +292,7 @@ const M_FUNNEL = [
 
 /** The Hiring pipeline app's Overview as it renders on a phone. */
 export const HiringAppMobile = ({ className = "" }: { className?: string }) => (
-  <div
-    aria-hidden
-    className={`relative mx-auto w-full max-w-[18rem] ${className}`}
-  >
+  <div aria-hidden className={`relative mx-auto w-[18rem] ${className}`}>
     {/* Side buttons: action + volume on the left, power on the right. */}
     <span className="absolute -left-[3px] top-[18%] h-6 w-[3px] rounded-l-sm bg-foreground/80" />
     <span className="absolute -left-[3px] top-[27%] h-10 w-[3px] rounded-l-sm bg-foreground/80" />

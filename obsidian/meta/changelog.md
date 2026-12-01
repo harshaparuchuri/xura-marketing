@@ -11,6 +11,9 @@ This is a human-curated log — not a mirror of `git log`.
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
 ## 2026-12-01 — /apps lifecycle sections and mobile view
+- All product screens on /apps now render at one fixed design size and scale uniformly (new `common/screen-fit.tsx` → `ScreenFit`), so phones show the same composition as desktop instead of a reflowed one. Stages: lifecycle 40×31.25rem, Hiring app 50×41.25rem, phone 18×34.625rem, brand tiles 20×17.5rem, alerts 20×25rem.
+- New Branding section (`AppsBrand`, `APPS_BRAND`): the Hiring app re-themed by three sample brand kits via `.app-kit-green` / `.app-kit-plum` (re-point `--app-brand*`; new `--raw-color-kit-*` tokens).
+- New Notifications section (`AppsAlerts`, `APPS_ALERTS`): app alerts in Microsoft Teams, WhatsApp and email (`graphics/app-reach-previews.tsx`; new `--teams-accent` / `--teams-surface` tokens). New FAQ "Where do app alerts go?".
 - /apps now walks through 01 Create → 02 Set up → 03 Build → Desktop and mobile → 04 Manage, between "How it's built" and "What's in every app". Copy: `APPS_CREATE`, `APPS_SETUP`, `APPS_BUILD`, `APPS_MOBILE`, `APPS_MANAGE` in `data/apps.ts`; two new FAQs (phone, versions).
 - New coded screens in `graphics/app-builder-previews.tsx`: `AppCreateChat`, `AppSetupPanel`, `AppBoardPreview`, `AppManagePanel`, `HiringAppMobile` (phone frame). New `AppsDevices` section in `sections/apps/apps-sections.tsx` shows the desktop app beside the phone (desktop frame hidden below `md`).
 - `HiringAppMobile` restyled as a realistic phone: titanium-gradient rim, black bezel, large rounded screen, Dynamic Island-style pill, signal/5G/battery status icons, side buttons and a home indicator.
