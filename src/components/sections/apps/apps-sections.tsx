@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
+
 import { HazeField } from "@/components/graphics/haze-field";
 import { Reveal, SectionHead } from "@/components/sections/home/reveal";
-import { APPS_ANATOMY, APPS_COMPARE, APPS_EXAMPLES, APPS_STEPS } from "@/data/apps";
+import { APPS_ANATOMY, APPS_COMPARE, APPS_EXAMPLES, APPS_MOBILE, APPS_STEPS } from "@/data/apps";
 
 /** How it's built — four numbered steps in one bordered row. */
 export const AppsSteps = () => (
@@ -24,7 +26,7 @@ export const AppsSteps = () => (
 /** What's in every app — hairline 3×2 grid on a grey band. */
 export const AppsAnatomy = () => (
   <section aria-labelledby="apps-anatomy-heading" className="relative isolate overflow-hidden py-24 md:py-32">
-        <HazeField variant={0} />
+    <HazeField variant={0} />
     <div className="shell">
       <SectionHead id="apps-anatomy-heading" label={APPS_ANATOMY.label} heading={APPS_ANATOMY.heading} center />
       <ul className="mt-14 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
@@ -68,6 +70,33 @@ export const AppsCompare = () => (
           <Reveal key={c.title} tag="li" delay={i * 60} className={`rounded-3xl p-7 ${i === 0 ? "bg-foreground text-background" : "border border-line"}`}>
             <h3 className="text-2xl font-light tracking-tight">{c.title}</h3>
             <p className={`mt-3 text-sm leading-relaxed ${i === 0 ? "text-background/75" : "text-muted"}`}>{c.body}</p>
+          </Reveal>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+/** Desktop and mobile — the Hiring app on a laptop-width frame beside its phone view. */
+export const AppsDevices = ({ desktop, phone }: { desktop: ReactNode; phone: ReactNode }) => (
+  <section aria-labelledby="apps-mobile-heading" className="relative isolate overflow-hidden border-y border-line bg-line-soft py-24 md:py-32">
+    <div className="shell">
+      <SectionHead id="apps-mobile-heading" label={APPS_MOBILE.label} heading={APPS_MOBILE.heading} lead={APPS_MOBILE.lead} center />
+      <div className="mt-14 grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] [&>*]:min-w-0">
+        <Reveal tag="figure" className="hidden md:block">
+          {desktop}
+          <figcaption className="mt-4 text-center text-sm text-muted">On a laptop</figcaption>
+        </Reveal>
+        <Reveal tag="figure" delay={80}>
+          {phone}
+          <figcaption className="mt-4 text-center text-sm text-muted">On a phone</figcaption>
+        </Reveal>
+      </div>
+      <ul className="mx-auto mt-14 grid max-w-[48rem] gap-6 sm:grid-cols-2">
+        {APPS_MOBILE.points.map((p, i) => (
+          <Reveal key={p.title} tag="li" delay={i * 40} className="border-t border-line pt-5">
+            <h3 className="text-base font-medium">{p.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{p.body}</p>
           </Reveal>
         ))}
       </ul>

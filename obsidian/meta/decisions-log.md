@@ -1318,3 +1318,8 @@ needed later: a geo-IP consent tool, or Google Consent Mode "advanced"
 **Context:** Pulse (synthetic audience testing) had no presence on the site. AuxoAI Echo sells the same category to leaders as faster market research.
 **Decision:** Own page at `/pulse` under Platform, pitched to leadership, marketing and sales, domain-agnostic (owner, 2026-11-19): messages, sales/pitch decks, campaigns, pricing. Visuals are coded replicas of the product screens, not video frames. Lead with "up to 200 people live", A/B before launch, and one-to-one interviews (quant + qual together). Panels are built with Xura's team, keeping the partner-led story. Only real product frames from the pitch-deck test; no political/film demo content; no accuracy claims without owner-supplied numbers.
 **Consequences:** If the product pool cap changes from 200, update `data/pulse.ts` and llms.txt.
+
+## ADR — /apps walks through the app lifecycle with coded screens (2026-12-01)
+**Context:** /apps explained apps in short grids; the owner wanted it to show how to create, set up, build and manage an app, with screens, and how the same app looks on a phone.
+**Decision:** Four `SplitSection` stages (01 Create, 02 Set up, 03 Build, 04 Manage) plus a "Desktop and mobile" band, each with a coded replica (`graphics/app-builder-previews.tsx`) that reuses the Hiring pipeline data and `app-*` tokens, so the page reads as one app throughout. No screenshots: the coded screens stay sharp and match `HiringAppPreview`.
+**Consequences:** If the Hiring app's figures change, update `hiring-app-preview.tsx` and `HiringAppMobile` together. Sample names (Greenhouse, Google Calendar, Slack, candidates) are illustrative.
