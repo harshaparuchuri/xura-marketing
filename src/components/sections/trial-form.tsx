@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 
 import { CalendlyStep } from "@/components/sections/calendly-step";
 import { DIAL_CODES } from "@/lib/dial-codes";
+import { CONSUMER_DOMAINS, sendToSheet } from "@/lib/lead-sheet";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -29,16 +30,14 @@ import { siteConfig } from "@/lib/site";
  * - Submits twice for durability: an `Image().src` GET beacon (URL-encoded, no
  *   CORS worries) AND a `fetch(..., { mode: "no-cors" })` JSON POST. Either
  *   one lands in the Google Sheet; both is belt-and-braces.
- * - Endpoint is hard-coded below. It is the same public Google Apps Script
+ * - Endpoint and sender live in `lib/lead-sheet.ts` (shared with the orb's
+ *   deck form). It is the same public Google Apps Script
  *   Web App URL that xuralabs.com submits to today — public by design
  *   (deployed as *Execute as: Me · Who has access: Anyone*). To point at a
  *   different sheet, deploy your own Apps Script and edit `SHEETS_URL`.
  *   No env vars, no server route (see decisions-log ADR-0020).
  * - Success state renders in-place with a "How we deploy" link.
  */
-const SHEETS_URL =
-  "https://script.google.com/macros/s/AKfycbx8KkFR3QUmLwg7MSKvn-AjJ97PwD1QlurNdiIvyT4QtXop9Cb7Xn0nboaYMm7i58WC/exec";
-
 type Values = {
   name: string;
   email: string;
@@ -60,26 +59,7 @@ const EMPTY: Values = {
   useCase: "",
 };
 
-const CONSUMER_DOMAINS = new Set([
-  "gmail.com",
-  "yahoo.com",
-  "hotmail.com",
-  "outlook.com",
-  "icloud.com",
-  "aol.com",
-  "protonmail.com",
-  "mail.com",
-  "ymail.com",
-  "live.com",
-  "msn.com",
-]);
-
-const REQUIRED: (keyof Values)[] = [
-  "name",
-  "email",
-  "jobTitle",
-  "company",
-];
+const REQUIRED: (keyof Values)[] = ["name", "email", "jobTitle", "company"];
 
 type Errors = Partial<Record<keyof Values, string>>;
 
@@ -95,7 +75,11 @@ function validateField(name: keyof Values, value: string): string {
   }
   if (name === "phone" && value) {
     const digits = value.replace(/\D/g, "");
-    if (!/^[\d\s()+.-]+$/.test(value) || digits.length < 6 || digits.length > 15)
+    if (
+      !/^[\d\s()+.-]+$/.test(value) ||
+      digits.length < 6 ||
+      digits.length > 15
+    )
       return "Enter a valid phone number";
   }
   return "";
@@ -118,34 +102,15 @@ function formatPhone(values: Values): string {
   return `${dial} ${number}`.trim();
 }
 
-/** Fire-and-forget send to the Apps Script: GET beacon + no-cors POST. */
-function sendToSheet(payload: Record<string, string>) {
-  const params = Object.entries(payload)
-    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
-    .join("&");
-  try {
-    new Image().src = `${SHEETS_URL}?${params}`;
-  } catch {
-    // Image beacon is best-effort; the fetch below is the primary channel.
-  }
-  try {
-    void fetch(SHEETS_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: JSON.stringify(payload),
-    }).catch(() => {
-      // Offline or blocked (e.g. an ad blocker); the GET beacon still tries.
-    });
-  } catch {
-    // no-cors fetch does not surface errors; the GET beacon is the fallback.
-  }
-}
-
 type Step = 1 | 2 | 3;
 
 /** Segmented progress bar; segments up to the current step are filled. */
 const Progress = ({ step, total }: { step: Step; total: number }) => (
-  <div className="mb-6 flex gap-2" aria-label={`Step ${step} of ${total}`} role="img">
+  <div
+    className="mb-6 flex gap-2"
+    aria-label={`Step ${step} of ${total}`}
+    role="img"
+  >
     {Array.from({ length: total }, (_, i) => (
       <span
         key={i}
@@ -220,9 +185,7 @@ export const TrialForm = () => {
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       const first = Object.keys(errs)[0] as keyof Values;
-      const el = document.querySelector<HTMLElement>(
-        `[data-field="${first}"]`,
-      );
+      const el = document.querySelector<HTMLElement>(`[data-field="${first}"]`);
       el?.focus();
       return;
     }
@@ -261,10 +224,7 @@ export const TrialForm = () => {
           <br />
           Meanwhile, see how a deployment runs.
         </p>
-        <Link
-          href="/deployment"
-          className="pill mt-6 inline-flex"
-        >
+        <Link href="/deployment" className="pill mt-6 inline-flex">
           How we deploy <span aria-hidden>→</span>
         </Link>
       </div>
@@ -304,14 +264,20 @@ export const TrialForm = () => {
             className="w-full rounded-xl border border-line bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-colors duration-[var(--duration-fast)] ease-entrance placeholder:text-muted focus:border-duo focus:ring-2 focus:ring-duo/25 aria-[invalid=true]:border-red-500"
           />
           {errors.email ? (
-            <span className="mt-1 block text-xs text-red-600">{errors.email}</span>
+            <span className="mt-1 block text-xs text-red-600">
+              {errors.email}
+            </span>
           ) : null}
         </label>
-        <button type="submit" className="pill mt-4 w-full justify-center py-3.5 text-sm font-semibold">
+        <button
+          type="submit"
+          className="pill mt-4 w-full justify-center py-3.5 text-sm font-semibold"
+        >
           Continue <span aria-hidden>→</span>
         </button>
         <p className="mt-4 text-center text-xs text-muted">
-          Takes under a minute. We reply within one business day and never share your email.
+          Takes under a minute. We reply within one business day and never share
+          your email.
         </p>
       </form>
     );
@@ -396,7 +362,9 @@ export const TrialForm = () => {
           </label>
         </div>
         {errors.phone ? (
-          <span className="mt-1 block text-xs text-red-600">{errors.phone}</span>
+          <span className="mt-1 block text-xs text-red-600">
+            {errors.phone}
+          </span>
         ) : null}
       </div>
 
@@ -412,7 +380,8 @@ export const TrialForm = () => {
         type="submit"
         className="pill mt-2 justify-center py-3.5 text-sm font-semibold"
       >
-        {calendlyUrl ? "Pick a time" : "Request my bootcamp"} <span aria-hidden>→</span>
+        {calendlyUrl ? "Pick a time" : "Request my bootcamp"}{" "}
+        <span aria-hidden>→</span>
       </button>
     </form>
   );

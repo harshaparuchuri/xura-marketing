@@ -203,3 +203,6 @@ media="(min-width: 48rem)">` for desktop) with `loading="eager"` and
 
 ## ScreenFit (`common/screen-fit.tsx`) — added 2026-12-01
 Client leaf. Renders a coded product screen at a fixed design size (`width`, optional `height`, in **rem**) and scales it uniformly to the container width with a CSS transform, reserving space via `aspect-ratio`. Use it for every product-screen replica so phones show the same composition as desktop rather than a reflow. Omit `height` to use the child's natural height (causes a layout shift on load; prefer a fixed height).
+
+## OrbMenu (`common/orb-menu.tsx`) — added 2026-12-01
+Client leaf rendered by `AiHelpAgent` (the floating orb). A spring-animated dialog panel above the orb with two options: the capabilities deck (email form → View / Download `siteConfig.deckUrl`) and Talk to the team (`TALK_URL`). Props: `open`, `onClose`, `returnFocus`. Escape / outside click close; focus moves in and back to the orb. Leads via `lib/lead-sheet.ts` (`source: "capabilities-deck"`). Copy in `data/deck.ts`.
