@@ -1,7 +1,6 @@
 /** Copy for the orb's capabilities-deck form (`OrbMenu`). */
 export const DECK_FORM = {
-  eyebrow: "Free download",
-  heading: "The Xura capabilities deck",
+  heading: "Get Xura capabilities deck",
   meta: ["22 slides", "PDF"],
   inside: [
     "What Xura builds: answers, apps, workflows, AI employees",

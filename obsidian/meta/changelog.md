@@ -10,6 +10,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-01 — Deck form: shorter cover, simpler labels
+- Owner: cover band cut from h-44 to h-28 with smaller slide thumbnails; Xura mark and "Free download" removed; title "Get Xura capabilities deck". Close button on a dark disc so it stays visible over the slides.
+- Labels: "Email ID *" (required), "Name", "Company" — no "optional" hints.
+
 ## 2026-12-01 — Deck form auto-opens after 20 s; slide-fan cover
 - `AiHelpAgent` opens the deck form by itself once per visit, 20 s after the visit started (start time in sessionStorage `xura-visit-start`, so time counts across pages). Never again that visit once shown or once the orb is clicked (`xura-deck-auto-done`); never for visitors who already have the deck (`hasDeck()` from `orb-menu.tsx`); skipped on /trial and /privacy; desktop only. GA event `deck_auto_open`.
 - Cover: the team photo is replaced by three real slide thumbnails from the deck (cover, Apps, Workflows), spring-fanned out when the panel opens, on a dark gradient. Thumbnails in `public/assets/deck-preview/` (720 px WebP, extracted from the PDF's page images; the PDF itself is unchanged). Cover text now "Free download / The Xura capabilities deck".
