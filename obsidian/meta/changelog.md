@@ -13,6 +13,7 @@ This is a human-curated log — not a mirror of `git log`.
 ## 2026-12-01 — /apps lifecycle sections and mobile view
 - /apps now walks through 01 Create → 02 Set up → 03 Build → Desktop and mobile → 04 Manage, between "How it's built" and "What's in every app". Copy: `APPS_CREATE`, `APPS_SETUP`, `APPS_BUILD`, `APPS_MOBILE`, `APPS_MANAGE` in `data/apps.ts`; two new FAQs (phone, versions).
 - New coded screens in `graphics/app-builder-previews.tsx`: `AppCreateChat`, `AppSetupPanel`, `AppBoardPreview`, `AppManagePanel`, `HiringAppMobile` (phone frame). New `AppsDevices` section in `sections/apps/apps-sections.tsx` shows the desktop app beside the phone (desktop frame hidden below `md`).
+- `HiringAppMobile` restyled as a realistic phone: titanium-gradient rim, black bezel, large rounded screen, Dynamic Island-style pill, signal/5G/battery status icons, side buttons and a home indicator.
 
 ## 2026-11-21 — Built-at logos moved off home
 - Removed `BuiltAtStrip` and `BuiltAtMarquee` from the home page (and deleted both files): the logo carousel read as a client list (owner). The logos stay on /about only; its label changed from “Where we’ve built” to “Where our teams come from” (`ABOUT_TEAM.builtAt.label`).
