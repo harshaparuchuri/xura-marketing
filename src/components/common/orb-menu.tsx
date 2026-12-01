@@ -1,6 +1,6 @@
 "use client";
 
-import { animated, useTransition } from "@react-spring/web";
+import { animated, useSpring, useTransition } from "@react-spring/web";
 import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
@@ -24,6 +24,16 @@ import { siteConfig } from "@/lib/site";
  */
 
 const STORAGE_KEY = "xura-deck-email";
+
+/** Slide thumbnails from the deck (public/assets/deck-preview), back to front, with their fanned offset (rem) and tilt. */
+const SLIDES = [
+  { src: "/assets/deck-preview/slide-14.webp", x: 4.2, y: 3, r: -10 },
+  { src: "/assets/deck-preview/slide-12.webp", x: 2, y: 1.4, r: -5 },
+  { src: "/assets/deck-preview/slide-01.webp", x: 0, y: 0, r: 0 },
+] as const;
+
+/** True once this browser has submitted the deck form. */
+export const hasDeck = (): boolean => readSaved() !== "";
 
 const readSaved = (): string => {
   try {
@@ -59,6 +69,12 @@ export const OrbMenu = ({
   const [trap, setTrap] = useState("");
   const [error, setError] = useState("");
   const panelRef = useRef<HTMLDivElement>(null);
+  // Slides start stacked and fan out once the panel is open.
+  const fan = useSpring({
+    t: open ? 1 : 0,
+    delay: open ? 120 : 0,
+    config: { tension: 170, friction: 22 },
+  });
   const titleId = useId();
 
   // Reset to the menu each time it opens; focus the first control.
@@ -153,7 +169,7 @@ export const OrbMenu = ({
           role="dialog"
           aria-modal="false"
           aria-labelledby={titleId}
-          className="pointer-events-auto absolute bottom-[4.75rem] right-0 w-[22rem] origin-bottom-right overflow-hidden rounded-3xl border border-line bg-background text-foreground shadow-product"
+          className="pointer-events-auto absolute bottom-[5.75rem] right-0 w-[22rem] origin-bottom-right overflow-hidden rounded-3xl border border-line bg-background text-foreground shadow-product"
           style={{
             opacity: style.opacity,
             transform: style.y.to(
@@ -161,17 +177,45 @@ export const OrbMenu = ({
             ),
           }}
         >
-          {/* Deck cover preview, echoing slide 1 of the PDF. */}
-          <div className="relative h-36 overflow-hidden">
-            <Image
-              src="/assets/photos/hero-team-onsite.webp"
-              alt=""
-              fill
-              sizes="22rem"
-              className="object-cover"
+          {/* Deck preview: real slides from the PDF, fanned out when the panel opens. */}
+          <div className="relative h-44 overflow-hidden bg-foreground">
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-br from-foreground via-foreground to-app-brand/45"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/70 to-foreground/30" />
-            <div className="relative flex h-full flex-col justify-between p-4 text-background">
+            <div
+              aria-hidden
+              className="absolute -bottom-3 right-[-3.25rem] h-36 w-60"
+            >
+              {SLIDES.map((sl, i) => (
+                <animated.span
+                  key={sl.src}
+                  className="absolute bottom-0 right-0 block w-44 overflow-hidden rounded-md shadow-product ring-1 ring-background/15"
+                  style={{
+                    transformOrigin: "bottom right",
+                    transform: fan.t.to(
+                      (t) =>
+                        `translate3d(${-sl.x * t}rem, ${-sl.y * t}rem, 0) rotate(${sl.r * t}deg)`,
+                    ),
+                    zIndex: i,
+                  }}
+                >
+                  <Image
+                    src={sl.src}
+                    alt=""
+                    width={720}
+                    height={405}
+                    sizes="11rem"
+                    className="block h-auto w-full"
+                  />
+                </animated.span>
+              ))}
+            </div>
+            <div
+              aria-hidden
+              className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-foreground via-foreground/85 to-transparent"
+            />
+            <div className="relative z-10 flex h-full flex-col justify-between p-4 text-background">
               <div className="flex items-start justify-between">
                 <span className="flex items-center">
                   <XuraLogo markOnly className="[&_img]:size-6" />
@@ -198,7 +242,7 @@ export const OrbMenu = ({
                   ✕
                 </button>
               </div>
-              <div>
+              <div className="max-w-[9.5rem]">
                 <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-background/70">
                   {DECK_FORM.eyebrow}
                 </p>

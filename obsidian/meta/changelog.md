@@ -10,6 +10,11 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-01 — Deck form auto-opens after 20 s; slide-fan cover
+- `AiHelpAgent` opens the deck form by itself once per visit, 20 s after the visit started (start time in sessionStorage `xura-visit-start`, so time counts across pages). Never again that visit once shown or once the orb is clicked (`xura-deck-auto-done`); never for visitors who already have the deck (`hasDeck()` from `orb-menu.tsx`); skipped on /trial and /privacy; desktop only. GA event `deck_auto_open`.
+- Cover: the team photo is replaced by three real slide thumbnails from the deck (cover, Apps, Workflows), spring-fanned out when the panel opens, on a dark gradient. Thumbnails in `public/assets/deck-preview/` (720 px WebP, extracted from the PDF's page images; the PDF itself is unchanged). Cover text now "Free download / The Xura capabilities deck".
+- More space between the orb and the panel (`bottom-[5.75rem]`).
+
 ## 2026-12-01 — Personal email addresses allowed
 - Owner: removed the consumer-domain filter (gmail.com, outlook.com…) from both the /trial booking form and the orb's deck form. Email is still required and must be well formed (`emailError` in `lib/lead-sheet.ts`, replacing `businessEmailError` and `CONSUMER_DOMAINS`). Labels changed from "Work email" to "Email" in both forms and in the privacy policy.
 
