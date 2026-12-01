@@ -16,7 +16,7 @@ import { trackEvent } from "@/lib/analytics";
  * Phones don't show the orb, and a pop-up covering the page on mobile counts
  * as an intrusive interstitial for Google, so this is two steps:
  *
- * 1. After 20 s (`useDeckAutoOpen`, phones only) a slim bar slides up from the
+ * 1. After 7 s (`useDeckAutoOpen`, phones only) a slim bar slides up from the
  *    bottom: "Get the Xura capabilities deck" with a ✕.
  * 2. Tapping it opens the same form (`OrbMenu variant="sheet"`) as a bottom
  *    sheet over a dimmed page; submitting downloads the PDF.

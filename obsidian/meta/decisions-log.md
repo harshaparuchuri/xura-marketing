@@ -1339,3 +1339,4 @@ needed later: a geo-IP consent tool, or Google Consent Mode "advanced"
 **Context:** The desktop orb auto-opens the deck form after 20 s; the orb is hidden on phones. A pop-up that covers the page on mobile is an "intrusive interstitial" for Google and can lower rankings.
 **Decision:** On phones, a slim bottom bar appears after 20 s; the form opens only when tapped, as a bottom sheet. Timer logic lives in one hook (`useDeckAutoOpen`) shared with desktop, and it waits for the cookie banner to close so the two never stack.
 **Consequences:** One prompt per visit across both layouts. To change the delay or skip list, edit `hooks/use-deck-auto-open.ts`.
+**Update (same day):** delay shortened to 7 s for both layouts (owner).
