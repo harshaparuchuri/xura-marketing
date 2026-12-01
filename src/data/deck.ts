@@ -1,19 +1,13 @@
-/** Copy for the orb menu and its capabilities-deck form (`OrbMenu`). */
-export const ORB_MENU = {
-  greeting: "Hi, how can we help?",
-  deck: { title: "Get our capabilities deck", body: "What Xura builds, with examples. PDF." },
-  talk: { title: "Talk to the team", body: "Book a 2-day bootcamp or ask a question." },
-} as const;
-
+/** Copy for the orb's capabilities-deck form (`OrbMenu`). */
 export const DECK_FORM = {
-  heading: "Get the capabilities deck",
-  lead: "Tell us where to send updates and the deck opens right away.",
-  submit: "Get the deck",
+  eyebrow: "Capabilities deck",
+  heading: "AI transformation, built for your business",
+  meta: ["22 slides", "PDF"],
+  inside: [
+    "What Xura builds: answers, apps, workflows, AI employees",
+    "How we deploy, live in 2 weeks",
+    "Security, pricing and what we need from you",
+  ],
+  submit: "Download the deck",
   privacy: "We use your details to follow up about Xura. See our",
-  done: {
-    heading: "Your deck is ready",
-    lead: "Open it here or save a copy. We may follow up by email.",
-    view: "View deck",
-    download: "Download PDF",
-  },
 } as const;

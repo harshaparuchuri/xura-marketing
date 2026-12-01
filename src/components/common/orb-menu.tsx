@@ -1,28 +1,28 @@
 "use client";
 
 import { animated, useTransition } from "@react-spring/web";
+import Image from "next/image";
 import Link from "next/link";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 
-import { TALK_URL } from "@/components/common/cta-pair";
-import { DECK_FORM, ORB_MENU } from "@/data/deck";
+import { XuraLogo } from "@/components/brand/logo";
+import { DECK_FORM } from "@/data/deck";
 import { trackEvent } from "@/lib/analytics";
 import { businessEmailError, sendToSheet } from "@/lib/lead-sheet";
 import { siteConfig } from "@/lib/site";
 
 /**
- * OrbMenu — the small panel the floating orb (`AiHelpAgent`) opens: "Get our
- * capabilities deck" or "Talk to the team". The deck sits behind a short email
- * form (soft gate, ADR 2026-12-01): the lead goes to the leads Google Sheet via
- * `lib/lead-sheet.ts` (`source: "capabilities-deck"`), then View / Download
- * links to `siteConfig.deckUrl` appear. A returning visitor who already gave an
- * email skips the form (remembered in localStorage, best-effort).
+ * OrbMenu — the panel the floating orb (`AiHelpAgent`) opens: a short form
+ * for the capabilities deck (soft gate, ADR 2026-12-01). Submitting sends the
+ * lead to the leads Google Sheet via `lib/lead-sheet.ts`
+ * (`source: "capabilities-deck"`), downloads `siteConfig.deckUrl` straight
+ * away and closes the panel. The last email used is prefilled next time
+ * (localStorage, best-effort).
  *
- * Accessible dialog: focus moves in on open and back to the orb on close;
- * Escape and an outside click close it. Spring-animated (no CSS keyframes).
+ * Accessible dialog: focus moves to the email field on open and back to the
+ * orb on close; Escape and an outside click close it. Spring-animated.
  */
 
-type View = "menu" | "form" | "done";
 const STORAGE_KEY = "xura-deck-email";
 
 const readSaved = (): string => {
@@ -53,7 +53,6 @@ export const OrbMenu = ({
   onClose: () => void;
   returnFocus: () => void;
 }) => {
-  const [view, setView] = useState<View>("menu");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -65,12 +64,13 @@ export const OrbMenu = ({
   // Reset to the menu each time it opens; focus the first control.
   useEffect(() => {
     if (!open) return;
-    setView("menu");
     setError("");
+    setEmail((e) => e || readSaved());
+    trackEvent("deck_open_form");
     const t = window.setTimeout(
       () =>
         panelRef.current
-          ?.querySelector<HTMLElement>("button, a, input")
+          ?.querySelector<HTMLElement>("input[type=email]")
           ?.focus(),
       30,
     );
@@ -101,15 +101,14 @@ export const OrbMenu = ({
     };
   }, [open, onClose, returnFocus]);
 
-  // Move focus into the new view when it changes.
-  useEffect(() => {
-    if (open)
-      panelRef.current?.querySelector<HTMLElement>("input, button, a")?.focus();
-  }, [view, open]);
-
-  const openDeck = () => {
-    trackEvent("deck_open_form");
-    setView(readSaved() ? "done" : "form");
+  /** Same-origin `download` link: saves the PDF without opening it. */
+  const download = () => {
+    const a = document.createElement("a");
+    a.href = siteConfig.deckUrl;
+    a.download = "Xura capabilities.pdf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   };
 
   const submit = (e: FormEvent) => {
@@ -119,7 +118,7 @@ export const OrbMenu = ({
       setError(msg);
       return;
     }
-    // Honeypot filled → a bot. Show success, send nothing.
+    // Honeypot filled → a bot. Close quietly, send nothing.
     if (!trap) {
       sendToSheet({
         email: email.trim(),
@@ -132,8 +131,11 @@ export const OrbMenu = ({
       });
       trackEvent("deck_request", { page: window.location.pathname });
       save(email.trim());
+      download();
+      trackEvent("deck_download");
     }
-    setView("done");
+    onClose();
+    returnFocus();
   };
 
   const transitions = useTransition(open, {
@@ -151,7 +153,7 @@ export const OrbMenu = ({
           role="dialog"
           aria-modal="false"
           aria-labelledby={titleId}
-          className="pointer-events-auto absolute bottom-[4.75rem] right-0 w-80 origin-bottom-right rounded-2xl border border-line bg-background p-5 text-foreground shadow-product"
+          className="pointer-events-auto absolute bottom-[4.75rem] right-0 w-[22rem] origin-bottom-right overflow-hidden rounded-3xl border border-line bg-background text-foreground shadow-product"
           style={{
             opacity: style.opacity,
             transform: style.y.to(
@@ -159,58 +161,88 @@ export const OrbMenu = ({
             ),
           }}
         >
-          {view === "menu" ? (
-            <>
-              <p id={titleId} className="text-sm font-medium">
-                {ORB_MENU.greeting}
-              </p>
-              <ul className="mt-3 space-y-2">
-                <li>
-                  <button
-                    type="button"
-                    onClick={openDeck}
-                    className="w-full rounded-xl border border-line p-3 text-left transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-foreground"
-                  >
-                    <span className="block text-sm font-medium">
-                      {ORB_MENU.deck.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-muted">
-                      {ORB_MENU.deck.body}
-                    </span>
-                  </button>
-                </li>
-                <li>
-                  <Link
-                    href={TALK_URL}
-                    onClick={onClose}
-                    className="block rounded-xl border border-line p-3 transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-foreground"
-                  >
-                    <span className="block text-sm font-medium">
-                      {ORB_MENU.talk.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-muted">
-                      {ORB_MENU.talk.body}
-                    </span>
-                  </Link>
-                </li>
-              </ul>
-            </>
-          ) : null}
+          {/* Deck cover preview, echoing slide 1 of the PDF. */}
+          <div className="relative h-36 overflow-hidden">
+            <Image
+              src="/assets/photos/hero-team-onsite.webp"
+              alt=""
+              fill
+              sizes="22rem"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/70 to-foreground/30" />
+            <div className="relative flex h-full flex-col justify-between p-4 text-background">
+              <div className="flex items-start justify-between">
+                <span className="flex items-center">
+                  <XuraLogo markOnly className="[&_img]:size-6" />
+                  <ul className="ml-2 flex gap-1">
+                    {DECK_FORM.meta.map((m) => (
+                      <li
+                        key={m}
+                        className="rounded-full bg-background/15 px-2 py-0.5 text-[0.625rem] text-background backdrop-blur-sm"
+                      >
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    returnFocus();
+                  }}
+                  aria-label="Close"
+                  className="flex size-7 items-center justify-center rounded-full bg-background/15 text-sm text-background transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-background/30"
+                >
+                  ✕
+                </button>
+              </div>
+              <div>
+                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-background/70">
+                  {DECK_FORM.eyebrow}
+                </p>
+                <p
+                  id={titleId}
+                  className="mt-1 text-lg font-light leading-tight tracking-tight"
+                >
+                  {DECK_FORM.heading}
+                </p>
+              </div>
+            </div>
+          </div>
 
-          {view === "form" ? (
-            <form onSubmit={submit} noValidate>
-              <p id={titleId} className="text-sm font-medium">
-                {DECK_FORM.heading}
-              </p>
-              <p className="mt-1 text-xs text-muted">{DECK_FORM.lead}</p>
-              <div className="mt-4 space-y-2.5">
-                <label className="block text-xs">
-                  Work email
+          <form onSubmit={submit} noValidate className="p-5">
+            <ul className="space-y-1.5">
+              {DECK_FORM.inside.map((t) => (
+                <li key={t} className="flex items-center gap-2 text-xs">
+                  <span
+                    aria-hidden
+                    className="flex size-4 shrink-0 items-center justify-center rounded-full bg-line-soft text-[0.5625rem]"
+                  >
+                    ✓
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 space-y-2.5">
+              <label className="block">
+                <span className="text-xs font-medium">Work email</span>
+                <span className="relative mt-1 block">
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted"
+                  >
+                    @
+                  </span>
                   <input
                     type="email"
                     name="email"
                     autoComplete="email"
                     required
+                    placeholder="you@company.com"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -218,108 +250,82 @@ export const OrbMenu = ({
                     }}
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? `${titleId}-err` : undefined}
+                    className={`${field} pl-8 ${error ? "border-app-negative" : ""}`}
+                  />
+                </span>
+              </label>
+              {error ? (
+                <p id={`${titleId}-err`} className="text-xs text-app-negative">
+                  {error}
+                </p>
+              ) : null}
+              <div className="grid grid-cols-2 gap-2">
+                <label className="block">
+                  <span className="text-xs font-medium">
+                    Name{" "}
+                    <span className="font-normal text-muted">· optional</span>
+                  </span>
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     className={`mt-1 ${field}`}
                   />
                 </label>
-                {error ? (
-                  <p
-                    id={`${titleId}-err`}
-                    className="text-xs text-app-negative"
-                  >
-                    {error}
-                  </p>
-                ) : null}
-                <div className="grid grid-cols-2 gap-2">
-                  <label className="block text-xs">
-                    Name <span className="text-muted">(optional)</span>
-                    <input
-                      name="name"
-                      autoComplete="name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className={`mt-1 ${field}`}
-                    />
-                  </label>
-                  <label className="block text-xs">
-                    Company <span className="text-muted">(optional)</span>
-                    <input
-                      name="company"
-                      autoComplete="organization"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                      className={`mt-1 ${field}`}
-                    />
-                  </label>
-                </div>
-                {/* Honeypot: hidden from people, tempting to bots. */}
-                <input
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden
-                  value={trap}
-                  onChange={(e) => setTrap(e.target.value)}
-                  className="absolute left-[-9999px] size-px opacity-0"
-                />
+                <label className="block">
+                  <span className="text-xs font-medium">
+                    Company{" "}
+                    <span className="font-normal text-muted">· optional</span>
+                  </span>
+                  <input
+                    name="company"
+                    autoComplete="organization"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    className={`mt-1 ${field}`}
+                  />
+                </label>
               </div>
-              <button
-                type="submit"
-                className="mt-4 w-full rounded-full bg-foreground py-2.5 text-sm font-medium text-background transition-opacity duration-[var(--duration-fast)] ease-entrance hover:opacity-85"
-              >
-                {DECK_FORM.submit}
-              </button>
-              <p className="mt-3 text-[0.6875rem] leading-relaxed text-muted">
-                {DECK_FORM.privacy}{" "}
-                <Link href="/privacy" className="underline underline-offset-2">
-                  privacy policy
-                </Link>
-                .
-              </p>
-              <button
-                type="button"
-                onClick={() => setView("menu")}
-                className="mt-2 text-xs text-muted underline-offset-2 hover:underline"
-              >
-                ← Back
-              </button>
-            </form>
-          ) : null}
+              {/* Honeypot: hidden from people, tempting to bots. */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden
+                value={trap}
+                onChange={(e) => setTrap(e.target.value)}
+                className="absolute left-[-9999px] size-px opacity-0"
+              />
+            </div>
 
-          {view === "done" ? (
-            <>
-              <p id={titleId} className="text-sm font-medium">
-                {DECK_FORM.done.heading}
-              </p>
-              <p className="mt-1 text-xs text-muted">{DECK_FORM.done.lead}</p>
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <a
-                  href={siteConfig.deckUrl}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => trackEvent("deck_view")}
-                  className="rounded-full bg-foreground py-2.5 text-center text-sm font-medium text-background transition-opacity duration-[var(--duration-fast)] ease-entrance hover:opacity-85"
-                >
-                  {DECK_FORM.done.view}
-                </a>
-                <a
-                  href={siteConfig.deckUrl}
-                  download="Xura capabilities.pdf"
-                  onClick={() => trackEvent("deck_download")}
-                  className="rounded-full border border-line py-2.5 text-center text-sm font-medium transition-colors duration-[var(--duration-fast)] ease-entrance hover:border-foreground"
-                >
-                  {DECK_FORM.done.download}
-                </a>
-              </div>
-              <Link
-                href={TALK_URL}
-                onClick={onClose}
-                className="mt-3 block text-center text-xs text-muted underline-offset-2 hover:underline"
+            <button
+              type="submit"
+              className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-foreground py-3 text-sm font-medium text-background transition-opacity duration-[var(--duration-fast)] ease-entrance hover:opacity-90"
+            >
+              <svg
+                aria-hidden
+                viewBox="0 0 16 16"
+                className="size-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                {ORB_MENU.talk.title} →
+                <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+              </svg>
+              {DECK_FORM.submit}
+            </button>
+            <p className="mt-3 text-center text-[0.6875rem] leading-relaxed text-muted">
+              {DECK_FORM.privacy}{" "}
+              <Link href="/privacy" className="underline underline-offset-2">
+                privacy policy
               </Link>
-            </>
-          ) : null}
+              .
+            </p>
+          </form>
         </animated.div>
       ),
   );

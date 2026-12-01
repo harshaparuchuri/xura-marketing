@@ -16,7 +16,7 @@ import { OrbMenu } from "@/components/common/orb-menu";
  *
  * Also hosted by Meera's slot in the AI employees roster (OrbDockSlot), where
  * it takes her accent colour. Clicking it opens `OrbMenu`: the capabilities
- * deck (behind an email form) or Talk to the team.
+ * deck form (email → direct PDF download).
  *
  * Hidden on mobile so it doesn't compete with the WhatsApp CTA.
  */
@@ -71,10 +71,10 @@ export const AiHelpAgent = () => {
           type="button"
           data-orb-trigger
           onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Xura help: get our capabilities deck or talk to the team"
+          aria-label="Get the Xura capabilities deck"
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
-          title="Get our deck or talk to us"
+          title="Get our capabilities deck"
           className="pointer-events-auto block cursor-pointer rounded-full"
           style={{
             width: REST_SIZE,

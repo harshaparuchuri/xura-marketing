@@ -10,6 +10,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-01 — Orb deck form: straight to the form, one-click download, redesign
+- Owner: no menu step. Clicking the orb opens the deck form directly; "Download the deck" sends the lead, downloads the PDF (same-origin `download`, saved as "Xura capabilities.pdf") and closes the panel. No View / "ready" step, no Talk to the team option in the panel.
+- Redesigned panel (22rem): a cover preview echoing slide 1 (team photo, dark gradient, Xura mark, "22 slides · PDF" chips, close button, title), three "inside the deck" points, email field with @ icon and placeholder, optional name/company, full-width download button with icon. Focus lands on the email field; the last email used is prefilled. Copy in `data/deck.ts` (`DECK_FORM` only; `ORB_MENU` removed).
+
 ## 2026-12-01 — Orb menu: capabilities deck behind an email form
 - The floating orb (`AiHelpAgent`, every page, desktop only) is now a button that opens `common/orb-menu.tsx` → `OrbMenu`: "Get our capabilities deck" or "Talk to the team". The deck needs a business email (name and company optional, honeypot field); then View / Download link to `siteConfig.deckUrl` (`/assets/deck/xura-capabilities-56608aa16e86.pdf`). Returning visitors skip the form (localStorage `xura-deck-email`).
 - Leads go to the same Google Sheet as /trial via the new shared `lib/lead-sheet.ts` (`SHEETS_URL`, `sendToSheet`, `CONSUMER_DOMAINS`, `businessEmailError`), with `source: "capabilities-deck"`, `stage: "deck"`, `page`. `TrialForm` now imports from it (behaviour unchanged). GA events: `deck_open_form`, `deck_request`, `deck_view`, `deck_download`.
