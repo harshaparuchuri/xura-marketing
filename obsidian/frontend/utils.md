@@ -57,3 +57,6 @@ exception — note it clearly). Group by domain under `utils/<domain>/`.
 ## Related
 
 [[hooks]] · [[seo-metadata]] · [[smooth-scroll]]
+
+## `lib/lead-sheet.ts` — added 2026-12-01
+The site's only lead channel (static export, no server). `SHEETS_URL` (public Google Apps Script Web App), `sendToSheet(payload)` (GET image beacon + no-cors POST, fire-and-forget), `emailError(value)` (required + well formed; any domain accepted since 2026-12-01). Used by `TrialForm` and `OrbMenu`; always include `source` and `stage` in the payload.

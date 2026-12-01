@@ -60,6 +60,23 @@
   --raw-color-app-green-700: #067647;
   --raw-color-app-red-700: #b42318;
 
+  /* Sample customer brand kits for the /apps branding section — show an app
+     re-themed from a company's brand kit. Coded previews only. */
+  --raw-color-kit-green-600: #0f7b5f;
+  --raw-color-kit-green-400: #4fb393;
+  --raw-color-kit-green-200: #b5e3d2;
+  --raw-color-kit-plum-600: #7a3fb8;
+  --raw-color-kit-plum-400: #a97fd9;
+  --raw-color-kit-plum-200: #dccaf1;
+
+  /* Microsoft Teams UI — used only by the coded Teams message mockup. */
+  --raw-color-teams-purple: #5b5fc7;
+  --raw-color-teams-surface: #f5f5f5;
+
+  /* Slack UI — used only by the coded Slack message mockup. */
+  --raw-color-slack-aubergine: #4a154b;
+  --raw-color-slack-link: #1264a3;
+
   /* Photo treatment (visual reference: wonderful.ai's soft, grainy photos). */
   /* Blur applies only toward the edges (lens falloff), never on the subject. */
   --raw-blur-photo: 10px;
@@ -132,6 +149,10 @@
   --app-brand-soft: var(--raw-color-blue-200);
   --app-positive: var(--raw-color-app-green-700);
   --app-negative: var(--raw-color-app-red-700);
+  --teams-accent: var(--raw-color-teams-purple);
+  --teams-surface: var(--raw-color-teams-surface);
+  --slack-header: var(--raw-color-slack-aubergine);
+  --slack-link: var(--raw-color-slack-link);
 
   --photo-blur: var(--raw-blur-photo);
   --photo-grain-opacity: var(--raw-opacity-photo-grain);
@@ -198,6 +219,10 @@
   --color-app-brand-soft: var(--app-brand-soft);
   --color-app-positive: var(--app-positive);
   --color-app-negative: var(--app-negative);
+  --color-teams-accent: var(--teams-accent);
+  --color-teams-surface: var(--teams-surface);
+  --color-slack-header: var(--slack-header);
+  --color-slack-link: var(--slack-link);
 }
 
 /* Section background palettes by page type (owner, 2026-11-16). FlowField,
@@ -229,6 +254,18 @@
   --field-light-0: url(/assets/textures/field-light-violet-0.webp);
   --field-light-1: url(/assets/textures/field-light-violet-1.webp);
   --field-light-2: url(/assets/textures/field-light-violet-2.webp);
+}
+
+/* Brand-kit themes for coded app previews: re-point the app-* roles. */
+.app-kit-green {
+  --app-brand: var(--raw-color-kit-green-600);
+  --app-brand-mid: var(--raw-color-kit-green-400);
+  --app-brand-soft: var(--raw-color-kit-green-200);
+}
+.app-kit-plum {
+  --app-brand: var(--raw-color-kit-plum-600);
+  --app-brand-mid: var(--raw-color-kit-plum-400);
+  --app-brand-soft: var(--raw-color-kit-plum-200);
 }
 
 .palette-teal {

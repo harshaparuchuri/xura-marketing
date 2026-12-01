@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-11-18
+updated: 2026-12-01
 ---
 
 # Changelog
@@ -9,6 +9,38 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
+
+## 2026-12-01 — Deck form auto-opens after 20 s; slide-fan cover
+- `AiHelpAgent` opens the deck form by itself once per visit, 20 s after the visit started (start time in sessionStorage `xura-visit-start`, so time counts across pages). Never again that visit once shown or once the orb is clicked (`xura-deck-auto-done`); never for visitors who already have the deck (`hasDeck()` from `orb-menu.tsx`); skipped on /trial and /privacy; desktop only. GA event `deck_auto_open`.
+- Cover: the team photo is replaced by three real slide thumbnails from the deck (cover, Apps, Workflows), spring-fanned out when the panel opens, on a dark gradient. Thumbnails in `public/assets/deck-preview/` (720 px WebP, extracted from the PDF's page images; the PDF itself is unchanged). Cover text now "Free download / The Xura capabilities deck".
+- More space between the orb and the panel (`bottom-[5.75rem]`).
+
+## 2026-12-01 — Personal email addresses allowed
+- Owner: removed the consumer-domain filter (gmail.com, outlook.com…) from both the /trial booking form and the orb's deck form. Email is still required and must be well formed (`emailError` in `lib/lead-sheet.ts`, replacing `businessEmailError` and `CONSUMER_DOMAINS`). Labels changed from "Work email" to "Email" in both forms and in the privacy policy.
+
+## 2026-12-01 — Orb deck form: straight to the form, one-click download, redesign
+- Owner: no menu step. Clicking the orb opens the deck form directly; "Download the deck" sends the lead, downloads the PDF (same-origin `download`, saved as "Xura capabilities.pdf") and closes the panel. No View / "ready" step, no Talk to the team option in the panel.
+- Redesigned panel (22rem): a cover preview echoing slide 1 (team photo, dark gradient, Xura mark, "22 slides · PDF" chips, close button, title), three "inside the deck" points, email field with @ icon and placeholder, optional name/company, full-width download button with icon. Focus lands on the email field; the last email used is prefilled. Copy in `data/deck.ts` (`DECK_FORM` only; `ORB_MENU` removed).
+
+## 2026-12-01 — Orb menu: capabilities deck behind an email form
+- The floating orb (`AiHelpAgent`, every page, desktop only) is now a button that opens `common/orb-menu.tsx` → `OrbMenu`: "Get our capabilities deck" or "Talk to the team". The deck needs a business email (name and company optional, honeypot field); then View / Download link to `siteConfig.deckUrl` (`/assets/deck/xura-capabilities-56608aa16e86.pdf`). Returning visitors skip the form (localStorage `xura-deck-email`).
+- Leads go to the same Google Sheet as /trial via the new shared `lib/lead-sheet.ts` (`SHEETS_URL`, `sendToSheet`, `CONSUMER_DOMAINS`, `businessEmailError`), with `source: "capabilities-deck"`, `stage: "deck"`, `page`. `TrialForm` now imports from it (behaviour unchanged). GA events: `deck_open_form`, `deck_request`, `deck_view`, `deck_download`.
+- `robots.txt` disallows `/assets/deck/`. Copy in `data/deck.ts`.
+- Deck PDF added (22 slides, "Hi Xura"), the original file as supplied (15.4 MB, not compressed — owner). Download PDF saves it directly (`download` attribute, same origin). Replace the file at the same path to update it.
+
+## 2026-12-01 — Screen kit groundwork + /workflows lifecycle
+- **Groundwork:** new `graphics/screen-kit.tsx` — `BrowserWindow` (desktop window, 40×25 or 50×31.25rem, full or collapsed icon menu), `PhoneFrame` (moved from `app-builder-previews`, still re-exported there), `ChatBubble` (you / xura / peer) and `Avatar`. New `sections/shared/devices-section.tsx` → `DevicesSection` (desktop + phone + points); /apps `AppsDevices` now wraps it. /apps screens use `BrowserWindow`. New `SlackAlert` phone in `app-reach-previews.tsx` with `--slack-*` tokens.
+- `FlowBuilderPreview` gains `fixed` (always the canvas, 50×31.25rem, for `ScreenFit`); default behaviour unchanged for /platform. Branch labels ("Critical", "Minor") now sit left of the connector and above the cards, so they are never hidden.
+- **/workflows:** hero flow builder at fixed size, then 01 Describe (`WfCreateChat`), 02 Set up (`WfSetupPanel`), 03 Run (`WfRunPreview`), Approve from anywhere (`DevicesSection`: `WfApprovalsInbox` + `WfApprovalPhone` on WhatsApp), 04 Manage (`WfHistoryPanel`), before the existing walkthrough. All on the Deviation to CAPA workflow. Copy: `WF_CREATE`, `WF_SETUP`, `WF_RUN`, `WF_APPROVE`, `WF_MANAGE` in `data/subpages.ts`. Home page untouched.
+
+## 2026-12-01 — /apps lifecycle sections and mobile view
+- Realism pass (owner feedback): desktop screens are 16:10 (lifecycle 40×25rem, Hiring app 50×31.25rem clipped at the bottom, brand tiles 30×18.75rem mini apps with sidebar, KPIs and labelled funnel); phones use one `PhoneFrame` at real proportions (18×37rem). Teams, WhatsApp and email alerts are now full phone screens with message history. Lifecycle screens filled out: chat + live plan, settings with data/members/brand/alert channels, five-stage pipeline board with collapsed icon menu, change chat + versions + v4 diff.
+- All product screens on /apps now render at one fixed design size and scale uniformly (new `common/screen-fit.tsx` → `ScreenFit`), so phones show the same composition as desktop instead of a reflowed one. Stages: lifecycle 40×31.25rem, Hiring app 50×41.25rem, phone 18×34.625rem, brand tiles 20×17.5rem, alerts 20×25rem.
+- New Branding section (`AppsBrand`, `APPS_BRAND`): the Hiring app re-themed by three sample brand kits via `.app-kit-green` / `.app-kit-plum` (re-point `--app-brand*`; new `--raw-color-kit-*` tokens).
+- New Notifications section (`AppsAlerts`, `APPS_ALERTS`): app alerts in Microsoft Teams, WhatsApp and email (`graphics/app-reach-previews.tsx`; new `--teams-accent` / `--teams-surface` tokens). New FAQ "Where do app alerts go?".
+- /apps now walks through 01 Create → 02 Set up → 03 Build → Desktop and mobile → 04 Manage, between "How it's built" and "What's in every app". Copy: `APPS_CREATE`, `APPS_SETUP`, `APPS_BUILD`, `APPS_MOBILE`, `APPS_MANAGE` in `data/apps.ts`; two new FAQs (phone, versions).
+- New coded screens in `graphics/app-builder-previews.tsx`: `AppCreateChat`, `AppSetupPanel`, `AppBoardPreview`, `AppManagePanel`, `HiringAppMobile` (phone frame). New `AppsDevices` section in `sections/apps/apps-sections.tsx` shows the desktop app beside the phone (desktop frame hidden below `md`).
+- `HiringAppMobile` restyled as a realistic phone: titanium-gradient rim, black bezel, large rounded screen, Dynamic Island-style pill, signal/5G/battery status icons, side buttons and a home indicator.
 
 ## 2026-11-21 — Built-at logos moved off home
 - Removed `BuiltAtStrip` and `BuiltAtMarquee` from the home page (and deleted both files): the logo carousel read as a client list (owner). The logos stay on /about only; its label changed from “Where we’ve built” to “Where our teams come from” (`ABOUT_TEAM.builtAt.label`).

@@ -13,6 +13,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // The capabilities deck is unlocked by an email form; keep it out of search.
+      disallow: "/assets/deck/",
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };

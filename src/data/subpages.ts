@@ -482,6 +482,62 @@ export const WF_TEMPLATES = {
   ],
 } as const;
 
+/* Lifecycle sections (ADR 2026-12-01): describe → set up → run → approve → manage. */
+
+export const WF_CREATE = {
+  label: "01 · Describe",
+  heading: "Say what should happen, in plain words",
+  lead: "Describe the process the way you'd explain it to a new colleague. Xura drafts the steps and asks about the cases you didn't mention.",
+  points: [
+    { title: "A draft in seconds", body: "Trigger, data, AI steps, conditions, approvals and actions, laid out in order." },
+    { title: "Questions about the edge cases", body: "What happens to minor cases? Who approves when someone's away? Xura asks before it builds." },
+    { title: "Every step readable", body: "Each step says what it reads and what it produces, so you know exactly what will run." },
+  ],
+} as const;
+
+export const WF_SETUP = {
+  label: "02 · Set up",
+  heading: "Choose who approves and what it may touch",
+  lead: "Before a workflow goes live, set its trigger, its approvers and its limits, then test it on a real record.",
+  points: [
+    { title: "Approvers and backups", body: "Name who signs off at each approval step, and who covers when they're away." },
+    { title: "Guardrails", body: "Decide which systems it can read, which it can write to, and how many runs a day it may make." },
+    { title: "Test on a real record", body: "Run it once on last week's deviation and check every step before turning it on." },
+  ],
+} as const;
+
+export const WF_RUN = {
+  label: "03 · Run",
+  heading: "Watch every run, step by step",
+  lead: "Each run shows what it read, what it found and where it's waiting, with the sources behind every AI step.",
+  points: [
+    { title: "A timeline for every run", body: "Each step with its time and result, so you can see where a run is and why." },
+    { title: "AI steps show their working", body: "The draft root cause comes with the past cases and records it was based on." },
+    { title: "Paused until a person decides", body: "Approval steps wait. Nothing is created in your systems until someone approves." },
+  ],
+} as const;
+
+export const WF_APPROVE = {
+  label: "Approve from anywhere",
+  heading: "Approvals reach people where they are",
+  lead: "Approvers get the request in Teams, on WhatsApp or by email, with the draft and its reasons. They can approve, edit or send it back from their desk or their phone.",
+  points: [
+    { title: "One inbox on the desktop", body: "Every approval waiting for you, across workflows, with the draft ready to edit." },
+    { title: "One tap on the phone", body: "Approve from WhatsApp or Teams. Xura confirms what it created." },
+  ],
+} as const;
+
+export const WF_MANAGE = {
+  label: "04 · Manage",
+  heading: "Runs, retries and versions in one place",
+  lead: "Workflows change as your process does. Ask for a change in chat; every version and every run is kept.",
+  points: [
+    { title: "Run history", body: "Every run with how long it took and how it ended, so you can see the time saved." },
+    { title: "Failures handled", body: "If a system times out, the step is retried and you're told only if it still fails." },
+    { title: "Versioned changes", body: "Ask for a change in chat. See what changed in each version and roll back if needed." },
+  ],
+} as const;
+
 /* ---------- Integrations */
 
 export const INT_CONNECTORS = {

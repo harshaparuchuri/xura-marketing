@@ -40,6 +40,13 @@ export const siteConfig = {
   signinUrl: "https://app.xuralabs.com/",
   /** "Book a 2-day bootcamp" — the on-site request form (`/trial`). */
   demoUrl: "/trial",
+  /**
+   * Capabilities sales deck, unlocked by the orb's email form (soft gate,
+   * ADR 2026-12-01). The suffix keeps the URL unguessable; `/assets/deck/` is
+   * disallowed in robots.txt. Replace the PDF at this path to update the deck;
+   * change the suffix to retire old shared links.
+   */
+  deckUrl: "/assets/deck/xura-capabilities-56608aa16e86.pdf",
   /** Legal entity for the copyright line. */
   legalName: "Xurian Labs LLP",
   /**
