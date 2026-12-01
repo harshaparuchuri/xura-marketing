@@ -5,9 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AiOrb } from "@/components/graphics/ai-orb";
 import { useOrbDock } from "@/hooks/use-orb-dock";
-import { usePathname } from "next/navigation";
-
-import { hasDeck, OrbMenu } from "@/components/common/orb-menu";
+import { OrbMenu } from "@/components/common/orb-menu";
+import {
+  markDeckPromptDone,
+  useDeckAutoOpen,
+} from "@/hooks/use-deck-auto-open";
 import { trackEvent } from "@/lib/analytics";
 
 /**
@@ -21,35 +23,11 @@ import { trackEvent } from "@/lib/analytics";
  * it takes her accent colour. Clicking it opens `OrbMenu`: the capabilities
  * deck form (email → direct PDF download).
  *
- * Auto-open: once per visit, after 20 s on the site (counted across pages via
- * sessionStorage), the deck form opens by itself — unless the visitor already
- * has the deck, has closed it this visit, or is on a skip page (/trial,
- * /privacy). Desktop only, like the orb.
+ * Auto-open: `useDeckAutoOpen` opens the deck form by itself once per visit
+ * after 20 s on the site (desktop). Phones get `MobileDeckPrompt` instead.
  *
- * Hidden on mobile so it doesn't compete with the WhatsApp CTA.
+ * Hidden on mobile, where the deck prompt is a bottom bar + sheet.
  */
-
-const AUTO_OPEN_MS = 20_000;
-const SKIP_AUTO = ["/trial", "/privacy"];
-const SESSION_START = "xura-visit-start";
-const SESSION_DONE = "xura-deck-auto-done";
-
-const session = {
-  get: (k: string): string | null => {
-    try {
-      return window.sessionStorage.getItem(k);
-    } catch {
-      return null;
-    }
-  },
-  set: (k: string, v: string) => {
-    try {
-      window.sessionStorage.setItem(k, v);
-    } catch {
-      // Storage blocked: auto-open may repeat per page load; harmless.
-    }
-  },
-};
 
 const REST_SIZE = 61;
 
@@ -60,27 +38,12 @@ export const AiHelpAgent = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const focusOrb = useCallback(() => buttonRef.current?.focus(), []);
-  const pathname = usePathname();
+  const openMenu = useCallback(() => {
+    trackEvent("deck_auto_open");
+    setMenuOpen(true);
+  }, []);
+  useDeckAutoOpen("(min-width: 768px)", openMenu);
 
-  // Open the deck form by itself once per visit, 20 s after the visit started.
-  useEffect(() => {
-    if (SKIP_AUTO.some((p) => pathname.startsWith(p))) return;
-    if (!window.matchMedia("(min-width: 768px)").matches) return;
-    if (session.get(SESSION_DONE) || hasDeck()) return;
-    const now = Date.now();
-    const start = Number(session.get(SESSION_START)) || now;
-    session.set(SESSION_START, String(start));
-    const t = window.setTimeout(
-      () => {
-        if (session.get(SESSION_DONE) || hasDeck()) return;
-        session.set(SESSION_DONE, "1");
-        trackEvent("deck_auto_open");
-        setMenuOpen(true);
-      },
-      Math.max(0, AUTO_OPEN_MS - (now - start)),
-    );
-    return () => window.clearTimeout(t);
-  }, [pathname]);
   const [anchor, setAnchor] = useState<{ cx: number; cy: number } | null>(null);
 
   // Cache the resting anchor position (bottom-right dock) so the spring can
@@ -122,7 +85,7 @@ export const AiHelpAgent = () => {
           type="button"
           data-orb-trigger
           onClick={() => {
-            session.set(SESSION_DONE, "1");
+            markDeckPromptDone();
             setMenuOpen((o) => !o);
           }}
           aria-label="Get the Xura capabilities deck"

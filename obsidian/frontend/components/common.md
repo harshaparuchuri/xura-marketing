@@ -206,3 +206,6 @@ Client leaf. Renders a coded product screen at a fixed design size (`width`, opt
 
 ## OrbMenu (`common/orb-menu.tsx`) — added 2026-12-01
 Client leaf rendered by `AiHelpAgent` (the floating orb). A spring-animated dialog panel above the orb holding only the capabilities-deck form: a cover preview (three real deck slides from `public/assets/deck-preview/` fanned by a spring, chips, close, title "Get Xura capabilities deck"), three "inside" points, email (required, any domain), name and company (optional), honeypot. Submit sends the lead via `lib/lead-sheet.ts` (`source: "capabilities-deck"`), downloads `siteConfig.deckUrl` directly and closes. Props: `open`, `onClose`, `returnFocus`. Escape / outside click / ✕ close; focus goes to the email field and back to the orb. Copy in `data/deck.ts`. Exports `hasDeck()` (true once this browser submitted the form). `AiHelpAgent` auto-opens it once per visit after 20 s (see changelog).
+
+## MobileDeckPrompt (`common/mobile-deck-prompt.tsx`) — added 2026-12-01
+Client leaf in the root layout, phones only (`md:hidden`). After 20 s (`useDeckAutoOpen("(max-width: 767.98px)")`) a spring-in bottom bar offers the capabilities deck with a ✕ (dismiss = `markDeckPromptDone()`); tapping opens `OrbMenu variant="sheet"` (bottom sheet, dimmed backdrop). `OrbMenu` now takes `variant: "panel" | "sheet"`.

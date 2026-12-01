@@ -1334,3 +1334,8 @@ needed later: a geo-IP consent tool, or Google Consent Mode "advanced"
 **Context:** The owner wants the orb to offer the sales deck behind an email form. The site is a static export on GitHub Pages (ADR-0022), so there is no server for an `/api` route or signed links.
 **Decision:** Reuse the /trial lead pipe (ADR-0020): the browser sends the lead straight to the public Google Apps Script Web App, now shared in `lib/lead-sheet.ts`. The PDF is a soft gate — a static file at an unguessable path, disallowed in robots.txt, linked only after the form. This is the same documented exception to the "browser only calls same-origin `/api/*`" rule that /trial already uses; no secret is involved.
 **Consequences:** Anyone with the link can share the PDF; to retire old links, rename the file and update `siteConfig.deckUrl`. If the site moves to a server host, swap to an `/api/deck` route with signed, expiring links. The Apps Script must accept the `source`, `stage` and `page` fields (it already receives `source` from /trial).
+
+## ADR — Deck prompt on phones is a bar, not a pop-up (2026-12-01)
+**Context:** The desktop orb auto-opens the deck form after 20 s; the orb is hidden on phones. A pop-up that covers the page on mobile is an "intrusive interstitial" for Google and can lower rankings.
+**Decision:** On phones, a slim bottom bar appears after 20 s; the form opens only when tapped, as a bottom sheet. Timer logic lives in one hook (`useDeckAutoOpen`) shared with desktop, and it waits for the cookie banner to close so the two never stack.
+**Consequences:** One prompt per visit across both layouts. To change the delay or skip list, edit `hooks/use-deck-auto-open.ts`.
