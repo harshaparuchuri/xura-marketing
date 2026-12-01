@@ -14,6 +14,7 @@ This is a human-curated log — not a mirror of `git log`.
 - Owner: cover band cut from h-44 to h-28 with smaller slide thumbnails; Xura mark and "Free download" removed; title "Get Xura capabilities deck". Close button on a dark disc so it stays visible over the slides.
 - Labels: "Email ID *" (required), "Name", "Company" — no "optional" hints.
 - Owner: removed the privacy notice line under the download button.
+- "Inside the deck" ticks align to the first line of each point (no longer centred on wrapped points).
 
 ## 2026-12-01 — Deck form auto-opens after 20 s; slide-fan cover
 - `AiHelpAgent` opens the deck form by itself once per visit, 20 s after the visit started (start time in sessionStorage `xura-visit-start`, so time counts across pages). Never again that visit once shown or once the orb is clicked (`xura-deck-auto-done`); never for visitors who already have the deck (`hasDeck()` from `orb-menu.tsx`); skipped on /trial and /privacy; desktop only. GA event `deck_auto_open`.

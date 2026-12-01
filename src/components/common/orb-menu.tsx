@@ -253,7 +253,7 @@ export const OrbMenu = ({
           <form onSubmit={submit} noValidate className="p-5">
             <ul className="space-y-1.5">
               {DECK_FORM.inside.map((t) => (
-                <li key={t} className="flex items-center gap-2 text-xs">
+                <li key={t} className="flex items-start gap-2 text-xs leading-4">
                   <span
                     aria-hidden
                     className="flex size-4 shrink-0 items-center justify-center rounded-full bg-line-soft text-[0.5625rem]"
