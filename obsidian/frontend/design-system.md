@@ -193,6 +193,8 @@ closing, 300 weight, up to 5rem) and `.display-light-md` (section h2s) in
 `.pill-accent` (yellow, for brand-ink bands) and `.pill-lg` (larger hero/CTA pill) in `@layer components` next to `.pill`.
 No new colour tokens: dark bands are `bg-foreground text-background` (the owner rejected brand-ink green surfaces; `--brand-ink` is now only for small in-mockup chips), warm bands `bg-band-sand` + `.texture`, the bootcamp panel `bg-accent`.
 
+**Brand-kit themes and Teams colours (2026-12-01).** `--raw-color-kit-{green,plum}-{600,400,200}` feed `.app-kit-green` / `.app-kit-plum`, which re-point `--app-brand`, `--app-brand-mid`, `--app-brand-soft` inside a coded app preview (the /apps Branding section). `--raw-color-teams-{purple,surface}` → `--teams-accent` / `--teams-surface` → `bg-teams-*`, `border-teams-accent`; only for the coded Teams message mockup.
+
 **WhatsApp UI colours (2026-10-18).** `--raw-color-wa-*` → `--whatsapp-wallpaper
 / bubble-out / action / read / meta`, used only by the coded WhatsApp mockup
 in `graphics/channel-scene.tsx` (as arbitrary-value background and text utilities). They copy
