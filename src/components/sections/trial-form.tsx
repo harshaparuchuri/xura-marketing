@@ -6,14 +6,14 @@ import { useCallback, useState } from "react";
 
 import { CalendlyStep } from "@/components/sections/calendly-step";
 import { DIAL_CODES } from "@/lib/dial-codes";
-import { CONSUMER_DOMAINS, sendToSheet } from "@/lib/lead-sheet";
+import { emailError, sendToSheet } from "@/lib/lead-sheet";
 import { siteConfig } from "@/lib/site";
 
 /**
  * Bootcamp request form (`/trial`, the "Book a 2-day bootcamp" destination), in two steps
  * like viktor.com/contact-sales:
  *
- * 1. Work email only → "Continue". A partial lead (email, `stage: "email"`)
+ * 1. Email only → "Continue". A partial lead (email, `stage: "email"`)
  *    is sent to the sheet straight away, so drop-offs are still captured.
  * 2. The rest of the details → "Book my demo" sends the full lead
  *    (`stage: "details"`). The email shows at the top with a "Change" link.
@@ -26,7 +26,7 @@ import { siteConfig } from "@/lib/site";
  * - Fields: name, email, jobTitle, company, phone (optional, sent as
  *   "<dial code> <number>" from the country picker + input), useCase, plus
  *   `source` and `ts` stamped at submit time.
- * - Blocks consumer email domains inline (asks for a business address).
+ * - Accepts any email domain (personal addresses allowed, owner 2026-12-01).
  * - Submits twice for durability: an `Image().src` GET beacon (URL-encoded, no
  *   CORS worries) AND a `fetch(..., { mode: "no-cors" })` JSON POST. Either
  *   one lands in the Google Sheet; both is belt-and-braces.
@@ -65,14 +65,7 @@ type Errors = Partial<Record<keyof Values, string>>;
 
 function validateField(name: keyof Values, value: string): string {
   if (REQUIRED.includes(name) && !value) return "Required";
-  if (name === "email") {
-    if (!value) return "Required";
-    const at = value.indexOf("@");
-    const dot = value.lastIndexOf(".");
-    if (at < 1 || dot < at + 2) return "Enter a valid email";
-    const domain = value.split("@")[1]?.toLowerCase() ?? "";
-    if (CONSUMER_DOMAINS.has(domain)) return "Please use your business email";
-  }
+  if (name === "email") return emailError(value);
   if (name === "phone" && value) {
     const digits = value.replace(/\D/g, "");
     if (
@@ -251,7 +244,7 @@ export const TrialForm = () => {
       <form onSubmit={onContinue} noValidate>
         <Progress step={1} total={totalSteps} />
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium">Work email</span>
+          <span className="mb-1.5 block text-sm font-medium">Email</span>
           <input
             data-field="email"
             type="email"

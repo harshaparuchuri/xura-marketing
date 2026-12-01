@@ -10,6 +10,9 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-01 — Personal email addresses allowed
+- Owner: removed the consumer-domain filter (gmail.com, outlook.com…) from both the /trial booking form and the orb's deck form. Email is still required and must be well formed (`emailError` in `lib/lead-sheet.ts`, replacing `businessEmailError` and `CONSUMER_DOMAINS`). Labels changed from "Work email" to "Email" in both forms and in the privacy policy.
+
 ## 2026-12-01 — Orb deck form: straight to the form, one-click download, redesign
 - Owner: no menu step. Clicking the orb opens the deck form directly; "Download the deck" sends the lead, downloads the PDF (same-origin `download`, saved as "Xura capabilities.pdf") and closes the panel. No View / "ready" step, no Talk to the team option in the panel.
 - Redesigned panel (22rem): a cover preview echoing slide 1 (team photo, dark gradient, Xura mark, "22 slides · PDF" chips, close button, title), three "inside the deck" points, email field with @ icon and placeholder, optional name/company, full-width download button with icon. Focus lands on the email field; the last email used is prefilled. Copy in `data/deck.ts` (`DECK_FORM` only; `ORB_MENU` removed).

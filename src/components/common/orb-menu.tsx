@@ -8,7 +8,7 @@ import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { XuraLogo } from "@/components/brand/logo";
 import { DECK_FORM } from "@/data/deck";
 import { trackEvent } from "@/lib/analytics";
-import { businessEmailError, sendToSheet } from "@/lib/lead-sheet";
+import { emailError, sendToSheet } from "@/lib/lead-sheet";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -113,7 +113,7 @@ export const OrbMenu = ({
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const msg = businessEmailError(email);
+    const msg = emailError(email);
     if (msg) {
       setError(msg);
       return;
@@ -229,7 +229,7 @@ export const OrbMenu = ({
 
             <div className="mt-4 space-y-2.5">
               <label className="block">
-                <span className="text-xs font-medium">Work email</span>
+                <span className="text-xs font-medium">Email</span>
                 <span className="relative mt-1 block">
                   <span
                     aria-hidden

@@ -85,7 +85,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
         rows: [
           [
             "Demo requests on our website",
-            "Work email, name, job title, company, and optionally your mobile number (with country code) and primary use case, plus the page and time of the request. We save your email as soon as you continue past the first step, so we can follow up even if you don't finish the form.",
+            "Email, name, job title, company, and optionally your mobile number (with country code) and primary use case, plus the page and time of the request. We save your email as soon as you continue past the first step, so we can follow up even if you don't finish the form.",
           ],
           [
             "Meeting bookings",

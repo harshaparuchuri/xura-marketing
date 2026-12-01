@@ -13,30 +13,13 @@
 export const SHEETS_URL =
   "https://script.google.com/macros/s/AKfycbx8KkFR3QUmLwg7MSKvn-AjJ97PwD1QlurNdiIvyT4QtXop9Cb7Xn0nboaYMm7i58WC/exec";
 
-/** Consumer email domains; forms ask for a business address instead. */
-export const CONSUMER_DOMAINS = new Set([
-  "gmail.com",
-  "yahoo.com",
-  "hotmail.com",
-  "outlook.com",
-  "icloud.com",
-  "aol.com",
-  "protonmail.com",
-  "mail.com",
-  "ymail.com",
-  "live.com",
-  "msn.com",
-]);
-
-/** Returns an error message for an invalid or consumer email, else "". */
-export function businessEmailError(value: string): string {
+/** Returns an error message for a missing or malformed email, else "". Any domain is accepted. */
+export function emailError(value: string): string {
   const v = value.trim();
   if (!v) return "Required";
   const at = v.indexOf("@");
   const dot = v.lastIndexOf(".");
   if (at < 1 || dot < at + 2) return "Enter a valid email";
-  if (CONSUMER_DOMAINS.has(v.split("@")[1]?.toLowerCase() ?? ""))
-    return "Please use your business email";
   return "";
 }
 
