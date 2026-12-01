@@ -8,5 +8,4 @@ export const DECK_FORM = {
     "Security, pricing and what we need from you",
   ],
   submit: "Download the deck",
-  privacy: "We use your details to follow up about Xura. See our",
 } as const;

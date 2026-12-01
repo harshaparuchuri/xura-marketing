@@ -2,7 +2,6 @@
 
 import { animated, useSpring, useTransition } from "@react-spring/web";
 import Image from "next/image";
-import Link from "next/link";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 
 import { DECK_FORM } from "@/data/deck";
@@ -356,13 +355,6 @@ export const OrbMenu = ({
               </svg>
               {DECK_FORM.submit}
             </button>
-            <p className="mt-3 text-center text-[0.6875rem] leading-relaxed text-muted">
-              {DECK_FORM.privacy}{" "}
-              <Link href="/privacy" className="underline underline-offset-2">
-                privacy policy
-              </Link>
-              .
-            </p>
           </form>
         </animated.div>
       ),
