@@ -24,10 +24,10 @@ export const AppsBrand = () => (
         lead={APPS_BRAND.lead}
         center
       />
-      <ul className="mx-auto mt-14 grid max-w-[64rem] gap-6 md:grid-cols-3">
+      <ul className="mt-14 grid gap-6 md:grid-cols-3">
         {APPS_BRAND.kits.map((k, i) => (
           <Reveal key={k.company} tag="li" delay={i * 60}>
-            <ScreenFit width={20} height={17.5}>
+            <ScreenFit width={30} height={18.75}>
               <AppBrandTile {...k} />
             </ScreenFit>
             <p className="mt-4 text-center text-sm text-muted">
@@ -57,7 +57,7 @@ export const AppsAlerts = () => (
         lead={APPS_ALERTS.lead}
         center
       />
-      <ul className="mx-auto mt-14 grid max-w-[64rem] gap-8 md:grid-cols-3">
+      <ul className="mx-auto mt-14 grid max-w-[64rem] gap-10 md:grid-cols-3">
         {APPS_ALERTS.channels.map((c, i) => {
           const Screen = ALERTS[i];
           return (
@@ -65,9 +65,9 @@ export const AppsAlerts = () => (
               key={c.title}
               tag="li"
               delay={i * 60}
-              className="mx-auto w-full max-w-[22rem]"
+              className="mx-auto w-full max-w-[18rem]"
             >
-              <ScreenFit width={20} height={25}>
+              <ScreenFit width={18} height={37}>
                 <Screen />
               </ScreenFit>
               <h3 className="mt-6 text-base font-medium">{c.title}</h3>

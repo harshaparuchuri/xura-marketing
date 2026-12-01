@@ -11,6 +11,7 @@ This is a human-curated log — not a mirror of `git log`.
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
 ## 2026-12-01 — /apps lifecycle sections and mobile view
+- Realism pass (owner feedback): desktop screens are 16:10 (lifecycle 40×25rem, Hiring app 50×31.25rem clipped at the bottom, brand tiles 30×18.75rem mini apps with sidebar, KPIs and labelled funnel); phones use one `PhoneFrame` at real proportions (18×37rem). Teams, WhatsApp and email alerts are now full phone screens with message history. Lifecycle screens filled out: chat + live plan, settings with data/members/brand/alert channels, five-stage pipeline board with collapsed icon menu, change chat + versions + v4 diff.
 - All product screens on /apps now render at one fixed design size and scale uniformly (new `common/screen-fit.tsx` → `ScreenFit`), so phones show the same composition as desktop instead of a reflowed one. Stages: lifecycle 40×31.25rem, Hiring app 50×41.25rem, phone 18×34.625rem, brand tiles 20×17.5rem, alerts 20×25rem.
 - New Branding section (`AppsBrand`, `APPS_BRAND`): the Hiring app re-themed by three sample brand kits via `.app-kit-green` / `.app-kit-plum` (re-point `--app-brand*`; new `--raw-color-kit-*` tokens).
 - New Notifications section (`AppsAlerts`, `APPS_ALERTS`): app alerts in Microsoft Teams, WhatsApp and email (`graphics/app-reach-previews.tsx`; new `--teams-accent` / `--teams-surface` tokens). New FAQ "Where do app alerts go?".

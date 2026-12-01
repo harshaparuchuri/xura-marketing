@@ -47,8 +47,8 @@ export const AppsView = () => (
         name="Apps"
         variant={1}
       >
-        <ScreenFit width={50} height={41.25}>
-          <HiringAppPreview />
+        <ScreenFit width={50} height={31.25}>
+          <HiringAppPreview className="h-[31.25rem] w-[50rem]" />
         </ScreenFit>
       </PageHero>
       <AppsSteps />
@@ -57,7 +57,7 @@ export const AppsView = () => (
         {...APPS_CREATE}
         variant={0}
         visual={
-          <ScreenFit width={40} height={31.25}>
+          <ScreenFit width={40} height={25}>
             <AppCreateChat />
           </ScreenFit>
         }
@@ -67,7 +67,7 @@ export const AppsView = () => (
         {...APPS_SETUP}
         variant={2}
         visual={
-          <ScreenFit width={40} height={31.25}>
+          <ScreenFit width={40} height={25}>
             <AppSetupPanel />
           </ScreenFit>
         }
@@ -78,19 +78,19 @@ export const AppsView = () => (
         {...APPS_BUILD}
         variant={1}
         visual={
-          <ScreenFit width={40} height={31.25}>
+          <ScreenFit width={40} height={25}>
             <AppBoardPreview />
           </ScreenFit>
         }
       />
       <AppsDevices
         desktop={
-          <ScreenFit width={50} height={41.25}>
-            <HiringAppPreview />
+          <ScreenFit width={50} height={31.25}>
+            <HiringAppPreview className="h-[31.25rem] w-[50rem]" />
           </ScreenFit>
         }
         phone={
-          <ScreenFit width={18} height={34.625}>
+          <ScreenFit width={18} height={37}>
             <HiringAppMobile />
           </ScreenFit>
         }
@@ -101,7 +101,7 @@ export const AppsView = () => (
         {...APPS_MANAGE}
         variant={0}
         visual={
-          <ScreenFit width={40} height={31.25}>
+          <ScreenFit width={40} height={25}>
             <AppManagePanel />
           </ScreenFit>
         }
