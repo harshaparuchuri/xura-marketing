@@ -2,10 +2,8 @@
 
 import { animated, useSpring, useTransition } from "@react-spring/web";
 import Image from "next/image";
-import Link from "next/link";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 
-import { XuraLogo } from "@/components/brand/logo";
 import { DECK_FORM } from "@/data/deck";
 import { trackEvent } from "@/lib/analytics";
 import { emailError, sendToSheet } from "@/lib/lead-sheet";
@@ -178,19 +176,19 @@ export const OrbMenu = ({
           }}
         >
           {/* Deck preview: real slides from the PDF, fanned out when the panel opens. */}
-          <div className="relative h-44 overflow-hidden bg-foreground">
+          <div className="relative h-28 overflow-hidden bg-foreground">
             <div
               aria-hidden
               className="absolute inset-0 bg-gradient-to-br from-foreground via-foreground to-app-brand/45"
             />
             <div
               aria-hidden
-              className="absolute -bottom-3 right-[-3.25rem] h-36 w-60"
+              className="absolute -bottom-4 right-[-3rem] h-28 w-52"
             >
               {SLIDES.map((sl, i) => (
                 <animated.span
                   key={sl.src}
-                  className="absolute bottom-0 right-0 block w-44 overflow-hidden rounded-md shadow-product ring-1 ring-background/15"
+                  className="absolute bottom-0 right-0 block w-36 overflow-hidden rounded-md shadow-product ring-1 ring-background/15"
                   style={{
                     transformOrigin: "bottom right",
                     transform: fan.t.to(
@@ -218,8 +216,7 @@ export const OrbMenu = ({
             <div className="relative z-10 flex h-full flex-col justify-between p-4 text-background">
               <div className="flex items-start justify-between">
                 <span className="flex items-center">
-                  <XuraLogo markOnly className="[&_img]:size-6" />
-                  <ul className="ml-2 flex gap-1">
+                  <ul className="flex gap-1">
                     {DECK_FORM.meta.map((m) => (
                       <li
                         key={m}
@@ -237,18 +234,15 @@ export const OrbMenu = ({
                     returnFocus();
                   }}
                   aria-label="Close"
-                  className="flex size-7 items-center justify-center rounded-full bg-background/15 text-sm text-background transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-background/30"
+                  className="flex size-7 items-center justify-center rounded-full bg-foreground/80 text-sm text-background ring-1 ring-background/20 backdrop-blur-sm transition-colors duration-[var(--duration-fast)] ease-entrance hover:bg-foreground"
                 >
                   ✕
                 </button>
               </div>
               <div className="max-w-[9.5rem]">
-                <p className="text-[0.6875rem] font-medium uppercase tracking-wider text-background/70">
-                  {DECK_FORM.eyebrow}
-                </p>
                 <p
                   id={titleId}
-                  className="mt-1 text-lg font-light leading-tight tracking-tight"
+                  className="text-lg font-light leading-tight tracking-tight"
                 >
                   {DECK_FORM.heading}
                 </p>
@@ -259,7 +253,7 @@ export const OrbMenu = ({
           <form onSubmit={submit} noValidate className="p-5">
             <ul className="space-y-1.5">
               {DECK_FORM.inside.map((t) => (
-                <li key={t} className="flex items-center gap-2 text-xs">
+                <li key={t} className="flex items-start gap-2 text-xs leading-4">
                   <span
                     aria-hidden
                     className="flex size-4 shrink-0 items-center justify-center rounded-full bg-line-soft text-[0.5625rem]"
@@ -273,7 +267,12 @@ export const OrbMenu = ({
 
             <div className="mt-4 space-y-2.5">
               <label className="block">
-                <span className="text-xs font-medium">Email</span>
+                <span className="text-xs font-medium">
+                  Email ID{" "}
+                  <span aria-hidden className="text-app-negative">
+                    *
+                  </span>
+                </span>
                 <span className="relative mt-1 block">
                   <span
                     aria-hidden
@@ -305,10 +304,7 @@ export const OrbMenu = ({
               ) : null}
               <div className="grid grid-cols-2 gap-2">
                 <label className="block">
-                  <span className="text-xs font-medium">
-                    Name{" "}
-                    <span className="font-normal text-muted">· optional</span>
-                  </span>
+                  <span className="text-xs font-medium">Name</span>
                   <input
                     name="name"
                     autoComplete="name"
@@ -318,10 +314,7 @@ export const OrbMenu = ({
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-medium">
-                    Company{" "}
-                    <span className="font-normal text-muted">· optional</span>
-                  </span>
+                  <span className="text-xs font-medium">Company</span>
                   <input
                     name="company"
                     autoComplete="organization"
@@ -362,13 +355,6 @@ export const OrbMenu = ({
               </svg>
               {DECK_FORM.submit}
             </button>
-            <p className="mt-3 text-center text-[0.6875rem] leading-relaxed text-muted">
-              {DECK_FORM.privacy}{" "}
-              <Link href="/privacy" className="underline underline-offset-2">
-                privacy policy
-              </Link>
-              .
-            </p>
           </form>
         </animated.div>
       ),
