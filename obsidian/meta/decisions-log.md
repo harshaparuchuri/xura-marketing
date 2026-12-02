@@ -1345,3 +1345,8 @@ needed later: a geo-IP consent tool, or Google Consent Mode "advanced"
 **Context.** Deck leads from phones were missing from the sheet: the fire-and-forget send raced the PDF download, which some phone browsers open in place of the page, cancelling the request.
 **Decision.** `sendToSheet` POSTs with `keepalive: true`, and any download or navigation right after a send waits `SHEET_SEND_GRACE_MS` (400 ms). Honeypots use a non-semantic name that autofill and password managers skip; a filled honeypot drops the lead but never blocks the visitor's download.
 **Consequences.** Still no confirmation from the Apps Script (no-cors), so verify in the sheet. Rows may still arrive twice (GET beacon + POST), as before.
+
+## ADR — Deck leads in their own sheet tab (2026-12-02)
+**Context.** The Apps Script upserts one row per email. Deck downloads in the same tab as /trial leads would overwrite a booked lead's Source, and `deck` is not one of the trial stages.
+**Decision.** One script, one URL: the script routes `source: "capabilities-deck"` to a `Deck Downloads` tab (one row per email, `Downloads` counter), everything else to the first tab. The script source is kept in the vault ([[lead-sheet]]) since Apps Script isn't in the repo.
+**Consequences.** No site change. Any script edit must be republished as a new version of the existing deployment, never a new deployment (new URL).

@@ -17,6 +17,8 @@ database or authentication.
 - **Shared API helpers** — `src/lib/api/` (`handle`, `ApiError`) and the
   client-side `src/lib/api-client.ts`.
 
+- **Lead sheet** — leads go browser → Google Apps Script → "Xura Waitlist" sheet. Script, tabs and republish steps: [[lead-sheet]].
+
 ## What does not exist yet
 
 - Database & ORM

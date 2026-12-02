@@ -10,6 +10,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-02 — Lead sheet fixed; deck leads get their own tab
+- No lead (any form, any device) had been saved since 2026-12-01 20:04 UTC: the deployed Apps Script didn't match the restructured sheet. Owner republished the current script to the same deployment URL; test rows confirmed in both tabs.
+- Script now sends `source: "capabilities-deck"` leads to a new **Deck Downloads** tab (Stage `deck`, new `Page` and `Downloads` columns); /trial leads stay in the first tab, which gains an empty `Page` column. Script, tabs and republish steps now in the vault: [[lead-sheet]].
+
 ## 2026-12-02 — Deck leads from phones reach the sheet
 - Owner reported no sheet rows for deck requests made from a phone. Likely cause: the PDF download started straight after the fire-and-forget send, and phone browsers that open the PDF in place of the page (in-app browsers) cancelled the request.
 - `lib/lead-sheet.ts`: the POST now uses `keepalive: true` (finishes even if the page unloads); new `SHEET_SEND_GRACE_MS` (400 ms).
