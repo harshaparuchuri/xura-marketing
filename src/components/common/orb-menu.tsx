@@ -6,7 +6,11 @@ import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 
 import { DECK_FORM } from "@/data/deck";
 import { trackEvent } from "@/lib/analytics";
-import { emailError, sendToSheet } from "@/lib/lead-sheet";
+import {
+  emailError,
+  SHEET_SEND_GRACE_MS,
+  sendToSheet,
+} from "@/lib/lead-sheet";
 import { siteConfig } from "@/lib/site";
 
 /**
@@ -138,8 +142,11 @@ export const OrbMenu = ({
       setError(msg);
       return;
     }
-    // Honeypot filled → a bot. Close quietly, send nothing.
-    if (!trap) {
+    // Honeypot filled → probably a bot: send nothing, but still hand over the
+    // PDF in case a person's autofill filled it.
+    if (trap) {
+      download();
+    } else {
       sendToSheet({
         email: email.trim(),
         name: name.trim(),
@@ -151,7 +158,9 @@ export const OrbMenu = ({
       });
       trackEvent("deck_request", { page: window.location.pathname });
       save(email.trim());
-      download();
+      // Let the lead get out before the download: on some phones (in-app
+      // browsers) the PDF opens in place of the page and would cancel it.
+      window.setTimeout(download, SHEET_SEND_GRACE_MS);
       trackEvent("deck_download");
     }
     onClose();
@@ -346,9 +355,11 @@ export const OrbMenu = ({
               {/* Honeypot: hidden from people, tempting to bots. */}
               <input
                 type="text"
-                name="website"
+                name="xr_hp_field"
                 tabIndex={-1}
                 autoComplete="off"
+                data-1p-ignore
+                data-lpignore="true"
                 aria-hidden
                 value={trap}
                 onChange={(e) => setTrap(e.target.value)}

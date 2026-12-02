@@ -1340,3 +1340,8 @@ needed later: a geo-IP consent tool, or Google Consent Mode "advanced"
 **Decision:** On phones, a slim bottom bar appears after 20 s; the form opens only when tapped, as a bottom sheet. Timer logic lives in one hook (`useDeckAutoOpen`) shared with desktop, and it waits for the cookie banner to close so the two never stack.
 **Consequences:** One prompt per visit across both layouts. To change the delay or skip list, edit `hooks/use-deck-auto-open.ts`.
 **Update (same day):** delay shortened to 7 s for both layouts (owner).
+
+## ADR — Lead sends must survive the page unloading (2026-12-02)
+**Context.** Deck leads from phones were missing from the sheet: the fire-and-forget send raced the PDF download, which some phone browsers open in place of the page, cancelling the request.
+**Decision.** `sendToSheet` POSTs with `keepalive: true`, and any download or navigation right after a send waits `SHEET_SEND_GRACE_MS` (400 ms). Honeypots use a non-semantic name that autofill and password managers skip; a filled honeypot drops the lead but never blocks the visitor's download.
+**Consequences.** Still no confirmation from the Apps Script (no-cors), so verify in the sheet. Rows may still arrive twice (GET beacon + POST), as before.

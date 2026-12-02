@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Changelog
@@ -9,6 +9,11 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
+
+## 2026-12-02 — Deck leads from phones reach the sheet
+- Owner reported no sheet rows for deck requests made from a phone. Likely cause: the PDF download started straight after the fire-and-forget send, and phone browsers that open the PDF in place of the page (in-app browsers) cancelled the request.
+- `lib/lead-sheet.ts`: the POST now uses `keepalive: true` (finishes even if the page unloads); new `SHEET_SEND_GRACE_MS` (400 ms).
+- `OrbMenu`: the PDF download waits `SHEET_SEND_GRACE_MS` after the send. Honeypot renamed `website` → `xr_hp_field` and marked ignore for password managers, so phone autofill can't fill it; if it is filled, nothing is sent but the PDF still downloads.
 
 ## 2026-12-01 — Deck prompt delay 20 s → 7 s
 - Owner: the deck prompt (desktop panel and phone bar) now appears 7 s into the visit instead of 20 s (`AUTO_OPEN_MS` in `hooks/use-deck-auto-open.ts`). Still counts across pages (e.g. 4 s on one page + 3 s on the next), once per visit, same skips.
