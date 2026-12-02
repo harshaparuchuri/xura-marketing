@@ -13,6 +13,9 @@
 export const SHEETS_URL =
   "https://script.google.com/macros/s/AKfycbx8KkFR3QUmLwg7MSKvn-AjJ97PwD1QlurNdiIvyT4QtXop9Cb7Xn0nboaYMm7i58WC/exec";
 
+/** Wait this long after `sendToSheet` before a download or navigation. */
+export const SHEET_SEND_GRACE_MS = 400;
+
 /** Returns an error message for a missing or malformed email, else "". Any domain is accepted. */
 export function emailError(value: string): string {
   const v = value.trim();
@@ -23,7 +26,13 @@ export function emailError(value: string): string {
   return "";
 }
 
-/** Fire-and-forget send to the Apps Script: GET beacon + no-cors POST. */
+/**
+ * Fire-and-forget send to the Apps Script: GET beacon + no-cors POST.
+ * The POST uses `keepalive`, so the browser finishes it even if the page
+ * unloads straight after (e.g. a phone opening the deck PDF in place of the
+ * page). Callers that navigate or download right after should wait
+ * `SHEET_SEND_GRACE_MS` so the GET beacon also gets out.
+ */
 export function sendToSheet(payload: Record<string, string>) {
   const params = Object.entries(payload)
     .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
@@ -37,6 +46,7 @@ export function sendToSheet(payload: Record<string, string>) {
     void fetch(SHEETS_URL, {
       method: "POST",
       mode: "no-cors",
+      keepalive: true,
       body: JSON.stringify(payload),
     }).catch(() => {
       // Offline or blocked (e.g. an ad blocker); the GET beacon still tries.

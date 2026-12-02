@@ -59,4 +59,4 @@ exception — note it clearly). Group by domain under `utils/<domain>/`.
 [[hooks]] · [[seo-metadata]] · [[smooth-scroll]]
 
 ## `lib/lead-sheet.ts` — added 2026-12-01
-The site's only lead channel (static export, no server). `SHEETS_URL` (public Google Apps Script Web App), `sendToSheet(payload)` (GET image beacon + no-cors POST, fire-and-forget), `emailError(value)` (required + well formed; any domain accepted since 2026-12-01). Used by `TrialForm` and `OrbMenu`; always include `source` and `stage` in the payload.
+The site's only lead channel (static export, no server). `SHEETS_URL` (public Google Apps Script Web App), `sendToSheet(payload)` (GET image beacon + no-cors `keepalive` POST, fire-and-forget; the POST survives the page unloading), `SHEET_SEND_GRACE_MS` (400 ms — wait this long after sending before a download or navigation), `emailError(value)` (required + well formed; any domain accepted since 2026-12-01). Used by `TrialForm` and `OrbMenu`; always include `source` and `stage` in the payload. Deck leads (`source: "capabilities-deck"`) land in the sheet's `Deck Downloads` tab, the rest in the first tab — see [[lead-sheet]].

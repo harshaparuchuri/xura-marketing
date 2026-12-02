@@ -24,7 +24,8 @@ import { trackEvent } from "@/lib/analytics";
  * deck form (email → direct PDF download).
  *
  * Auto-open: `useDeckAutoOpen` opens the deck form by itself once per visit
- * after 7 s on the site (desktop). Phones get `MobileDeckPrompt` instead.
+ * after 7 s on the site (desktop), except for visitors who already downloaded
+ * the deck — they open it from the orb. Phones get `MobileDeckPrompt` instead.
  *
  * Hidden on mobile, where the deck prompt is a bottom bar + sheet.
  */
@@ -42,7 +43,9 @@ export const AiHelpAgent = () => {
     trackEvent("deck_auto_open");
     setMenuOpen(true);
   }, []);
-  useDeckAutoOpen("(min-width: 768px)", openMenu);
+  useDeckAutoOpen("(min-width: 768px)", openMenu, {
+    skipPastDownloaders: true,
+  });
 
   const [anchor, setAnchor] = useState<{ cx: number; cy: number } | null>(null);
 
