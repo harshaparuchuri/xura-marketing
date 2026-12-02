@@ -10,8 +10,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
-## 2026-12-02 — Deck prompt also for past downloaders
-- Owner: the deck prompt (desktop panel, phone bar) now shows once per visit on any page for everyone, including visitors who already downloaded the deck. Before, it never showed again on a browser that had submitted the form. `hasDeck()` removed from `orb-menu.tsx`; the saved email still prefills the form. Still skipped on /trial and /privacy; still once per visit.
+## 2026-12-02 — Deck prompt: phones for everyone, desktop for new visitors
+- Owner: on phones the deck bar now shows once per visit to everyone, including visitors who already downloaded the deck (before, it never came back on a browser that had submitted the form, and phones have no other way to get the deck).
+- Desktop unchanged: the panel auto-opens once per visit only for visitors who haven't downloaded; past downloaders open it from the orb (email prefilled).
+- `useDeckAutoOpen` takes a third arg `{ skipPastDownloaders }` (desktop passes `true`). Still skipped on /trial and /privacy; still once per visit.
 
 ## 2026-12-02 — Lead sheet fixed; deck leads get their own tab
 - No lead (any form, any device) had been saved since 2026-12-01 20:04 UTC: the deployed Apps Script didn't match the restructured sheet. Owner republished the current script to the same deployment URL; test rows confirmed in both tabs.
