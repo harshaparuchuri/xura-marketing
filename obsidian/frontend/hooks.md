@@ -53,4 +53,4 @@ presentational components. Use [[templates/hook-note]] to document it here.
 [[animation-system]] · [[smooth-scroll]] · [[utils]]
 
 ## `useDeckAutoOpen(media, onFire)` — `hooks/use-deck-auto-open.ts` (2026-12-01)
-Fires `onFire` once per visit, 7 s after the visit started (sessionStorage `xura-visit-start`, so it counts across pages), only when `media` matches. Skips /trial and /privacy, visitors who have the deck (`hasDeck()`), and visits where the prompt was already shown or dismissed (`xura-deck-auto-done`; set it with `markDeckPromptDone()`). Waits while the cookie banner is visible. Used by `AiHelpAgent` (desktop) and `MobileDeckPrompt` (phones).
+Fires `onFire` once per visit, 7 s after the visit started (sessionStorage `xura-visit-start`, so it counts across pages), only when `media` matches. Skips /trial and /privacy, and visits where the prompt was already shown or dismissed (`xura-deck-auto-done`; set it with `markDeckPromptDone()`). Waits while the cookie banner is visible. Visitors who already downloaded the deck still get it once on each new visit (since 2026-12-02). Used by `AiHelpAgent` (desktop) and `MobileDeckPrompt` (phones).

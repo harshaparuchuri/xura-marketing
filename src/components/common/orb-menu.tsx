@@ -36,9 +36,6 @@ const SLIDES = [
   { src: "/assets/deck-preview/slide-01.webp", x: 0, y: 0, r: 0 },
 ] as const;
 
-/** True once this browser has submitted the deck form. */
-export const hasDeck = (): boolean => readSaved() !== "";
-
 const readSaved = (): string => {
   try {
     return window.localStorage.getItem(STORAGE_KEY) ?? "";
