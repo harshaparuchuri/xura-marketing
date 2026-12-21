@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   //   - `/industries/[slug]` needs a `generateStaticParams` — already wired.
   output: "export",
 
+  // Preview builds only (PREVIEW_RELATIVE=1): relative asset URLs so the
+  // exported page also works when hosted under a sub-path (e.g. the private
+  // claude.ai preview). Normal builds are unaffected.
+  ...(process.env.PREVIEW_RELATIVE === "1" ? { assetPrefix: "." } : {}),
+
   // Drop the `X-Powered-By: Next.js` response header.
   poweredByHeader: false,
 

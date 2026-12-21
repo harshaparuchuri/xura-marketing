@@ -89,3 +89,4 @@ and add an ADR to [[decisions-log]].
 
 > [!note] Fonts (2026-11-16)
 > Fonts are self-hosted only (`next/font/local`, files in `src/fonts/`). `next/font/google` is no longer used: the Bitter serif was removed (unused on the live site) and Google Fonts fetches at build time had failed in CI.
+> Creator page only (2026-12-20): **VT323** and **Monoton** (SIL OFL, woff2 copied from @fontsource, no package dependency), loaded by `views/pulse-creators.tsx`. (Unbounded, briefly used by the Screening Room, was removed 2026-12-20 when the page moved to Xura styling.)

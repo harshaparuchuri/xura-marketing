@@ -60,7 +60,9 @@ const files = walk(OUT).filter((f) => !SKIP.has(routeOf(f)));
 const routes = new Set(files.map(routeOf));
 // Pages deliberately kept out of the index (noindex + not in the sitemap).
 // /trial is a form page; /bootcamp is the page that ranks for that intent.
-const NOINDEX = new Set(["/trial"]);
+// /pulse/creators is the VHS design test for the creator page; /prescreen is
+// the page that ranks for creator searches.
+const NOINDEX = new Set(["/trial", "/pulse/creators"]);
 const seen = { title: new Map(), description: new Map() };
 const results = [];
 

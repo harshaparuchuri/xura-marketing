@@ -8,3 +8,6 @@ industry-saas        https://www.pexels.com/photo/39342696/
 industry-fintech     https://www.pexels.com/photo/7580643/
 about-workplace      https://www.pexels.com/photo/7580644/   (added 2026-11-18, /about)
 Each saved as WebP at 2000 / 1080 / 640 px wide.
+creators-phones      https://www.pexels.com/photo/33104417/   (added 2026-12-21, /pulse/creators/screening-room thumbnail A)
+creators-presenter   frame at 0:05 of https://www.pexels.com/video/10149176/   (added 2026-12-21, thumbnail B)
+video/creators-screen-loop.mp4  12.6 s montage, hard cuts, 1280x720 CRF 26 (-mobile 640 CRF 30), no audio: presenter to camera https://www.pexels.com/video/10149176/ (0:01-0:04.4, 0:06-0:09) · phone unboxing https://www.pexels.com/video/3649786/ (0:03-0:06.2) · phone at night https://www.pexels.com/video/34498310/ (0:02-0:05, brightened). Updated 2026-12-21 (localised for South Indian creators).

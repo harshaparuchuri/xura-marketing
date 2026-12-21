@@ -59,4 +59,19 @@ exception — note it clearly). Group by domain under `utils/<domain>/`.
 [[hooks]] · [[seo-metadata]] · [[smooth-scroll]]
 
 ## `lib/lead-sheet.ts` — added 2026-12-01
-The site's only lead channel (static export, no server). `SHEETS_URL` (public Google Apps Script Web App), `sendToSheet(payload)` (GET image beacon + no-cors `keepalive` POST, fire-and-forget; the POST survives the page unloading), `SHEET_SEND_GRACE_MS` (400 ms — wait this long after sending before a download or navigation), `emailError(value)` (required + well formed; any domain accepted since 2026-12-01). Used by `TrialForm` and `OrbMenu`; always include `source` and `stage` in the payload. Deck leads (`source: "capabilities-deck"`) land in the sheet's `Deck Downloads` tab, the rest in the first tab — see [[lead-sheet]].
+The site's only lead channel (static export, no server). `SHEETS_URL` (public Google Apps Script Web App), `sendToSheet(payload)` (GET image beacon + no-cors `keepalive` POST, fire-and-forget; the POST survives the page unloading), `SHEET_SEND_GRACE_MS` (400 ms — wait this long after sending before a download or navigation), `emailError(value)` (required + well formed; any domain accepted since 2026-12-01). Used by `TrialForm` and `OrbMenu`; always include `source` and `stage` in the payload. Deck leads (`source: "capabilities-deck"`) land in the sheet's `Deck Downloads` tab, the rest in the first tab — see [[lead-sheet]]. **2026-12-21:** `fetchCreatorSlots()` reads `?action=slots` (`{ data: { taken, cap } }`, checked with zod, 6 s timeout) for the Pre-Screen counter; `null` on any failure, so callers show no number.
+
+## `lib/standalone-pages.ts` — added 2026-12-20
+`STANDALONE_PATHS` and `isStandalonePage(pathname)`: pages with their own brand and no Xura site widgets. Currently `/pulse/creators` and `/prescreen` (with its tester and guides). `STANDALONE_MARKER` (`data-standalone-page`): set on a standalone view's wrapper; `SiteWidgets` also hides when it is in the DOM.
+
+## `youtube.ts` — added 2026-12-21
+
+Client-side YouTube link checks for the Pre-Screen sign-up (the team opens every link by hand, so this only catches typos).
+
+| Function | Purpose |
+|----------|---------|
+| `youtubeVideoId(url)` | the 11-character id from watch, `youtu.be`, `shorts/`, `live/` and `embed/` links (scheme optional); `null` otherwise (channel pages, other sites) |
+| `youtubeUrlError(url)` | form message, `""` when fine |
+| `youtubeWatchUrl(url)` | a clean `https://www.youtube.com/watch?v=<id>` for the lead sheet |
+| `youtubeChannelUrl(value)` | a clean channel URL from `@handle`, `youtube.com/@handle`, `/channel/UC…`, `/c/…` or `/user/…`; `null` for video links, other sites, junk |
+| `youtubeChannelError(value)` | form message for the (required) channel field |

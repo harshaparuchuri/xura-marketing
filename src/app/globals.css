@@ -10,6 +10,7 @@
 :root {
   --raw-color-white: #ffffff;
   --raw-color-ink-950: #101112;
+  --raw-color-ink-900: #1b1d1f;
   --raw-color-ink-700: #3d4043;
   --raw-color-ink-500: #6b6f73;
   --raw-color-ink-300: #a7abaf;
@@ -81,6 +82,54 @@
   /* Blur applies only toward the edges (lens falloff), never on the subject. */
   --raw-blur-photo: 10px;
   --raw-opacity-photo-grain: 0.12;
+
+  /* VHS Late Night — the B2C creator page (/pulse/creators) only. A late-night
+     CRT look: near-black glass, phosphor mint, neon pink, cyan chroma, tape-label
+     yellow. Moodboard "Direction D", picked by the owner 2026-12-20. */
+  --raw-color-vhs-void: #05060a;
+  --raw-color-vhs-glass: #14203a;
+  --raw-color-vhs-panel: #0a1222;
+  --raw-color-vhs-bezel: #1b1820;
+  --raw-color-vhs-bezel-edge: #2e2a36;
+  --raw-color-vhs-text: #e8f6ff;
+  --raw-color-vhs-dim: #8fa3b8;
+  --raw-color-vhs-phosphor: #7fffd4;
+  --raw-color-vhs-pink: #ff3ea5;
+  --raw-color-vhs-cyan: #00e5ff;
+  --raw-color-vhs-yellow: #ffe600;
+  --raw-color-vhs-rec: #ff3b3b;
+  /* SMPTE-style colour bars for the sign-off test card */
+  --raw-color-vhs-bar-white: #c0c0c0;
+  --raw-color-vhs-bar-yellow: #c0c000;
+  --raw-color-vhs-bar-cyan: #00c0c0;
+  --raw-color-vhs-bar-green: #00c000;
+  --raw-color-vhs-bar-magenta: #c000c0;
+  --raw-color-vhs-bar-red: #c00000;
+  --raw-color-vhs-bar-blue: #0000c0;
+  --raw-shadow-vhs-glow-pink: 0 0 1.875rem rgb(255 62 165 / 0.55);
+  --raw-shadow-vhs-glow-phosphor: 0 0 1.25rem rgb(127 255 212 / 0.28);
+  --raw-text-shadow-vhs-neon: 0.1875rem 0 #00e5ff, -0.1875rem 0 #ff3ea5, 0 0 1.875rem #ff3ea5;
+  --raw-text-shadow-vhs-phosphor: 0 0 0.5rem #7fffd4;
+  --raw-color-vhs-scanline: rgb(0 0 0 / 0.33);
+
+  /* Screening Room — alternate creator page (/pulse/creators/screening-room),
+     moodboard "Direction A": a dark cinema with coral glow and film grain. */
+  --raw-color-sr-void: #0b0a10;
+  --raw-color-sr-ink: #f4efe8;
+  --raw-color-sr-dim: #8a8496;
+  --raw-color-sr-coral: #ff5a4e;
+  --raw-color-sr-peach: #ffb199;
+  --raw-color-sr-card: #14121b;
+  --raw-color-sr-card-edge: #24212e;
+  --raw-color-sr-seat: #3a3446;
+  --raw-color-sr-screen: #2a1520;
+  /* Support colour for gains and good moments (rewatch spikes, fixes). */
+  --raw-color-sr-mint: #5eead4;
+  /* Default screen light (coral) until the video is sampled; "r g b" triplet for rgb(var() / a). */
+  --raw-rgb-sr-ambient: 255 90 78;
+  --raw-color-sr-steel: #6b7a99;
+  --raw-shadow-sr-glow: 0 0 1.875rem rgb(255 90 78 / 0.4);
+  --raw-shadow-sr-screen: 0 0 7.5rem rgb(255 90 78 / 0.2);
 
   --raw-duration-fast: 150ms;
   --raw-duration-normal: 250ms;
@@ -159,6 +208,48 @@
 
   --duration-fast: var(--raw-duration-fast);
   --duration-normal: var(--raw-duration-normal);
+
+  /* VHS Late Night roles — creator page only (see the --raw-color-vhs-* note). */
+  --vhs-void: var(--raw-color-vhs-void);
+  --vhs-glass: var(--raw-color-vhs-glass);
+  --vhs-panel: var(--raw-color-vhs-panel);
+  --vhs-bezel: var(--raw-color-vhs-bezel);
+  --vhs-bezel-edge: var(--raw-color-vhs-bezel-edge);
+  --vhs-text: var(--raw-color-vhs-text);
+  --vhs-dim: var(--raw-color-vhs-dim);
+  --vhs-osd: var(--raw-color-vhs-phosphor);
+  --vhs-neon: var(--raw-color-vhs-pink);
+  --vhs-chroma: var(--raw-color-vhs-cyan);
+  --vhs-label: var(--raw-color-vhs-yellow);
+  --vhs-rec: var(--raw-color-vhs-rec);
+  --vhs-bar-white: var(--raw-color-vhs-bar-white);
+  --vhs-bar-yellow: var(--raw-color-vhs-bar-yellow);
+  --vhs-bar-cyan: var(--raw-color-vhs-bar-cyan);
+  --vhs-bar-green: var(--raw-color-vhs-bar-green);
+  --vhs-bar-magenta: var(--raw-color-vhs-bar-magenta);
+  --vhs-bar-red: var(--raw-color-vhs-bar-red);
+  --vhs-bar-blue: var(--raw-color-vhs-bar-blue);
+  --vhs-scanline: var(--raw-color-vhs-scanline);
+  --vhs-glow-neon: var(--raw-shadow-vhs-glow-pink);
+  --vhs-glow-osd: var(--raw-shadow-vhs-glow-phosphor);
+  --vhs-text-neon: var(--raw-text-shadow-vhs-neon);
+  --vhs-text-osd: var(--raw-text-shadow-vhs-phosphor);
+
+  /* Screening Room roles — alternate creator page only. */
+  --sr-void: var(--raw-color-sr-void);
+  --sr-ink: var(--raw-color-sr-ink);
+  --sr-dim: var(--raw-color-sr-dim);
+  --sr-hot: var(--raw-color-sr-coral);
+  --sr-glow: var(--raw-color-sr-peach);
+  --sr-card: var(--raw-color-sr-card);
+  --sr-card-edge: var(--raw-color-sr-card-edge);
+  --sr-seat: var(--raw-color-sr-seat);
+  --sr-screen: var(--raw-color-sr-screen);
+  --sr-good: var(--raw-color-sr-mint);
+  --sr-ambient-rgb: var(--raw-rgb-sr-ambient);
+  --sr-steel: var(--raw-color-sr-steel);
+  --sr-shadow-glow: var(--raw-shadow-sr-glow);
+  --sr-shadow-screen: var(--raw-shadow-sr-screen);
 }
 
 /* ---------------------------------------------------------------------------
@@ -223,6 +314,45 @@
   --color-teams-surface: var(--teams-surface);
   --color-slack-header: var(--slack-header);
   --color-slack-link: var(--slack-link);
+
+  --color-vhs-void: var(--vhs-void);
+  --color-vhs-glass: var(--vhs-glass);
+  --color-vhs-panel: var(--vhs-panel);
+  --color-vhs-bezel: var(--vhs-bezel);
+  --color-vhs-bezel-edge: var(--vhs-bezel-edge);
+  --color-vhs-text: var(--vhs-text);
+  --color-vhs-dim: var(--vhs-dim);
+  --color-vhs-osd: var(--vhs-osd);
+  --color-vhs-neon: var(--vhs-neon);
+  --color-vhs-chroma: var(--vhs-chroma);
+  --color-vhs-label: var(--vhs-label);
+  --color-vhs-rec: var(--vhs-rec);
+  --color-vhs-bar-white: var(--vhs-bar-white);
+  --color-vhs-bar-yellow: var(--vhs-bar-yellow);
+  --color-vhs-bar-cyan: var(--vhs-bar-cyan);
+  --color-vhs-bar-green: var(--vhs-bar-green);
+  --color-vhs-bar-magenta: var(--vhs-bar-magenta);
+  --color-vhs-bar-red: var(--vhs-bar-red);
+  --color-vhs-bar-blue: var(--vhs-bar-blue);
+  --shadow-vhs-neon: var(--vhs-glow-neon);
+  --shadow-vhs-osd: var(--vhs-glow-osd);
+  --font-vhs-mono: var(--vhs-font-mono);
+  --font-vhs-neon: var(--vhs-font-neon);
+
+  --color-sr-void: var(--sr-void);
+  --color-sr-ink: var(--sr-ink);
+  --color-sr-dim: var(--sr-dim);
+  --color-sr-hot: var(--sr-hot);
+  --color-sr-glow: var(--sr-glow);
+  --color-sr-card: var(--sr-card);
+  --color-sr-card-edge: var(--sr-card-edge);
+  --color-sr-seat: var(--sr-seat);
+  --color-sr-screen: var(--sr-screen);
+  --color-sr-good: var(--sr-good);
+  --color-sr-steel: var(--sr-steel);
+  --shadow-sr-glow: var(--sr-shadow-glow);
+  --shadow-sr-screen: var(--sr-shadow-screen);
+  --font-sr-display: var(--sr-font-display);
 }
 
 /* Section background palettes by page type (owner, 2026-11-16). FlowField,
@@ -542,3 +672,87 @@ body {
     font-size: 0.9375rem;
   }
 }
+
+/* VHS Late Night effects — creator page (/pulse/creators) only. Static
+   overlays, no motion: scanlines over a CRT surface, phosphor + neon glow. */
+/* Scope class for the creator view. next/font injects --font-vt323 and
+   --font-monoton on this same element, so the font roles must resolve here,
+   not on :root (where those vars do not exist). */
+.theme-vhs {
+  --vhs-font-mono: var(--font-vt323);
+  --vhs-font-neon: var(--font-monoton);
+}
+
+@layer utilities {
+  .vhs-scanlines {
+    position: relative;
+  }
+
+  .vhs-scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 0.125rem,
+      var(--vhs-scanline) 0.125rem 0.25rem
+    );
+  }
+
+  .vhs-screen {
+    background: radial-gradient(ellipse at center, var(--vhs-glass) 0%, var(--vhs-void) 72%);
+  }
+
+  .vhs-text-neon {
+    text-shadow: var(--vhs-text-neon);
+  }
+
+  .vhs-text-osd {
+    text-shadow: var(--vhs-text-osd);
+  }
+}
+
+/* Screening Room (alternate creator page). Font role resolves on the scope
+   class for the same reason as .theme-vhs. Grain is a static overlay. */
+/* Xura styling (owner, 2026-12-20): the Screening Room's sr-* roles point at
+   Xura's own palette — white page, ink text, hairlines, Pulse reaction colours
+   (keen / unsure / put off) — and the display face is Figtree like the rest of
+   the site. `.theme-sr-dark` re-points them for dark FlowField bands. */
+.theme-sr {
+  --sr-font-display: var(--font-body);
+  --sr-void: var(--background);
+  --sr-ink: var(--foreground);
+  --sr-dim: var(--muted);
+  --sr-card: var(--line-soft);
+  --sr-card-edge: var(--line);
+  --sr-hot: var(--pulse-no);
+  --sr-good: var(--pulse-yes);
+  --sr-glow: var(--pulse-maybe);
+  --sr-steel: var(--subtle);
+  --sr-seat: var(--line);
+  --sr-screen: var(--band-mist);
+}
+
+.theme-sr-dark {
+  --sr-void: var(--raw-color-ink-950);
+  --sr-ink: var(--raw-color-white);
+  --sr-dim: var(--raw-color-ink-300);
+  --sr-card: var(--raw-color-ink-900);
+  --sr-card-edge: var(--raw-color-ink-700);
+  --sr-screen: var(--raw-color-ink-900);
+  --sr-seat: var(--raw-color-ink-700);
+}
+
+@layer utilities {
+  /* Glow around the screen, same tint. */
+  .sr-screen-glow {
+    box-shadow: 0 0 6rem 1rem rgb(var(--ambient-rgb, var(--sr-ambient-rgb)) / 0.35);
+  }
+
+
+  .sr-screen {
+    background: linear-gradient(135deg, var(--sr-screen), var(--sr-void));
+  }
+}
+

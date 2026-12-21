@@ -51,3 +51,7 @@ When the next variable is introduced:
 ## Related
 
 [[tech-stack]] · [[seo-metadata]] · [[backend/README]]
+
+## Build-time flags
+
+- `PREVIEW_RELATIVE=1`: preview builds only. `next.config.ts` sets `assetPrefix: "."` so an exported page works when hosted under a sub-path (the private claude.ai live preview). Never set for production. See decisions-log "Live previews without deploying".

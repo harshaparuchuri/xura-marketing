@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { COMPARE_PAGES } from "@/data/compare";
 import { INDUSTRIES } from "@/data/industries";
+import { PRESCREEN_GUIDES } from "@/data/prescreen-guides";
 import { USE_CASES } from "@/data/use-cases";
 import { siteConfig } from "@/lib/site";
 
@@ -12,7 +13,8 @@ import { siteConfig } from "@/lib/site";
  *
  * No `lastModified`: a build-time date on every URL tells Google every page
  * changed on every deploy, so it learns to ignore the field. Omitted until
- * there is a real per-page edit date. /trial is noindex and not listed.
+ * there is a real per-page edit date. /trial and the VHS creator test page
+ * (/pulse/creators) are noindex and not listed.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (
@@ -28,6 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/workflows", 0.9),
     entry("/apps", 0.9),
     entry("/pulse", 0.9),
+    entry("/prescreen", 0.9, "weekly"),
+    entry("/prescreen/thumbnail-tester", 0.8),
+    entry("/prescreen/guides", 0.7),
+    ...PRESCREEN_GUIDES.map((g) => entry(`/prescreen/guides/${g.slug}`, 0.7)),
     entry("/integrations", 0.8),
     entry("/security", 0.8),
     entry("/ai-transformation", 0.9),

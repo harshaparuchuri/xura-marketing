@@ -61,7 +61,10 @@ export function getServiceStructuredData() {
       "Xura's deployment team finds the work that needs attention in pharma and manufacturing companies and custom-builds AI employees, agentic workflows and apps on the Xura platform. Engagements start with a two-day bootcamp; you see it live in about two weeks.",
     provider: { "@id": `${siteConfig.url}/#organization` },
     areaServed: ["India", "Southeast Asia"],
-    audience: { "@type": "BusinessAudience", audienceType: "Pharma and manufacturing companies" },
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Pharma and manufacturing companies",
+    },
     url: siteConfig.url,
   };
 }
@@ -135,5 +138,43 @@ export function getProductStructuredData(
       description: o.description,
       url: `${siteConfig.url}/pricing`,
     })),
+  };
+}
+
+/**
+ * SoftwareApplication for /prescreen (Pre-Screen by Xura AI, the creator
+ * product). One Offer: the free first pre-screen; later pricing isn't set, so
+ * it isn't marked up (the FAQ gives the estimate in words).
+ */
+export function getPreScreenStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${siteConfig.url}/prescreen#software`,
+    name: "Pre-Screen",
+    alternateName: "Xura Pre-Screen",
+    applicationCategory: "MultimediaApplication",
+    applicationSubCategory: "YouTube video testing",
+    operatingSystem: "Web",
+    description:
+      "A test audience for YouTube videos: 200 AI viewers matched to a creator's niche watch a video and report where they'd leave, what they'd rewind, which thumbnail they'd click and what to fix.",
+    url: `${siteConfig.url}/prescreen`,
+    featureList: [
+      "Retention curve with drop-off and rewatch moments",
+      "Thumbnail A/B test by audience segment",
+      "Fixes ranked by how many viewers each keeps",
+      "Audiences matched to your niche and ideal viewer",
+    ],
+    offers: {
+      "@type": "Offer",
+      name: "First pre-screen",
+      price: "0",
+      priceCurrency: "USD",
+      description:
+        "One free pre-screen of a posted YouTube video while early-access places last.",
+      url: `${siteConfig.url}/prescreen`,
+    },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+    provider: { "@id": `${siteConfig.url}/#organization` },
   };
 }
