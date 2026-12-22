@@ -1422,3 +1422,8 @@ Addendum (2026-12-20, dark only): the Screening Room is dark throughout (owner).
 ## Addendum — "Prescreen", one word (2026-12-21)
 - Owner: the name is **Prescreen** everywhere (and the verb "prescreen"), not "Pre-Screen": page titles, copy, buttons ("Prescreen my video"), structured data, screen-reader text, the brand book. Supersedes the "capital P, capital S, one hyphen" rule. Routes and the lead `source` are unchanged; component names (`PreScreen*`) stay as code identifiers.
 
+## Addendum — Prescreen takes any YouTube video, Shorts included (2026-12-22)
+- Owner: don't limit the free report to posted videos (creators also want to test what they're about to publish), and Shorts are supported. Instagram Reels and TikTok are the "coming next" formats. Supersedes "a video they've already posted" and "long-form first" in the free-report offer; the posted-video check against YouTube Studio stays as the accuracy proof.
+
+## Addendum — Prescreen pages use a minimal footer (2026-12-22)
+- Owner: drop the quick links on Prescreen only and keep the animated logo. Creators arriving from ads have one job (submit a video), and the full footer's links are for B2B visitors. Privacy, Contact and Cookie settings stay because the page collects emails and EU/UK visitors must be able to change consent. The full footer stays everywhere else for navigation and internal links. Supersedes "the page ends with the main site footer" (2026-12-21).

@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/sections/site-footer";
 /**
  * Frame for the Prescreen sub-pages (thumbnail tester, guides): the same
  * violet, dark, standalone page as /prescreen, with the wordmark (linking home)
- * and one "Prescreen a video" pill in the header, then the main site footer.
+ * and one "Prescreen a video" pill in the header, then the minimal site footer.
  */
 export const PreScreenShell = ({ children }: { children: React.ReactNode }) => (
   <div
@@ -29,6 +29,6 @@ export const PreScreenShell = ({ children }: { children: React.ReactNode }) => (
       </Link>
     </header>
     <main id="main">{children}</main>
-    <SiteFooter />
+    <SiteFooter minimal />
   </div>
 );

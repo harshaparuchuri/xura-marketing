@@ -151,19 +151,19 @@ export const SCREENING_HERO = {
   tagline: "Your audience, before your audience.",
   /** What it is, plainly (owner 2026-12-21); the verb "prescreen" in the sub and buttons carries the name. */
   h1: ["A test audience", "for your YouTube videos."],
-  sub: "Prescreen your videos with 200 AI viewers matched to your niche. See where they’d leave, what they’d rewind and what to fix, before you post. Try it free on one you’ve already posted.",
+  sub: "Prescreen your videos with 200 AI viewers matched to your niche. See where they’d leave, what they’d rewind and what to fix, before you post. Try it free on your next upload, or one that’s already live.",
   privacy:
     "Public or unlisted links from your own channel. Never used to train models; ask and we delete the video and the report.",
 } as const;
 
-/** "Check us" section: why a posted video, and what lands in the inbox (sample data, labelled). */
+/** "Check us" section: any video is welcome (owner 2026-12-22), why a posted one is a good first test, and what lands in the inbox (sample data, labelled). */
 export const SCREENING_OFFER = {
   heading: "Check us against your own analytics",
   sub: "Start with a video that’s already live. You know how it did, so you can see if we’re right. If we call your drop-offs, send the next one before you post it.",
   steps: [
     {
-      title: "Paste a video you’ve posted",
-      body: "Any public or unlisted video from your channel. Long-form for now.",
+      title: "Paste one of your videos",
+      body: "A public or unlisted YouTube link from your channel: posted or not, long video or Short.",
     },
     {
       title: "Get the report within 12 hours",
@@ -199,7 +199,7 @@ export const SCREENING_OFFER = {
  */
 export const PRE_SCREEN_FORM = {
   heroLabel: "Start a free prescreen",
-  videoLabel: "Link to a video you’ve posted",
+  videoLabel: "Link to your YouTube video",
   videoPlaceholder: "youtube.com/watch?v=…",
   hintFull: "The free reports are taken. Join the next batch.",
   emailLabel: "Email for the report",
@@ -437,8 +437,8 @@ export const FAQ = [
     a: "We're measuring that now. In early access we compare each prescreen with how the video does once it's live, and we'll share those numbers with the people on the list before we ask anyone to pay.",
   },
   {
-    q: "Why a video I've already posted?",
-    a: "So you can check us. You already know how it did, so put our report next to your YouTube Studio retention graph. If we called your drop-offs, send your next cut as an unlisted link before you post it.",
+    q: "Should I test a new video or one I've already posted?",
+    a: "Either works. For a new video, upload it as unlisted and paste the link, so you can fix it before you post. A posted one lets you check us: put our report next to your YouTube Studio retention graph and see if we called your drop-offs.",
   },
   {
     q: "What happens to my video?",
@@ -449,8 +449,8 @@ export const FAQ = [
     a: "Your first prescreen is free while the 50 free reports last. After that, expect about $2 per prescreen (one video, one report). Final pricing isn't set yet; early-access creators hear it first.",
   },
   {
-    q: "Does it work for Shorts?",
-    a: "Long-form first. Shorts are next; tell us in the sign-up if you need them.",
+    q: "Does it work for Instagram Reels or TikTok?",
+    a: "Not yet. It works for YouTube today, both long videos and Shorts. Instagram Reels and TikTok are coming next.",
   },
 ] as const;
 

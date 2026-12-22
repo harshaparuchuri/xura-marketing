@@ -6,7 +6,7 @@ import { SCREENING_CTA, SCREENING_HERO } from "@/data/pulse-creators";
 
 /**
  * Closing band (`#join`): Xura's dark FlowField with the full free-report
- * sign-up. The page's footer is the main site's `SiteFooter` (owner
+ * sign-up. The page's footer is `<SiteFooter minimal />` (owner
  * 2026-12-21), rendered after this by the view.
  */
 export const ScreeningCta = () => (

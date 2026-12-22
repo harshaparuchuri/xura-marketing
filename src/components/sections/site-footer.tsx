@@ -39,6 +39,12 @@ const COMPANY: FooterLink[] = [
   { label: "Privacy policy", href: "/privacy" },
 ];
 
+/** The only links in the `minimal` footer (plus the cookie settings button). */
+const MINIMAL_LINKS: FooterLink[] = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Contact", href: `mailto:${siteConfig.email}` },
+];
+
 /** Review and launch profiles; entries with no URL yet are skipped. */
 const FIND_US: FooterLink[] = [
   { label: "G2 reviews", href: siteConfig.profiles.g2 ?? "", external: true },
@@ -90,51 +96,57 @@ const Column = ({
  * columns (Product, How we work, Industries, Company, Find us — G2 / Product
  * Hunt / LinkedIn / YouTube from `siteConfig.profiles`), then the oversized
  * pixel wordmark and the legal line.
+ *
+ * `minimal` (Prescreen pages): only the wordmark, one row with Privacy,
+ * Cookie settings and Contact, and the legal line, so ad visitors aren't sent
+ * off to the B2B pages. The privacy and cookie links must stay.
  */
-export const SiteFooter = () => (
+export const SiteFooter = ({ minimal = false }: { minimal?: boolean }) => (
   <footer
     className="relative isolate overflow-hidden border-t border-background/15 bg-foreground bg-cover bg-bottom text-white"
     style={{ backgroundImage: "var(--field-1)" }}
   >
-    <div className="shell relative grid grid-cols-2 gap-x-6 gap-y-10 pt-14 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
-      <div className="col-span-2 max-w-xs lg:col-span-1">
-        <Link href="/" aria-label="Xura home" className="inline-flex min-h-11 min-w-11 items-center">
-          <XuraLogo markOnly />
-        </Link>
-        <p className="mt-4 text-sm leading-relaxed opacity-70">
-          AI employees, workflows and apps, custom-built by our team on your
-          systems, with you approving every step.
-        </p>
-        <address className="mt-4 text-sm not-italic leading-relaxed opacity-60">
-          {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}, {siteConfig.address.country}
-        </address>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={TALK_URL} className="pill pill-inverse justify-center whitespace-nowrap max-sm:w-full">
-            Talk to us <span aria-hidden>→</span>
+    {!minimal && (
+      <div className="shell relative grid grid-cols-2 gap-x-6 gap-y-10 pt-14 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
+        <div className="col-span-2 max-w-xs lg:col-span-1">
+          <Link href="/" aria-label="Xura home" className="inline-flex min-h-11 min-w-11 items-center">
+            <XuraLogo markOnly />
           </Link>
-          <a
-            href={siteConfig.signinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pill justify-center whitespace-nowrap bg-transparent max-sm:w-full text-background ring-1 ring-background/30 hover:bg-background/10"
-          >
-            Sign in <span aria-hidden className="opacity-60">↗</span>
-          </a>
+          <p className="mt-4 text-sm leading-relaxed opacity-70">
+            AI employees, workflows and apps, custom-built by our team on your
+            systems, with you approving every step.
+          </p>
+          <address className="mt-4 text-sm not-italic leading-relaxed opacity-60">
+            {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}, {siteConfig.address.country}
+          </address>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={TALK_URL} className="pill pill-inverse justify-center whitespace-nowrap max-sm:w-full">
+              Talk to us <span aria-hidden>→</span>
+            </Link>
+            <a
+              href={siteConfig.signinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill justify-center whitespace-nowrap bg-transparent max-sm:w-full text-background ring-1 ring-background/30 hover:bg-background/10"
+            >
+              Sign in <span aria-hidden className="opacity-60">↗</span>
+            </a>
+          </div>
         </div>
+        <Column title="Product" links={PRODUCT} />
+        <Column title="How we work" links={HOW_WE_WORK} />
+        <Column
+          title="Industries"
+          links={INDUSTRIES.map((i) => ({ label: i.label, href: `/industries/${i.slug}` }))}
+        />
+        <Column
+          title="Company"
+          links={COMPANY}
+          extra={<CookieSettingsButton className={`${linkClass} -my-3 inline-flex min-h-11 items-center`} />}
+        />
+        <Column title="Find us" links={FIND_US} />
       </div>
-      <Column title="Product" links={PRODUCT} />
-      <Column title="How we work" links={HOW_WE_WORK} />
-      <Column
-        title="Industries"
-        links={INDUSTRIES.map((i) => ({ label: i.label, href: `/industries/${i.slug}` }))}
-      />
-      <Column
-        title="Company"
-        links={COMPANY}
-        extra={<CookieSettingsButton className={`${linkClass} -my-3 inline-flex min-h-11 items-center`} />}
-      />
-      <Column title="Find us" links={FIND_US} />
-    </div>
+    )}
     <div className="shell relative">
       {/* Mobile: keep the flat oversized wordmark, cropped by the page edge. */}
       <p
@@ -153,6 +165,21 @@ export const SiteFooter = () => (
     >
       <PixelWordmark text="Xura AI" cellSize={22} radius={55} />
     </div>
+
+    {minimal && (
+      <nav aria-label="Legal and contact" className="shell relative mt-6">
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 text-sm">
+          {MINIMAL_LINKS.map((link) => (
+            <li key={link.label} className="inline-flex min-h-11 items-center">
+              <FooterAnchor {...link} />
+            </li>
+          ))}
+          <li>
+            <CookieSettingsButton className={`${linkClass} inline-flex min-h-11 items-center`} />
+          </li>
+        </ul>
+      </nav>
+    )}
 
     <p className="shell py-4 text-center text-xs uppercase tracking-widest opacity-50">
       © {new Date().getFullYear()} {siteConfig.legalName} · All rights reserved
