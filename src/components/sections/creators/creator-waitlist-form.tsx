@@ -9,7 +9,7 @@ import { emailError, sendToSheet } from "@/lib/lead-sheet";
 
 /**
  * Creator waitlist form — the VHS "terminal" form on `/pulse/creators`.
- * (The Pre-Screen page has its own: `HeroLinkForm` + `PreScreenSignup`.)
+ * (The Prescreen page has its own: `HeroCta` + `PreScreenSignup`.)
  *
  * 1. Email only → a lead is sent straight away (`stage: "email"`), so the
  *    headline conversion never depends on the optional questions.
@@ -191,7 +191,7 @@ export const CreatorWaitlistForm = ({
             onChange={(e) => setFreeTest(e.target.checked)}
             className={`size-5 ${look.check}`}
           />
-          Yes, pre-screen my next video for free
+          Yes, prescreen my next video for free
         </label>
         <div className="flex flex-wrap items-center gap-4">
           <button type="submit" className={look.button}>

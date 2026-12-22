@@ -58,7 +58,7 @@ export function sendToSheet(payload: Record<string, string>) {
   }
 }
 
-/* ── Pre-Screen free-report slots (2026-12-21) ──
+/* ── Prescreen free-report slots (2026-12-21) ──
    The same Apps Script answers `?action=slots` with how many free reports the
    creator tab has taken against its cap: `{ data: { taken, cap } }`. Read-only
    and public (it's a number already shown on the page); the script caches it

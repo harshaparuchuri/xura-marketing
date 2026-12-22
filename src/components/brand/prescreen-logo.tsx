@@ -1,9 +1,9 @@
 /**
- * Pre-Screen wordmark (owner 2026-12-21: type only, no icon). Reads
+ * Prescreen wordmark (owner 2026-12-21: type only, no icon). Reads
  * "Xura prescreen": "Xura" in medium weight, then "prescreen" in black
  * lowercase on a scrub bar, coral under "pre" (watched) ending in a small
  * playhead knob, a faint track under "screen" (still to come). Screen readers
- * get "Xura Pre-Screen".
+ * get "Xura Prescreen".
  *
  * Colour comes from tokens only: text is `currentColor`, the played part and
  * knob `bg-sr-hot`, the track `currentColor` at low opacity. Size it with
@@ -13,7 +13,7 @@ export const PreScreenLogo = ({ className = "" }: { className?: string }) => (
   <span
     className={`inline-flex items-baseline gap-[0.28em] whitespace-nowrap leading-none ${className}`}
   >
-    <span className="sr-only">Xura Pre-Screen</span>
+    <span className="sr-only">Xura Prescreen</span>
     <span aria-hidden="true" className="font-medium tracking-[-0.02em]">
       Xura
     </span>

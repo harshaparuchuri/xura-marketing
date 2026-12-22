@@ -142,8 +142,8 @@ export function getProductStructuredData(
 }
 
 /**
- * SoftwareApplication for /prescreen (Pre-Screen by Xura AI, the creator
- * product). One Offer: the free first pre-screen; later pricing isn't set, so
+ * SoftwareApplication for /prescreen (Prescreen by Xura AI, the creator
+ * product). One Offer: the free first prescreen; later pricing isn't set, so
  * it isn't marked up (the FAQ gives the estimate in words).
  */
 export function getPreScreenStructuredData() {
@@ -151,8 +151,8 @@ export function getPreScreenStructuredData() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": `${siteConfig.url}/prescreen#software`,
-    name: "Pre-Screen",
-    alternateName: "Xura Pre-Screen",
+    name: "Prescreen",
+    alternateName: "Xura Prescreen",
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "YouTube video testing",
     operatingSystem: "Web",
@@ -167,11 +167,11 @@ export function getPreScreenStructuredData() {
     ],
     offers: {
       "@type": "Offer",
-      name: "First pre-screen",
+      name: "First prescreen",
       price: "0",
       priceCurrency: "USD",
       description:
-        "One free pre-screen of a posted YouTube video while early-access places last.",
+        "One free prescreen of a posted YouTube video while early-access places last.",
       url: `${siteConfig.url}/prescreen`,
     },
     publisher: { "@id": `${siteConfig.url}/#organization` },

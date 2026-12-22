@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { type CreatorSlots, fetchCreatorSlots } from "@/lib/lead-sheet";
 
 /**
- * Live free-report count for the Pre-Screen page, shared by every reader
+ * Live free-report count for the Prescreen page, shared by every reader
  * (hero kicker, closing band, form): one request per page view, then each
  * successful sign-up takes one slot locally so the number moves at once.
  *

@@ -34,8 +34,8 @@ export const TESTER = {
   sampleNote: "Other videos in the feed are made-up samples.",
   cta: {
     heading: "Which one would your audience click?",
-    body: "Seeing them in a feed tells you which one stands out. Pre-Screen shows both thumbnails to 200 AI viewers matched to your niche and tells you which one they click, by audience segment.",
-    label: "Pre-screen my video",
+    body: "Seeing them in a feed tells you which one stands out. Prescreen shows both thumbnails to 200 AI viewers matched to your niche and tells you which one they click, by audience segment.",
+    label: "Prescreen my video",
     href: "/prescreen#screening-cta",
   },
   how: {

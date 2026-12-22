@@ -6,7 +6,7 @@ import { CREATORS_HERO } from "@/data/pulse-creators";
 
 /**
  * "Power on" — the creator page hero. A full-viewport CRT glass with the
- * on-screen display (REC / channel timecode), the neon PRE-SCREEN wordmark
+ * on-screen display (REC / channel timecode), the neon PRESCREEN wordmark
  * flickering in letter by letter, and the waitlist terminal.
  */
 export const VhsHero = () => (
@@ -14,7 +14,10 @@ export const VhsHero = () => (
     aria-labelledby="main-heading"
     className="vhs-screen vhs-scanlines relative flex min-h-dvh flex-col px-6 py-6 sm:px-12"
   >
-    <div className="flex justify-between font-vhs-mono text-xl text-vhs-osd vhs-text-osd sm:text-2xl" aria-hidden="true">
+    <div
+      className="flex justify-between font-vhs-mono text-xl text-vhs-osd vhs-text-osd sm:text-2xl"
+      aria-hidden="true"
+    >
       <span>
         <span className="text-vhs-rec">● </span>
         {CREATORS_HERO.osdLeft}

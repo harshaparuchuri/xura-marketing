@@ -9,8 +9,8 @@ import {
 import { getBreadcrumbStructuredData } from "@/utils/seo/structured-data";
 
 /**
- * Pre-Screen guides: the index (`/prescreen/guides`) and one article per guide
- * (`/prescreen/guides/[slug]`), in the Pre-Screen shell. Server-rendered text,
+ * Prescreen guides: the index (`/prescreen/guides`) and one article per guide
+ * (`/prescreen/guides/[slug]`), in the Prescreen shell. Server-rendered text,
  * one h1, h2 per section, Article + BreadcrumbList JSON-LD.
  */
 const JsonLd = ({ data }: { data: object }) => (
@@ -23,7 +23,7 @@ const JsonLd = ({ data }: { data: object }) => (
 const crumbs = (extra: { name: string; path: string }[] = []) =>
   getBreadcrumbStructuredData([
     { name: "Home", path: "" },
-    { name: "Pre-Screen", path: "/prescreen" },
+    { name: "Prescreen", path: "/prescreen" },
     { name: "Guides", path: "/prescreen/guides" },
     ...extra,
   ]);

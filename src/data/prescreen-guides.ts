@@ -1,6 +1,6 @@
 /**
- * Pre-Screen guides (`/prescreen/guides/[slug]`): short, practical answers to
- * the questions creators search for, each ending on the free pre-screen or the
+ * Prescreen guides (`/prescreen/guides/[slug]`): short, practical answers to
+ * the questions creators search for, each ending on the free prescreen or the
  * thumbnail tester. Plain advice first; no invented statistics (numbers in the
  * examples are labelled as examples). Owner 2026-12-21: SEO for creators.
  */
@@ -69,13 +69,13 @@ export const PRESCREEN_GUIDES: Guide[] = [
         heading: "Find the why before you post",
         paragraphs: [
           "Analytics only arrive after a video is live, when the early hours that shape its reach have already passed. You can get the same signal earlier: show the cut to people who match your audience, watch where they lose interest and ask them why.",
-          "Friends are kind and rarely your audience. A test audience matched to your niche is better. That's what Pre-Screen does: 200 AI viewers watch your video, react second by second and tell you where they'd leave and why.",
+          "Friends are kind and rarely your audience. A test audience matched to your niche is better. That's what Prescreen does: 200 AI viewers watch your video, react second by second and tell you where they'd leave and why.",
         ],
       },
     ],
     cta: {
-      text: "Pre-screen a video you've already posted and check our curve against your own YouTube Studio.",
-      label: "Pre-screen my video",
+      text: "Prescreen a video you've already posted and check our curve against your own YouTube Studio.",
+      label: "Prescreen my video",
       href: "/prescreen#screening-cta",
     },
   },
@@ -109,7 +109,7 @@ export const PRESCREEN_GUIDES: Guide[] = [
       {
         heading: "4. Use a test audience matched to your niche",
         paragraphs: [
-          "To find drop-offs reliably you need more than five viewers, and they need to be your viewers. Pre-Screen screens your cut with 200 AI viewers matched to your niche (or to the viewer you describe) and gives you the retention curve, the moments they rewind, a thumbnail winner and fixes ranked by how many viewers each keeps.",
+          "To find drop-offs reliably you need more than five viewers, and they need to be your viewers. Prescreen screens your cut with 200 AI viewers matched to your niche (or to the viewer you describe) and gives you the retention curve, the moments they rewind, a thumbnail winner and fixes ranked by how many viewers each keeps.",
         ],
         points: [
           "Start with a video you've already posted, so you can check the report against your real analytics.",
@@ -118,8 +118,8 @@ export const PRESCREEN_GUIDES: Guide[] = [
       },
     ],
     cta: {
-      text: "Try it on one video. The first pre-screen is free while the free places last, and the report comes within 12 hours.",
-      label: "Pre-screen my video",
+      text: "Try it on one video. The first prescreen is free while the free places last, and the report comes within 12 hours.",
+      label: "Prescreen my video",
       href: "/prescreen#screening-cta",
     },
   },
@@ -154,7 +154,7 @@ export const PRESCREEN_GUIDES: Guide[] = [
         heading: "Test after posting, and before",
         paragraphs: [
           "YouTube's Test & Compare runs your thumbnails against each other once the video is live. That's useful, but the first hours already ran on whichever thumbnail you picked.",
-          "Before you post, see your options in a feed next to other videos with the free thumbnail tester. When you want to know which one your audience would actually click, Pre-Screen shows each thumbnail to 200 AI viewers in a feed with other videos from your niche and reports click-through by segment.",
+          "Before you post, see your options in a feed next to other videos with the free thumbnail tester. When you want to know which one your audience would actually click, Prescreen shows each thumbnail to 200 AI viewers in a feed with other videos from your niche and reports click-through by segment.",
         ],
       },
     ],

@@ -8,8 +8,8 @@ import { getBreadcrumbStructuredData } from "@/utils/seo/structured-data";
 
 /**
  * `/prescreen/thumbnail-tester`: the free thumbnail tester (client leaf) in the
- * Pre-Screen shell, then what to look for and the hand-off to a real
- * pre-screen. WebApplication + BreadcrumbList JSON-LD.
+ * Prescreen shell, then what to look for and the hand-off to a real
+ * prescreen. WebApplication + BreadcrumbList JSON-LD.
  */
 const JSON_LD = [
   {
@@ -25,7 +25,7 @@ const JSON_LD = [
   },
   getBreadcrumbStructuredData([
     { name: "Home", path: "" },
-    { name: "Pre-Screen", path: "/prescreen" },
+    { name: "Prescreen", path: "/prescreen" },
     { name: "Thumbnail tester", path: "/prescreen/thumbnail-tester" },
   ]),
 ];

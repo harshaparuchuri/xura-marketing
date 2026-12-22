@@ -11,9 +11,9 @@ export const CREATORS_HERO = {
   osdLeft: "REC  SP",
   osdRight: "CH 03 ▸ 00:42:07",
   kicker: "Pulse for creators · early access",
-  h1: "Pre-screen",
+  h1: "Prescreen",
   /** Read by screen readers and search in place of the neon wordmark. */
-  h1Label: "Pre-screen your YouTube videos with a synthetic audience",
+  h1Label: "Prescreen your YouTube videos with a synthetic audience",
   sub: "Your video, rewound and replayed by 200 synthetic viewers before it airs. See where they lean in, where they bail and which thumbnail they click.",
 } as const;
 
@@ -72,7 +72,7 @@ export const CREATORS_CHANNELS: Channel[] = [
 
 export const CREATORS_GUIDE = {
   heading: "Tonight's TV guide",
-  sub: "How a pre-screen works",
+  sub: "How a prescreen works",
   listings: [
     {
       time: "11:00 PM",
@@ -99,7 +99,7 @@ export const CREATORS_GUIDE = {
 
 export const CREATORS_SIGN_OFF = {
   heading: "Get a seat before we go on air",
-  sub: "Early access is free. Join the list and we'll pre-screen one of your videos with you.",
+  sub: "Early access is free. Join the list and we'll prescreen one of your videos with you.",
   footnote:
     "Pulse is made by Xura. Sample report numbers are for illustration.",
 } as const;
@@ -143,15 +143,15 @@ export const CREATORS_QUESTIONS: ChoiceField[] = [
   },
 ];
 
-/* ── Pre-Screen page (/prescreen; "Screening Room" design, moodboard A) ── */
+/* ── Prescreen page (/prescreen; "Screening Room" design, moodboard A) ── */
 
 export const SCREENING_HERO = {
-  /** Consumer brand for this page: "Pre-Screen by Xura AI" (owner 2026-12-21). Xura Pulse is the engine underneath, not named to creators. */
-  brand: "Pre-Screen",
+  /** Consumer brand for this page: "Prescreen by Xura AI" (owner 2026-12-21). Xura Pulse is the engine underneath, not named to creators. */
+  brand: "Prescreen",
   tagline: "Your audience, before your audience.",
-  /** What it is, plainly (owner 2026-12-21); the verb "pre-screen" in the sub and buttons carries the name. */
+  /** What it is, plainly (owner 2026-12-21); the verb "prescreen" in the sub and buttons carries the name. */
   h1: ["A test audience", "for your YouTube videos."],
-  sub: "Pre-screen your videos with 200 AI viewers matched to your niche. See where they’d leave, what they’d rewind and what to fix, before you post. Try it free on one you’ve already posted.",
+  sub: "Prescreen your videos with 200 AI viewers matched to your niche. See where they’d leave, what they’d rewind and what to fix, before you post. Try it free on one you’ve already posted.",
   privacy:
     "Public or unlisted links from your own channel. Never used to train models; ask and we delete the video and the report.",
 } as const;
@@ -171,11 +171,11 @@ export const SCREENING_OFFER = {
     },
     {
       title: "Hold it up to YouTube Studio",
-      body: "Put our curve next to your real retention graph. Then pre-screen your next cut, unlisted, before it goes live.",
+      body: "Put our curve next to your real retention graph. Then prescreen your next cut, unlisted, before it goes live.",
     },
   ],
   email: {
-    from: "Pre-Screen",
+    from: "Prescreen",
     subject: "Your report: I tested 5 phones under ₹20,000",
     intro:
       "200 viewers from Telugu & Tamil tech watched it. The 3 biggest moments:",
@@ -183,7 +183,7 @@ export const SCREENING_OFFER = {
   },
   check: {
     title: "Our curve vs. your YouTube Studio",
-    predicted: "Pre-Screen",
+    predicted: "Prescreen",
     actual: "YouTube Studio",
     /** Illustration of the check: the sample curve and a made-up "real" one. Replace with a real backtest once early access has one. */
     actualRetention: [
@@ -194,11 +194,11 @@ export const SCREENING_OFFER = {
 } as const;
 
 /**
- * The Pre-Screen sign-up (owner 2026-12-21): the hero has one link field; the
+ * The Prescreen sign-up (owner 2026-12-21): the hero has one link field; the
  * closing band shows the whole form at once (no popup, no hidden steps).
  */
 export const PRE_SCREEN_FORM = {
-  heroLabel: "Start a free pre-screen",
+  heroLabel: "Start a free prescreen",
   videoLabel: "Link to a video you’ve posted",
   videoPlaceholder: "youtube.com/watch?v=…",
   hintFull: "The free reports are taken. Join the next batch.",
@@ -219,7 +219,7 @@ export const PRE_SCREEN_FORM = {
   audiencePlaceholder:
     "e.g. Telugu-speaking college students looking for a budget phone",
   audienceHint: "Leave it blank and we’ll match your channel’s audience.",
-  submit: "Pre-screen my video",
+  submit: "Prescreen my video",
   submitFull: "Join the next batch",
   done: {
     title: "You’re in.",
@@ -255,13 +255,13 @@ export const FREE_REPORTS = {
   },
 } as const;
 
-/** Closing sign-up and sticky bar for the Pre-Screen page (the VHS page keeps `CREATORS_SIGN_OFF`). */
+/** Closing sign-up and sticky bar for the Prescreen page (the VHS page keeps `CREATORS_SIGN_OFF`). */
 export const SCREENING_CTA = {
-  heading: "Pre-screen a video. Report in 12 hours.",
+  heading: "Prescreen a video. Report in 12 hours.",
   sticky: {
-    lead: "Pre-screen one video free.",
+    lead: "Prescreen one video free.",
     rest: "Within 12 hours.",
-    button: "Pre-screen it",
+    button: "Prescreen it",
     fullLead: "Free reports are taken.",
     fullRest: "Join the next batch.",
     fullButton: "Join",
@@ -392,7 +392,7 @@ export const COMPARISON = {
   columns: ["When you find out", "Tells you why", "Tests thumbnails", "Cost"],
   rows: [
     {
-      name: "Pre-Screen",
+      name: "Prescreen",
       cells: [
         "Before you post",
         "Yes, per moment",
@@ -422,7 +422,7 @@ export const COMPARISON = {
 export const FAQ = [
   {
     q: "How do I find out why viewers leave my YouTube video?",
-    a: "YouTube Studio shows you where retention drops, not why. Pre-Screen shows the same curve from 200 AI viewers matched to your niche, with the reason at each drop-off in their own words, and the fixes ranked by how many viewers each keeps.",
+    a: "YouTube Studio shows you where retention drops, not why. Prescreen shows the same curve from 200 AI viewers matched to your niche, with the reason at each drop-off in their own words, and the fixes ranked by how many viewers each keeps.",
   },
   {
     q: "Can I test my thumbnail before I post?",
@@ -434,7 +434,7 @@ export const FAQ = [
   },
   {
     q: "How accurate is it?",
-    a: "We're measuring that now. In early access we compare each pre-screen with how the video does once it's live, and we'll share those numbers with the people on the list before we ask anyone to pay.",
+    a: "We're measuring that now. In early access we compare each prescreen with how the video does once it's live, and we'll share those numbers with the people on the list before we ask anyone to pay.",
   },
   {
     q: "Why a video I've already posted?",
@@ -446,7 +446,7 @@ export const FAQ = [
   },
   {
     q: "What will it cost?",
-    a: "Your first pre-screen is free while the 50 free reports last. After that, expect about $2 per pre-screen (one video, one report). Final pricing isn't set yet; early-access creators hear it first.",
+    a: "Your first prescreen is free while the 50 free reports last. After that, expect about $2 per prescreen (one video, one report). Final pricing isn't set yet; early-access creators hear it first.",
   },
   {
     q: "Does it work for Shorts?",
