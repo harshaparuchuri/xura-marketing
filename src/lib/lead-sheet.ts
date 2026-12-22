@@ -10,6 +10,8 @@
  * Used by the /trial form (`TrialForm`) and the orb's deck form (`OrbMenu`).
  */
 
+import { z } from "zod";
+
 export const SHEETS_URL =
   "https://script.google.com/macros/s/AKfycbx8KkFR3QUmLwg7MSKvn-AjJ97PwD1QlurNdiIvyT4QtXop9Cb7Xn0nboaYMm7i58WC/exec";
 
@@ -53,5 +55,44 @@ export function sendToSheet(payload: Record<string, string>) {
     });
   } catch {
     // no-cors fetch does not surface errors; the GET beacon is the fallback.
+  }
+}
+
+/* ── Pre-Screen free-report slots (2026-12-21) ──
+   The same Apps Script answers `?action=slots` with how many free reports the
+   creator tab has taken against its cap: `{ data: { taken, cap } }`. Read-only
+   and public (it's a number already shown on the page); the script caches it
+   for a minute. A script without that action answers `{ error }`, which reads
+   as unknown, so the page never shows a number it didn't get from the sheet. */
+
+const slotsSchema = z.object({
+  data: z.object({
+    taken: z.number().int().nonnegative(),
+    cap: z.number().int().positive(),
+  }),
+});
+
+export type CreatorSlots = { taken: number; cap: number; left: number };
+
+/** Free-report slots from the lead sheet, or `null` if the sheet can't say (offline, blocked, old script, bad data). */
+export async function fetchCreatorSlots(
+  timeoutMs = 6000,
+): Promise<CreatorSlots | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${SHEETS_URL}?action=slots`, {
+      signal: controller.signal,
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const parsed = slotsSchema.safeParse(await res.json());
+    if (!parsed.success) return null;
+    const { taken, cap } = parsed.data.data;
+    return { taken, cap, left: Math.max(0, cap - taken) };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
   }
 }

@@ -209,3 +209,16 @@ Client leaf rendered by `AiHelpAgent` (the floating orb). A spring-animated dial
 
 ## MobileDeckPrompt (`common/mobile-deck-prompt.tsx`) — added 2026-12-01
 Client leaf in the root layout, phones only (`md:hidden`). After 7 s (`useDeckAutoOpen("(max-width: 767.98px)")`) a spring-in bottom bar offers the capabilities deck with a ✕ (dismiss = `markDeckPromptDone()`); tapping opens `OrbMenu variant="sheet"` (bottom sheet, dimmed backdrop). `OrbMenu` now takes `variant: "panel" | "sheet"`.
+
+## SiteWidgets (`common/site-widgets.tsx`) — added 2026-12-20
+Client wrapper in the root layout around `AiHelpAgent` and `MobileDeckPrompt`. Renders nothing on standalone pages (`isStandalonePage` by path, or the `data-standalone-page` marker in the DOM), e.g. `/pulse/creators`.
+
+
+## Brand lockups — `components/brand/`
+
+| Export | Role |
+|--------|------|
+| `XuraLogo` (`logo.tsx`) | Xura mark (the supplied PNG) + "Xura AI" wordmark; `markOnly` for the mark alone. |
+| `PreScreenLogo` (`pre-screen-logo.tsx`) | **Rewritten 2026-12-21 (type only, no icon).** The wordmark "Xura prescreen": "Xura" medium, "prescreen" black lowercase on a scrub bar (`bg-sr-hot` under "pre" with a playhead knob, a faint `currentColor` track under "screen"); screen readers get "Xura Pre-Screen". All sizes in `em`: size it with `text-*`. Needs a `.theme-sr` scope. The old `PreScreenMark` and the route favicon `icon.svg` were removed (the page uses the Xura favicon). |
+
+Brand rules (logo use, colour, type, voice): the "Pre-Screen brand" Design System artifact. See [[decisions-log]].

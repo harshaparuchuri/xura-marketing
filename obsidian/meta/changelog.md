@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-02
+updated: 2026-12-21
 ---
 
 # Changelog
@@ -9,6 +9,180 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
+
+## 2026-12-21 — Pre-Screen at /prescreen: SEO, free thumbnail tester, guides
+- **Route:** the creator page moved to **`/prescreen`** (indexable, sitemap, canonical); `/pulse/creators/screening-room` removed; `/pulse/creators` (VHS test) stays noindex and is now listed in `NOINDEX` (it was failing `seo-check`). `views/pulse-creators-screening.tsx` → `views/prescreen.tsx` (`PreScreenView`).
+- **On-page SEO:** title "Pre-Screen: test your YouTube video before you post", new description, `getPreScreenStructuredData()` (SoftwareApplication, free first pre-screen offer) + breadcrumb, headings "Why viewers leave, moment by moment", "Which YouTube thumbnail gets the click?", "Questions creators ask", and two new FAQs.
+- **Free thumbnail tester** at `/prescreen/thumbnail-tester` (`ThumbnailTester`, `FeedCard`, `data/prescreen-tester.ts`): two thumbnails side by side or in a mock desktop/phone feed, dark or light, all in the browser.
+- **Guides** at `/prescreen/guides` and `/prescreen/guides/[slug]` (`views/prescreen-guides.tsx`, `data/prescreen-guides.ts`): why viewers leave, testing a video before posting, A/B testing thumbnails; Article + Breadcrumb JSON-LD.
+- `PreScreenShell` frames the sub-pages; `ScreeningResources` ("Free for creators") links them from `/prescreen`. `seo-check`: 37 pages, no errors.
+
+## 2026-12-21 — Pre-Screen form: two fewer lines, hand-off lands on the heading
+- Removed the visible "Optional: help us tune your report" heading (screen readers still get "Optional details") and the "Also pre-screen my next video" checkbox; the lead row no longer sends `freeTest` from this page.
+- Pricing (owner): FAQ "What will it cost?" now says the first pre-screen is free while the 50 free reports last, then about **$2 per pre-screen** (one video, one report), final pricing not set; the comparison table's cost cell reads "Free now, about $2 per report after". (The old answer also referred to a price question the form no longer asks.)
+- Turnaround promise is now **12 hours** (owner: the run is near-instant), everywhere on the page: steps, email mock, closing heading, sticky bar, done message, meta description.
+- Hero "Pre-screen my video" and the sticky bar used to jump to the top of the closing section, which opened on its padding. Both now land on the closing heading (`#screening-cta`, 48 px of room above; `scroll-mt-12` for the sticky bar's anchor; new `StickyJoin` prop `anchorId`).
+
+## 2026-12-21 — Pre-Screen "Check us" section: shorter
+- The section heading and intro moved into the left column above the three steps, beside the inbox and comparison cards (owner: reduce the height). About 760 px tall on desktop (was about 1,100); stacks as before on phones.
+
+## 2026-12-21 — Pre-Screen: type-only wordmark, main site footer
+- New wordmark (owner: type-heavy, no icon): **"Xura prescreen"**, "Xura" medium + "prescreen" black lowercase on a scrub bar (coral under "pre" with a playhead knob, faint track under "screen"). `PreScreenLogo` rewritten; `PreScreenMark` and the route favicon `app/pulse/creators/screening-room/icon.svg` removed (Xura favicon now).
+- Header: the wordmark alone (the "by Xura AI" credit on the right is gone).
+- Footer: the page now ends with the main site's `SiteFooter` (violet on this page, pixel "Xura AI" band, © Xurian Labs LLP). `ScreeningCta` is a `<section>` and lost its own sign-off row; `SCREENING_HERO.byline` and `SCREENING_CTA.legal` removed. The report-email avatar shows "pre" in black type.
+- Brand book (Design System artifact): new wordmark files and rules; the icon files are marked retired.
+
+## 2026-12-21 — Pre-Screen page on the violet palette
+- Owner picked violet over the default blue: the view wrapper adds `palette-violet`, so both FlowField bands (hero, closing sign-up) use the `field-violet-*` textures. No token changes; the palette classes already existed (`globals.css`).
+
+## 2026-12-21 — Pre-Screen form: ask for the ideal viewer, drop size and niche, fewer lines
+- New optional **"Who should watch it?"** box (ideal viewer, sent as `audience`, up to 300 characters): the audience we build the synthetic viewers from; blank means "match the channel's audience". Lead-sheet script gains an `Ideal Viewer` column.
+- Channel size and niche are no longer asked on the Pre-Screen form (owner: we read them off the channel). Headache chips and "pre-screen my next video" stay.
+- Removed the hero hint line ("Public or unlisted · long-form · free, no card"; it now shows only when the free reports are gone) and the closing footnote ("Pre-Screen is a Xura AI product…"); the sample report and the comparison chart keep their own "sample" labels.
+- "YouTube" keeps its brand capitals in copy (owner asked; lowercase reads as a typo); URLs stay lowercase.
+
+## 2026-12-21 — Pre-Screen form: channel required, no price question, two columns
+- The YouTube channel is now **required** (checked: `@handle`, `youtube.com/@handle`, `/channel/UC…`, `/c/…`, `/user/…`; saved as a clean channel URL), so every lead can be checked against the video's owner.
+- "Worth paying per month?" is no longer asked on the Pre-Screen form (owner); the lead row drops `price`. The VHS page keeps it.
+- Compact two-column layout from `md`: required on the left, optional chips on the right, button and privacy line along the bottom; smaller fields and chips; stacks on phones.
+
+## 2026-12-21 — Pre-Screen: full sign-up form in the closing band
+- Owner: the hidden next steps looked bad, and a popup was harder than just showing the form. The closing band now shows the **whole form**: video link, email, channel (optional), "it's my channel" tick, optional chips (size, niche, headache, price), "pre-screen my next video", one "Pre-screen my video" button → one lead row with everything (`stage: "video"`), then a "You're in" card.
+- The hero keeps a single link field (`HeroLinkForm`): a valid link is carried to the form (`usePastedVideo`), the page scrolls there and the email field is focused. Nothing is sent from the hero.
+- Removed: the popup (`report-dialog.tsx`), the link-first/`ask="video"` code in `CreatorWaitlistForm` (VHS page only again), `SCREENING_HERO.hint` (now `PRE_SCREEN_FORM.hint`).
+
+## 2026-12-21 — Pre-Screen form: clearer link error, niche chips match the page
+- A bare `youtube.com` (owner tried it) stopped at step 1 with "That doesn't look like a YouTube video link", so the rest of the form never showed. The message now says what to paste: "Paste the link to one video, like youtube.com/watch?v=… or youtu.be/…".
+- Step-3 niche chips follow the localised samples: Tech, Movies, Education, Cooking, Comedy, Gaming, Vlogs, Other (shared with the VHS page). "Two more taps" → "A few quick taps" (there are more than two).
+
+## 2026-12-21 — Pre-Screen: localised for South Indian creators, pill only with a real count
+- Sample video is now **"I tested 5 phones under ₹20,000"** (Tech · Phones, Telugu & Tamil tech audience): moments (intro runs long, the night camera test lands, "so that's my top pick" false ending), fixes, thumbnail duel ("₹15K · BEATS ₹40K?" vs "I TESTED 5 PHONES"; segments Phone buyers / Casual viewers / New to the channel), report email and live-run screen (Karthik, Divya, Arjun) all match.
+- Niche tabs: Tech, **Movies** (FDFS review, no spoilers), Education (**SIP vs FD**), **Cooking** (Hyderabadi biryani). Code-mixed reaction bubbles ("phones eppo varum macha", "night shots keka"). "Worth paying per month?" options in rupees (₹0 / ₹299 / ₹999 / ₹2,999+, shared with the VHS page).
+- New media (Pexels, credits updated): hero montage = presenter to camera + phone unboxing + phone at night; `creators-phones`, `creators-presenter` photos. Removed the PC-build photos (`creators-desk-setup`, `-pc-open`, `-shocked`). Cinema caption now reads `SAMPLE_VIDEO.title` (it was hard-coded).
+- `FreeSlots` kicker: invisible (space kept) until the sheet returns a real count, then springs in; no "50 videos only" placeholder.
+
+## 2026-12-21 — Pre-Screen hero: say what it is, use the name as a verb
+- Owner: the hero described the offer, not the product. Headline now **"A test audience / for your YouTube videos."**; sub "Pre-screen your videos with 200 AI viewers matched to your niche. See where they'd leave, what they'd rewind and what to fix, before you post. Try it free on one you've already posted."
+- "Pre-screen" as a verb for name recall: hero button "Pre-screen my video", closing heading "Pre-screen a video. Report in 24 hours.", sticky bar "Pre-screen one video free." / "Pre-screen it". Page title and meta description to match.
+
+## 2026-12-21 — "Pre-Screen by Xura AI", Xurian Labs LLP footer
+- Header credit is now "by" + the Xura AI lockup (was "Powered by Xura Pulse" + mark); page title "Pre-Screen by Xura AI: …"; closing footnote "Pre-Screen is a Xura AI product."
+- New footer sign-off row under the closing band: Pre-Screen lockup "by Xura AI", and "© <year> Xurian Labs LLP · All rights reserved · Privacy policy" (`siteConfig.legalName`, link to `/privacy`).
+- Brand book (Design System artifact) updated: full name, endorsement and legal line.
+
+## 2026-12-21 — Pre-Screen: real 50-slot counter, one-field hero form
+- **Counter:** a real cap of 50 free reports, counted live from the lead sheet (`?action=slots`; `fetchCreatorSlots`, `useFreeSlots`, `FreeSlots`). Hero pill "Free report · N of 50 left" with a playhead track that empties; closing band says the same; a sign-up takes a slot at once. No number until the sheet answers (then "50 videos only"); at 0 the pill, button, sticky bar and done message switch to "join the next batch". Owner asked about a made-up starting number; declined as fake scarcity (see decisions log).
+- **Form:** the hero now asks for one thing, the YouTube link ("Get my report", hint "Public or unlisted · long-form · free, no card"); email, the my-channel tick and privacy line appear after a valid link, with the email field focused.
+- **Lead sheet script** (not deployed yet): creator tab, `email → video → details` stages, `slots` action. Tested locally with fake Apps Script services.
+
+## 2026-12-21 — Pre-Screen: YouTube-link offer, creator-review fixes, own brand
+- **Offer:** the page now leads with a free report on a video the creator has already posted. Hero: "Paste a video you've posted. / See why viewers left.", pill kicker "Free report · first 100 videos" (now the live 50-slot count, below), form = YouTube link + email + "it's my channel" (`CreatorWaitlistForm ask="video"`, `stage: "video"`). Closing band and sticky bar ("Get my report", now narrow bottom-right on desktop) say the same.
+- **Proof:** new `ScreeningOffer` section, "Check us against your own analytics": 3 steps, the report email as it lands, and a labelled illustration of Pre-Screen's curve against YouTube Studio's.
+- **Creator review fixes:** report scores use Studio metrics ("Still watching at 0:30", "Most rewatched") in place of the invented Hook /10 and Would-subscribe %; "Inside Pre-Screen" became "Watch a screening run" (live-run screen only) after the fix list; one name everywhere (footnote "Pre-Screen is made by Xura and powered by Xura Pulse"); FAQ adds "Why a video I've already posted?" and rewrites "What happens to my video?".
+- **Brand:** `PreScreenLogo` / `PreScreenMark` (screen + play + coral playhead; the wordmark's hyphen is the playhead) in the header, Xura mark as the endorsement; route favicon `icon.svg`. Brand book: Design System artifact "Pre-Screen brand".
+- New util `utils/youtube.ts`. Removed `PULSE_PRODUCT.report` (unused).
+- Turnaround promise is **24 hours** (owner: the team can do it in under a day), in the hero, steps, email mock, CTA, sticky bar, form messages and meta description.
+
+## 2026-12-21 — Screening Room: compact theatre for short laptop screens
+- Owner: most creators are on Windows laptops (often ~1280×680 usable at 125–150% scaling); the screen + house was ~1,000 px tall. Now the screen, house and caption take ~450 px, so the whole theatre fits one view.
+- Screen `sm:w-[36%] max-w-md` (was 42% / `max-w-xl`); house capped at `max-w-4xl`; 5 rows (5×14 desktop, 5×9 phones); rows packed as a raked view (`y` step 0.72·size, front row 0.95; bend 0.25–0.6·size); less padding above and below.
+
+## 2026-12-21 — Creator page branded "Pre-Screen"
+- Owner: the product is Pulse, but creators see it as **Pre-Screen**. Hero header: Xura logo | "Pre-Screen" wordmark, with "Powered by Xura Pulse" on the right (under the kicker on phones). Comparison row "Pre-Screen"; product section "Inside Pre-Screen" ("Pre-Screen runs on Xura Pulse…"); page title "Pre-Screen by Xura: …". Copy lives in `SCREENING_HERO.brand` / `.byline`. Routes, file names and the lead `source` (`pulse-creators`) are unchanged.
+
+## 2026-12-21 — Screening Room: auditorium audience
+- Owner: the flat figures had lost the theatre ("just looks like patches"). `cinema-audience.ts` now lays out a curved auditorium: rows widen and bend toward the front (perspective), the front row sits a little lower, and seats fade with depth toward the back.
+- Each viewer is a dark silhouette seen from behind (head and shoulders in `--sr-void`) with a thin rim light tinted by the screen's ambient colour; the rim turns `--sr-good` while leaning in and `--sr-hot` while leaving. Every seat has a slim seat back (`--sr-card-edge`) with a faint top highlight, so empty seats stay visible as viewers drop off.
+- `Cinema` adds a dark room gradient over the FlowField behind the seats; the light pool was removed.
+- Smaller house (owner: "we don't have to show 200 people"): the room is representative, not one seat per viewer — 6×14 seats on desktop, 6×9 on phones, so each seat is big enough to read. Copy still says 200 viewers; "still watching" comes from the retention curve, so the % is unchanged.
+- Bubbles: at most 2 on desktop, 1 on phones; picked only from present viewers in the front 65% of the room.
+
+## 2026-12-20 — Screening Room: monochrome headline, refined audience
+- Owner: no yellow; the audience looked amateurish. Headline is all white (the yellow "before" is gone).
+- Audience redrawn in the Pulse product's crowd language: exactly 200 viewers (the real panel size; 8×25 desktop, 10×20 phones) in tapered rows, each a small solid head-and-shoulders figure: white (tinted 20% by the screen's ambient colour) while watching, green (`--sr-good`) leaning in, orange (`--sr-hot`) while sliding out, then a faint empty dot. No seat backs, no perspective cartoon.
+- Bubbles are dark glass chips (`bg-sr-card/85`, hairline edge) with a small coloured dot for the moment's kind; at most 3 on desktop, 2 on phones, never the same text twice, and only over the middle/front rows.
+- Removed: projector beam and light-spill rectangle (`.sr-beam`, `.sr-spill`) and the silhouette / seat-back / beam tokens.
+
+## 2026-12-20 — Screening Room: dark throughout
+- Owner: keep it dark only. The view wrapper now carries `theme-sr theme-sr-dark` with `bg-sr-void` (ink-950); light-only classes swapped for sr-* roles (section ledes and fix numbers `text-sr-dim`, sticky bar `bg-sr-card` + `pill pill-inverse`, active niche tab a white pill). `.theme-sr-dark` also re-points `--sr-screen` and `--sr-seat`. The Pulse product screens get a `ring-sr-card-edge` edge so they don't melt into the page.
+
+## 2026-12-20 — Screening Room in Xura's own styling
+- Owner: the theatre (red curtains, velvet, coral ticket) read as amateurish; apply the Xura website styling. Content and motion unchanged.
+- `.theme-sr` now maps every sr-* role onto Xura's palette (white page, ink, hairlines, Pulse reaction colours: keen = `pulse-yes`, unsure = `pulse-maybe`, drop = `pulse-no`); `.theme-sr-dark` re-points them for dark FlowField bands. Display type is Figtree (`display-light`, `display-light-md`), like the rest of the site.
+- Hero = dark FlowField band with the Xura logo, light display headline ("before" in the brand yellow), white pill CTA, then the screen and audience. Closing sign-up = Xura's dark FlowField band (ticket removed). Section heads use `display-light-md` + muted lede; numerals light; active niche tab = black pill; fix-list numbers muted mono; sticky bar uses `.pill`.
+- Removed: curtains/valance/stage edge, `.sr-curtain`, `.sr-grain`, `.sr-text-glow`, velvet and grain tokens, the Unbounded font (files deleted). Kept: projector beam, ambient screen light, audience, bubbles.
+- Live preview build: also copies the logo and blue FlowField textures; `url(/assets/…)` made page-relative (texture vars are used from inline styles).
+
+## 2026-12-20 — Screening Room: a real theatre + live preview
+- Hero is now a theatre: velvet curtains (`.sr-curtain`) part once on load (`Inview`, scaleX), a valance and stage edge frame the screen, a projector beam (`.sr-beam`) runs from behind the audience, seats are red velvet. The screen lights the room: `Cinema` samples the playing video on an 8×8 canvas every ~180 ms, eases toward that colour, and sets `--ambient-rgb` (used by `.sr-spill`, `.sr-screen-glow` and the audience's rim light).
+- New tokens: `--raw-color-sr-velvet-900/700/500/300`, `--raw-color-sr-beam`, `--raw-rgb-sr-ambient` → `--sr-velvet-*`, `--sr-beam`, `--sr-ambient-rgb`; `color-sr-velvet-dark`. Seat backs now velvet (`--raw-color-sr-seatback`).
+- Standalone pages can now be marked in the DOM: views set `data-standalone-page` (`STANDALONE_MARKER`), and `SiteWidgets` hides the Xura orb/deck prompt when it is present, not only by path (the orb showed in a hosted preview, whose address differs).
+- Live preview: `next.config.ts` takes `PREVIEW_RELATIVE=1` → `assetPrefix: "."` for preview builds only (normal builds unchanged). The Screening Room page is built that way, its asset paths made relative, and hosted as a private claude.ai page so motion can be reviewed without deploying. The frozen snapshot links can't run JavaScript.
+
+## 2026-12-20 — Screening Room: restructure + living audience
+- Restructured to 7 sections, each new: Hero → This is Pulse → Report (niche tabs) → Thumbnail duel → Fix list (ends on a 57% → 67% before/after, `RESCREEN`) → Compare → FAQ → ticket. Removed the five-step journey (`screening/journey/`) and "Who was in the room" (`screening-audience.tsx`, `AUDIENCE`); the report intro now says "You choose who watches: niche, age, habits."
+- Hero audience is alive: per-viewer spring physics in `cinema-audience.ts` (viewers shift, lean in with a mint rim, slide out of their seats as retention drops), run by `useLoopInView` at ~60 fps only on screen, static under reduced motion. Reaction bubbles (`CinemaBubbles`, `CINEMA_BUBBLES`) follow the video's moments: drop comments at 0:42, rewinds at 3:10, "oh it's not over?" at the false ending, idle chatter otherwise.
+- Video is smaller and dimmer (≈42% wide on desktop, 50% dark overlay); the audience is the main visual.
+- Leaving made obvious: a viewer turns coral (`--sr-hot` rim) while sliding out, and leaves more slowly (softer spring), so drop-offs read at a glance.
+- Note: the claude.ai preview link is a frozen snapshot (no JavaScript), so this hero only animates on the real page; a screen recording was shared for review.
+- Bug found and fixed on the way: re-rendering `Cinema` from its loop froze its scroll spring, so bubbles live in their own component, fed through a ref; the scroll spring also takes `[]` deps.
+
+## 2026-12-20 — Screening Room: "This is Pulse" product screens
+- New section after the sample report showing the real Pulse UI: the live run and the report (the coded product replicas from /pulse), fed the sample video — stage = the video's poster frame, creator mood labels (Kept watching / Skipping ahead / Clicked away), viewer quotes, thumbnail A vs B CTR, first-cut vs new-cut attention, viewer questions. Labelled "Product screens, recreated with sample data."
+- `PulseLivePreview` and `PulseReportPreview` (`graphics/pulse-preview.tsx`) take optional content props; every default is the old hard-coded B2B content, so /pulse renders unchanged (checked).
+
+## 2026-12-20 — Creator pages: 200 viewers, not 1,000
+- Both creator pages (and their meta descriptions) said "1,000 synthetic viewers", a number invented in the first draft. Pulse's own pages say 200 personas (`data/pulse.ts`), so the creator pages now say 200 everywhere (`CREATORS_NOW_PLAYING.viewers: 200`).
+
+## 2026-12-20 — Screening Room: creator-review fixes
+- From a "think like a creator" review (owner: do all, backtest later):
+  - Plain H1 "See where viewers drop off before you post."; the clever line is now the kicker. Header says "Pulse for creators · by Xura".
+  - Privacy promise under both sign-up forms (`privacy` prop on `CreatorWaitlistForm`).
+  - Step 2 leads with "A public video of yours" → free 3-moment teaser emailed within 48 h; sent as `videoUrl`. The team must follow up manually.
+  - `StickyJoin`: bottom bar springs in after the hero form scrolls away, hides at the footer ticket (`#join`).
+  - Removed the fake "Seat #00412" (header and ticket); ticket stub now says "Free".
+  - Creator metric names: AVD, CTR, "Retention at the end".
+  - Journey trimmed from 7 to 5 steps (upload+screening, fix+re-screen merged); `UploadVisual`/`FixVisual` removed.
+  - Sample report gets a niche switcher: Tech · Gaming · Education · Lifestyle (`NICHE_REPORTS`, each with its own fictional video, curve, scores, moments, quotes). Chart split into `ReportChart`; `curveAt()` helper in data.
+- Parked: a real backtest section (needs real videos run through Pulse).
+
+## 2026-12-20 — Screening Room: real Pexels media
+- Owner chose real photos/video for the creator's world, drawn silhouettes for the synthetic audience (honest: the audience is simulated).
+- Screen: a 12.6 s vlog-style montage so it reads as a real creator video — creator talking to camera (Pexels 4994033) → motherboard (3108007) → RTX card (5466792) → creator again, hard cuts — `public/assets/video/creators-screen-loop.mp4` (1280 w, CRF 26, 1.2 MB), `-mobile.mp4` (640 w, 0.27 MB), poster webp. Paused under reduced motion. (Replaced a first-pass RGB-fan loop the owner rightly said didn't look like a video.)
+- Thumbnails: A = open PC case (Pexels 32973378), B = shocked face (Pexels 13529141), as `next/image` with overlaid text. Journey edit/screening steps use the orange-lit desk setup (Pexels 30469973). All in `public/assets/photos/creators-*.webp` with -640/-1080 variants; credits in `CREDITS.txt`; paths in `CREATORS_MEDIA`.
+- Drawn `PcScene` removed.
+
+## 2026-12-20 — Screening Room visual overhaul
+- Owner approved the full critique list. Imagery: the empty "video" boxes are now a drawn video frame (`art/pc-scene.tsx`, a lit gaming-PC build) and two YouTube-style thumbnails (`art/thumbnails.tsx`). Pexels search isn't reachable from the build session, so real footage is a later one-file swap.
+- Hero is now the screening room: the screen plus rows of audience silhouettes seen from behind, lit by the screen (`Cinema`, canvas). Seats empty in step with the sample retention curve as you scroll. Replaces the separate `ScreeningRoom` dot crowd.
+- Cut repetition: removed "How a screening works" (`screening-features.tsx`) — the journey tells it.
+- Rhythm: thumbnail duel on a full-width lit band; sign-up is a cinema ticket on a full-width coral band (`ScreeningCta`).
+- Colour: new support colour `sr-good` (mint) for gains and good moments (rewatch spike, winning thumbnail, fix impacts, re-screen curve); coral stays for drops. New `sr-silhouette`, `sr-seatback`, `sr-steel`, and `.sr-spill` (screen light).
+- Type: section headings smaller (`SectionHead`); big Unbounded kept for the hero and key numbers. Report chart labels are HTML (readable on phones). Journey gaps tightened. Viewer profiles use silhouettes instead of letter badges.
+
+## 2026-12-20 — Screening Room: the creator's journey
+- Owner asked for something more visual showing a creator's journey. New section right after the hero, "Your next upload, start to finish": seven steps (2:14 AM final cut → upload → screening → report → fix → re-screen → 9:00 AM post), each with a coded mock-up (timeline, upload card, crowd, report card, before/after trim, before/after retention curve, ready-to-post card).
+- Desktop: story scrolls left, a sticky stage on the right swaps mock-ups (`ProgressTrigger` picks the step, `Handle` springs the swap). Phones: each mock-up sits under its step (`Inview`).
+- Copy in `JOURNEY` (data/pulse-creators.ts), incl. `retentionAfter`, the re-screen estimate (ends at 67%). Labelled as an illustration.
+
+## 2026-12-20 — Screening Room gets a real sample report
+- Owner: A felt superficial. Added six data sections built on one fictional sample video ("I built a gaming PC for $500", 8:24), all marked as sample: annotated retention report (scores + curve with 0:42 drop, 3:10 rewatch spike, 7:55 false ending + viewer quotes), thumbnail duel by segment, audience mix + three viewer profiles, ranked fix list, comparison table (Studio analytics, Test & Compare, friends), FAQ (native `<details>` + FAQPage JSON-LD; accuracy answered honestly, no claims).
+- Removed the three generic feature cards. Sample retention curve updated (ends at 57%), shared with the VHS page.
+- Bar fills spring inside an observed track (`Inview` + `innerTag`), since a fill scaled to 0 never registers as in view.
+
+## 2026-12-20 — Creator page, variant A: "Screening Room" (`/pulse/creators/screening-room`)
+- Second design of the creator waitlist, from moodboard A, for side-by-side comparison with the VHS page. Dark cinema, coral glow, film grain, Unbounded display type. Sections: hero ("Your audience, before your audience."), Tonight's screening (scroll plays a screen while a canvas crowd of 280 viewers, 120 on phones, walks out in step with the sample retention curve), What your audience tells you, How a screening works, CTA footer.
+- New `sr-*` tokens (three tiers) + `.theme-sr`, `.sr-grain`, `.sr-screen`, `.sr-text-glow`; Unbounded 700/900 self-hosted (OFL, @fontsource).
+- `CreatorWaitlistForm` gains `variant: "vhs" | "screening"` (class/copy map, same lead payload). `retentionAt` moved to `data/pulse-creators.ts` and shared.
+- Standalone (covered by the `/pulse/creators` prefix), `noindex`, not in the sitemap.
+
+## 2026-12-20 — Pulse for Creators: B2C waitlist page (`/pulse/creators`)
+- New standalone page for YouTube creators, in the "VHS Late Night" look the owner picked from nine moodboards. Sections: power-on hero (neon PRE-SCREEN wordmark + waitlist), Now playing (scroll scrubs a CRT playhead, timecode, retention curve), Channel surf (sample report as TV channels), TV guide (how it works), Sign-off (colour bars + second form).
+- `noindex`, not in the nav or sitemap: share by link only while it tests demand.
+- New tokens: `--raw-color-vhs-*` → `--vhs-*` → `color-vhs-*` / `shadow-vhs-*` / `font-vhs-*`, plus `.theme-vhs`, `.vhs-scanlines`, `.vhs-screen`, `.vhs-text-neon`, `.vhs-text-osd` in `globals.css`.
+- New fonts, self-hosted: VT323 and Monoton (`src/fonts/`, OFL, from @fontsource). Loaded only by the creator view.
+- Root layout: the orb and the mobile deck prompt now render through `SiteWidgets`, which skips standalone pages (`lib/standalone-pages.ts`).
+- Leads post with `source: "pulse-creators"`, a `placement` and any `utm_*` params. **Pending:** the Apps Script still routes them to the first tab; see [[lead-sheet]].
 
 ## 2026-12-02 — Deck prompt: phones for everyone, desktop for new visitors
 - Owner: on phones the deck bar now shows once per visit to everyone, including visitors who already downloaded the deck (before, it never came back on a browser that had submitted the form, and phones have no other way to get the deck).

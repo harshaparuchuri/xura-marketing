@@ -24,7 +24,7 @@ Related: [[seo-metadata]], [[html-semantics]], [[new-page]], [[decisions-log]] A
 | 2 | `<title>` present; **30–65 chars** (warning), **unique** across the site | Title is the result headline; Google truncates ~60 chars |
 | 3 | Meta description present; **70–160 chars** (warning), unique | The result snippet |
 | 4 | **Canonical = this page's own URL** | Otherwise Google treats the page as a duplicate of whatever it points to |
-| 5 | Not `noindex` — except routes in `NOINDEX` (seo-check.mjs; currently `/trial`), which **must** be noindex | The page must be indexable |
+| 5 | Not `noindex` — except routes in `NOINDEX` (seo-check.mjs; currently `/trial` and `/pulse/creators`), which **must** be noindex | The page must be indexable |
 | 6 | `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card` | Link previews on LinkedIn, Slack, X and WhatsApp |
 | 7 | **Exactly one `<h1>`**, not empty; headings don't skip levels (warning) | Clear page topic and outline |
 | 8 | JSON-LD parses; `Organization` on every page; `BreadcrumbList` on inner pages (warning) | Rich results and the brand panel |

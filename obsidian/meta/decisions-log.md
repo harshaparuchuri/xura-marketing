@@ -1350,3 +1350,71 @@ needed later: a geo-IP consent tool, or Google Consent Mode "advanced"
 **Context.** The Apps Script upserts one row per email. Deck downloads in the same tab as /trial leads would overwrite a booked lead's Source, and `deck` is not one of the trial stages.
 **Decision.** One script, one URL: the script routes `source: "capabilities-deck"` to a `Deck Downloads` tab (one row per email, `Downloads` counter), everything else to the first tab. The script source is kept in the vault ([[lead-sheet]]) since Apps Script isn't in the repo.
 **Consequences.** No site change. Any script edit must be republished as a new version of the existing deployment, never a new deployment (new URL).
+
+## ADR — Creator page stands apart (2026-12-20)
+
+**Context.** Owner wants an early-interest page for a B2C product: Pulse for YouTube creators. Creators distrust B2B branding, and the owner asked for a page "completely B2C and very creative, unlike the rest of the product pages".
+
+**Decision.** `/pulse/creators` is a standalone sub-brand inside this repo:
+- its own scoped look ("VHS Late Night") built on the same three-tier tokens (`vhs-*`), with its fonts (VT323, Monoton) loaded only by its view and resolved through the `.theme-vhs` scope class;
+- no site nav or footer, and the Xura orb and deck prompt are hidden (`isStandalonePage` in `lib/standalone-pages.ts`, used by `SiteWidgets` in the root layout). A route-group second root layout was rejected: it would mean moving every existing route;
+- "Pulse is made by Xura" appears only in the footnote;
+- `noindex` and out of the sitemap until the test is done.
+
+**Consequences.** Every spring/semantics/token rule still applies. Other standalone pages can be added to `STANDALONE_PATHS`. Leads share the one lead sheet with `source: "pulse-creators"`.
+
+Addendum (2026-12-20): a second design, "Screening Room" (`/pulse/creators/screening-room`), sits under the same prefix so the owner can compare it with the VHS page; both post `source: "pulse-creators"` with their `placement`. Keep one and delete the other before launch (or A/B them by link, adding a `variant` field to the lead).
+
+Addendum (2026-12-20, media): the creator's world uses real stock media (Pexels video loop + photos, `CREATORS_MEDIA`); the synthetic audience stays drawn (canvas silhouettes). Photos of a crowd would imply real viewers, so the audience is never photographic.
+
+## ADR — Live previews without deploying (2026-12-20)
+
+**Context.** GitHub Pages deploys only `main` (production). The owner wants to review motion (the Screening Room hero) before anything is pushed, and the static HTML snapshots used so far can't run JavaScript.
+
+**Decision.** Preview builds set `PREVIEW_RELATIVE=1`, which makes `next.config.ts` use `assetPrefix: "."`. The page under review is exported, its `/assets/` and `/_next/` references rewritten to relative paths (the folder is renamed `next/`, since the host reserves `_`-prefixed names, and Next's script-path check is patched to match), and the folder is hosted as a private claude.ai page. Not committed; production builds are unaffected.
+
+**Consequences.** Reviews see the real code running. Forms can't reach the lead sheet from the preview host (blocked by its content policy), so no test leads are created. A hydration warning appears in the preview only, from the changed asset paths.
+
+Addendum (2026-12-20, styling): the owner reversed the separate creator look. The Screening Room now uses Xura's own styling (palette, Figtree light display type, FlowField bands, pills) through `.theme-sr` / `.theme-sr-dark`, which re-point the page's sr-* roles onto Xura tokens. It stays standalone (no site nav or widgets; Xura logo in its header).
+
+Addendum (2026-12-20, dark only): the Screening Room is dark throughout (owner). Xura's type, pills and FlowField bands stay; the whole view uses `theme-sr-dark`.
+
+## ADR — Creator brand "Pre-Screen" on top of Pulse (2026-12-21)
+- **Context:** the B2C creator page needs a consumer-facing name; the engine is Xura Pulse (B2B).
+- **Decision:** brand the creator offer as **Pre-Screen**, credited "Powered by Xura Pulse". The brand is copy only (`SCREENING_HERO.brand`); code, routes (`/pulse/creators/...`) and the lead-sheet `source` keep the Pulse name so data and URLs stay stable.
+- **Consequences:** the product-screen replicas still show Pulse's own UI (that is the engine). If the page ships at its own URL later (e.g. `/pre-screen`), add a route that reuses the same view.
+
+## ADR — Pre-Screen leads with a free report on a posted video (2026-12-21)
+- **Context:** creator review of the page: no proof the synthetic audience is accurate, the payoff came three screens down, the ask ("Grab a seat") was vague. The marketing site is a static export with no backend, so an instant on-page test isn't possible.
+- **Decision:** a hand-run (concierge) offer. Creators paste a YouTube link to a video **they've already posted** plus email and tick "it's my channel"; the team screens it in Pulse and emails the report within 12 hours (first 50 videos; the promise went 48 → 24 → 12 hours on 2026-12-21 as the owner confirmed the run is near-instant). A posted video lets the creator check the report against YouTube Studio, which is the proof the page lacked, and gives Xura backtest data. Pre-posting use (unlisted cut) is the follow-up ask.
+- **Consequences:** `CreatorWaitlistForm` gains `ask="video"`; new `ScreeningOffer` section; capacity is the team's time. The comparison graphic is a labelled illustration until early access produces a real one. An automatic teaser (serverless backend, upload, LLM, abuse limits) is the next step only if enough creators send videos.
+
+## ADR — Pre-Screen gets its own brand (2026-12-21)
+- **Context:** the owner wants Pre-Screen treated as a new product, not a Pulse sub-page.
+- **Decision:** a Pre-Screen identity inside Xura's dark styling: a mark (screen, play button, coral playhead stopped part-way) and a wordmark whose hyphen is the playhead; `playhead` (Xura orange-600) as the one brand colour; Figtree light display type; Xura endorses ("by Xura AI"; was "Powered by Xura Pulse"). Code: `components/brand/pre-screen-logo.tsx` (tokens only) and a route favicon `app/pulse/creators/screening-room/icon.svg` (hex written out, a favicon can't read CSS). The brand book (logo rules, colour, type, voice) is a Design System artifact, "Pre-Screen brand", outside the repo.
+- **Consequences:** supersedes the "brand is copy only" part of the Pre-Screen naming ADR above; routes and the lead `source` still keep the Pulse name.
+
+## ADR — Pre-Screen's "slots left" is a real count, read from the lead sheet (2026-12-21)
+- **Context:** the owner asked whether the counter could start at a made-up number (e.g. 78 of 100) for urgency. A number of slots that isn't real is fake scarcity: deceptive under FTC guidance and EU/UK consumer law, and it would undercut a page whose pitch is "check us against your own analytics".
+- **Decision:** a real cap of **50** free reports. The browser reads the count from the lead-sheet Apps Script (`GET ?action=slots` → `{ data: { taken, cap } }`, cached 60 s): creator rows with a video link and the my-channel tick. The page shows "Free report · N of 50 left" only when it has that number, otherwise just the cap ("50 videos only"); when it reaches 0 the copy and button switch to joining the next batch. This is the second browser-to-Apps-Script call, the same public endpoint as `sendToSheet` (ADR 2026-12-01 exception to same-origin `/api/*`, since the site is a static export); it returns a public number only.
+- **Consequences:** the script needs the 2026-12-21 update in [[lead-sheet]] (creator tab, `video` stage, `slots` action) deployed by the owner; until then the page shows the cap only. `CREATOR_CAP` (script) and `FREE_REPORTS.cap` (site) must stay equal. One free report per email (the sheet upserts by email).
+
+## Addendum — "Pre-Screen by Xura AI" (2026-12-21)
+- Owner: the name is **Pre-Screen by Xura AI**; the footer credits the legal entity **Xurian Labs LLP**. The endorsement is "by" + the Xura AI lockup (header and footer); "Powered by Xura Pulse" is dropped from creator-facing copy (Pulse stays the engine, named in code and these docs only). Supersedes the endorsement line in the two Pre-Screen brand ADRs above. Brand book updated to match.
+
+## ADR — Pre-Screen samples localised for South Indian creators (2026-12-21)
+- **Context:** owner asked whether the "$500 gaming PC" sample is relatable for a South Indian audience. Dollars, PC building and Western names/comments read as an American channel.
+- **Decision:** one sample story still runs through the page, now "I tested 5 phones under ₹20,000" (Telugu & Tamil tech; same 8:24 curve, moments and numbers so everything still agrees). Niche tabs: Tech (phones), Movies (FDFS review, replaces Gaming), Education (SIP vs FD), Cooking (pressure-cooker biryani, replaces Lifestyle). Rupees everywhere, Indian names, light Telugu/Tamil code-mixed viewer quotes and bubbles. Footage and thumbnails swapped to match (Pexels: presenter to camera, phone unboxing, phone at night; phone flat lay).
+- **Consequences:** no claim yet that Pulse understands Telugu/Tamil/Kannada/Malayalam audio; add "Works with … videos" only once the product team confirms. Fictional titles only (no real films).
+
+## Addendum — Pre-Screen sign-up: one full form, no popup (2026-12-21)
+- Tried: link in the hero, then a popup (like the deck download) for email and the optional questions. Owner: easier to show the full form up front in the last section. Now the hero keeps one link field that hands off (prefill + scroll + focus) to `PreScreenSignup` in the closing band, where everything is visible at once and one submit sends one complete row (`stage: "video"`). People see what they agree to before giving an email, and the lead sheet gets the optional answers in the same row. `report-dialog.tsx` deleted; `CreatorWaitlistForm` is VHS-only again.
+
+## Addendum — Pre-Screen identity: type-only wordmark, main site footer (2026-12-21)
+- Owner rejected two rounds of icon marks ("old school", then "think out of the box") and asked for something type-heavy with no icon. Chosen: the "scrub bar" wordmark, refined to read **"Xura prescreen"** (Xura medium + "prescreen" black lowercase over a scrub bar, coral under "pre"). The header shows only this; the page ends with the main site footer, which carries the Xura endorsement and the Xurian Labs LLP line. The screen-and-play mark, its favicon and the "by Xura AI" header credit are retired. Running text still writes the name "Pre-Screen".
+
+## ADR — Pre-Screen lives at /prescreen, indexable, with a free tool and guides (2026-12-21)
+- **Context:** owner asked how to approach SEO for creators and then "do all changes, URL /prescreen". The page sat at a design-test URL (`/pulse/creators/screening-room`), noindex and out of the sitemap, so it could not rank.
+- **Decision:** `/prescreen` is the indexable creator page (in the sitemap, canonical, SoftwareApplication + BreadcrumbList JSON-LD, title "Pre-Screen: test your YouTube video before you post", keyword headings, two new FAQs on why viewers leave and testing thumbnails). Supporting pages for search intents the landing page can't cover: a free client-side **thumbnail tester** (`/prescreen/thumbnail-tester`) and **guides** (`/prescreen/guides/[slug]`: why viewers leave, testing a video before posting, A/B testing thumbnails), all linked from a "Free for creators" block. The old test route is removed (it was only shared through the preview); the VHS design stays at `/pulse/creators`, noindex, listed in `NOINDEX` in `scripts/seo-check.mjs`.
+- **Not done here (needs data or the owner's accounts):** retention benchmarks by niche (wait for real pilot numbers), creator-channel videos and community posts, Search Console setup, keyword volumes (check in Keyword Planner / Ahrefs).
+- **Consequences:** `seo-check` passes all 37 pages with no errors. `STANDALONE_PATHS` includes `/prescreen`. New guides are data-only additions to `PRESCREEN_GUIDES` (sitemap picks them up).

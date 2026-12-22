@@ -314,3 +314,10 @@ Cards inside a `HazeField` section use `rounded-3xl border border-line bg-backgr
 
 > [!note] Typeface (2026-11-16)
 > Figtree (variable, self-hosted in `src/fonts/`) is the **only** font. Bitter (Google Fonts serif) was removed; `--font-serif-display` is no longer defined, so `--font-display` / `.display-serif` / `font-serif` fall back to Figtree. Don't add `next/font/google` back: it fetches from Google at build time, which has failed in CI. Self-host any new font with `next/font/local`.
+
+## Scoped sub-brand: VHS Late Night (creator page, 2026-12-20)
+
+`/pulse/creators` has its own palette in the same three tiers: `--raw-color-vhs-*` → `--vhs-*` → `--color-vhs-*`, `--shadow-vhs-*`, `--font-vhs-*`. Use them only on that page. Its font roles (`--vhs-font-mono`, `--vhs-font-neon`) are set on the `.theme-vhs` scope class rather than `:root`, because next/font defines `--font-vt323` / `--font-monoton` on the view's wrapper and a `:root` var() would resolve to nothing. Static effects: `.vhs-scanlines`, `.vhs-screen`, `.vhs-text-neon`, `.vhs-text-osd`. See decisions-log "Creator page stands apart".
+
+### Screening Room (creator variant A) — Xura styling
+The page's components use `sr-*` utilities, but `.theme-sr` maps those roles onto Xura's palette (`--sr-void` → `--background`, `--sr-ink` → `--foreground`, `--sr-dim` → `--muted`, `--sr-card` → `--line-soft`, `--sr-card-edge` → `--line`, `--sr-hot` → `--pulse-no`, `--sr-good` → `--pulse-yes`, `--sr-glow` → `--pulse-maybe`) and `.theme-sr-dark` re-points them dark (ink-950 / white / ink-300 / ink-900 / ink-700). Since 2026-12-20 the whole view is dark: its wrapper carries both classes. Display face: Figtree (`--sr-font-display: var(--font-body)`); headings use `display-light` / `display-light-md`. Effect kept: `.sr-screen-glow` (reads `--ambient-rgb`, set at runtime from the playing video). `.sr-spill` and `.sr-beam` were removed with the refined audience. The earlier coral/Unbounded look, curtains, velvet and grain were removed (2026-12-20).
