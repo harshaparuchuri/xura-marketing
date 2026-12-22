@@ -29,8 +29,6 @@
   /* AI employee function colours — the antenna arc and glow on each
      employee's AiOrb. Mirrors DOMAIN_COLOR in the Xura app. */
   --raw-color-violet-500: #7f77dd;
-  /* The bright part of the violet field textures (sampled), for glows that sit near them. */
-  --raw-rgb-violet-600: 114 92 190;
   --raw-color-orange-600: #d85a30;
   --raw-color-amber-500: #ef9f27;
   --raw-color-teal-600: #1d9e75;
@@ -383,6 +381,7 @@
   --field-0: url(/assets/textures/field-violet-0.webp);
   --field-1: url(/assets/textures/field-violet-1.webp);
   --field-2: url(/assets/textures/field-violet-2.webp);
+  --field-glow: url(/assets/textures/field-violet-glow.webp); /* one soft light, for FlowField `glow` */
   --field-light-0: url(/assets/textures/field-light-violet-0.webp);
   --field-light-1: url(/assets/textures/field-light-violet-1.webp);
   --field-light-2: url(/assets/textures/field-light-violet-2.webp);
@@ -574,23 +573,6 @@ body {
   }
 
   /* Fades a background pattern out behind centred content (FlowField). */
-  /* One soft violet light behind a heading, eased to nothing so it has no
-     visible edge, on the near-black the FlowField textures start from, so the
-     section runs straight into a violet footer. Sized in rem: it stays round on
-     phones. For dark pages where a FlowField band would repeat the footer's. */
-  .glow-violet {
-    background-color: var(--raw-color-sr-void);
-    background-image: radial-gradient(
-      ellipse 56rem 34rem at 50% 12rem,
-      rgb(var(--raw-rgb-violet-600) / 0.5) 0%,
-      rgb(var(--raw-rgb-violet-600) / 0.4) 16%,
-      rgb(var(--raw-rgb-violet-600) / 0.26) 34%,
-      rgb(var(--raw-rgb-violet-600) / 0.13) 54%,
-      rgb(var(--raw-rgb-violet-600) / 0.04) 78%,
-      transparent 100%
-    );
-  }
-
   .mask-edges {
     -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 20%, black 85%);
     mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 20%, black 85%);

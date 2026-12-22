@@ -10,6 +10,9 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-23 — /waitlist: grain and grid back in the background
+- Owner: keep the film grain and field pattern here too. `FlowField` has a `glow` prop using a new texture, `field-violet-glow.webp` (one soft light, same palette, grain and folds as the bands). Replaces the plain CSS `glow-violet` utility and its `--raw-rgb-violet-600` token, both removed.
+
 ## 2026-12-23 — /waitlist: success page after the Prescreen sign-up
 - Background: new `glow-violet` utility in `globals.css` (one soft radial light behind the heading). A FlowField here repeated the footer's violet band right above it.
 - New route **`/waitlist`** (noindex, standalone, not in the sitemap; added to `NOINDEX` and `STANDALONE_PATHS`): "You're on the list." and what happens next (no guides or tools: owner, they distract here). The Prescreen form goes there after sending the lead (`router.push`, so the request isn't cut off).

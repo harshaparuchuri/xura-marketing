@@ -3,10 +3,14 @@ melting into near-black, with fine film grain (owner request 2026-11-16).
 
 Writes public/assets/textures/field-{palette}-{0,1,2}.webp (dark, 2400×1200)
 and field-light-{palette}-{0,1,2}.webp (light haze), for each palette in
-PALETTES (blue, violet, teal, amber, green — one per page type).
-Usage: python3 scripts/generate-gradient-textures.py   (needs Pillow)
+PALETTES (blue, violet, teal, amber, green — one per page type), and
+field-{palette}-glow.webp for each palette in GLOW: one soft light behind a
+heading that fades to ink before every edge but the top.
+Usage: python3 scripts/generate-gradient-textures.py [glow]   (needs Pillow;
+`glow` writes only the glow textures and leaves the others untouched)
 """
 import math
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageFilter
@@ -110,6 +114,38 @@ def render(n, centre, slope, scale, paint, grain_amt, suffix):
     grained.save(OUT / name, "WEBP", quality=86, method=6)
     print("wrote", OUT / name)
 
+
+GLOW = ["violet"]
+
+
+def render_glow(name, paint):
+    """A single light, centred at 50% / 24%, with the same slow folds and grain."""
+    img = Image.new("RGB", (W, H))
+    px = img.load()
+    for y in range(H):
+        for x in range(W):
+            warp = 7 * math.sin(x / 70 + 1.3) + 4 * math.sin(x / 31 + y / 46)
+            dx = (x / W - 0.5) / 0.40
+            dy = ((y + warp) / H - 0.24) / 0.62
+            fall = max(0.0, 1.0 - math.sqrt(dx * dx + dy * dy))
+            light = fall * fall * (3 - 2 * fall)
+            folds = 0.06 * math.sin((y + warp * 1.6) / 19 + x / 120)
+            px[x, y] = paint(light * (0.60 + folds))
+    big = img.resize((OUT_W, OUT_H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(14))
+    noise = Image.effect_noise((OUT_W, OUT_H), 30).filter(ImageFilter.GaussianBlur(0.5)).convert("RGB")
+    # More grain than the bands (0.35): this light is dimmer, and overlay grain
+    # scales with brightness.
+    grained = Image.blend(big, ImageChops.overlay(big, noise), 0.6)
+    out = OUT / f"field-{name}-glow.webp"
+    grained.save(out, "WEBP", quality=86, method=6)
+    print("wrote", out)
+
+
+for name in GLOW:
+    render_glow(name, dark_paint(PALETTES[name]["dark"]))
+
+if "glow" in sys.argv[1:]:
+    sys.exit()
 
 for name, pal in PALETTES.items():
     worst = max(luminance(cap(c)) for c in pal["dark"])
