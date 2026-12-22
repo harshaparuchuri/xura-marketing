@@ -179,9 +179,10 @@ flow pattern.
 not gradients: a faint flow diagram on flat ink, faded behind centred content
 by `.mask-edges` (`@layer utilities`, radial mask transparent in the middle).
 
-`.glow-violet` (`@layer utilities`, 2026-12-23): one soft radial light in `--raw-rgb-violet-600`
-(sampled from the violet field textures) on `--raw-color-sr-void`. Use it instead of a dark
-`FlowField` when the section sits directly above the violet footer (`/waitlist`).
+`<FlowField glow />` (2026-12-23) uses `--field-glow` (`field-violet-glow.webp`, violet palette only): one
+soft light with the same grain, fading to ink. Use it for a dark section directly above the violet
+footer (`/waitlist`), where a normal band would repeat. Made by
+`python3 scripts/generate-gradient-textures.py glow`.
 
 **Photo treatment (2026-11-15).** Photos render through `PhotoFill` with
 `blur-photo` (Tier 1 `--raw-blur-photo: 2px` → Tier 2 `--photo-blur` →

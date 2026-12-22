@@ -7,6 +7,10 @@
  * (`.mask-edges`). Variant 0 = light from the top, 1 = from the bottom,
  * 2 = a band across the middle.
  *
+ * `glow` (dark, violet palette only so far): one soft light behind the heading
+ * that fades to ink, for a section right above the footer, whose own band would
+ * otherwise repeat (`/waitlist`).
+ *
  * `tone="dark"`: gradient + pale lines. `tone="light"`: paper, ink lines.
  * Parent must be `relative isolate`; the field sits at `-z-10`.
  */
@@ -52,10 +56,12 @@ const PATTERNS = [0, 1, 2].map(build);
 export const FlowField = ({
   tone = "dark",
   variant = 0,
+  glow = false,
   className = "",
 }: {
   tone?: "dark" | "light";
   variant?: 0 | 1 | 2;
+  glow?: boolean;
   className?: string;
 }) => {
   const { nodes, links } = PATTERNS[variant];
@@ -65,7 +71,7 @@ export const FlowField = ({
     <div
       aria-hidden
       className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${dark ? "bg-foreground bg-cover bg-center text-background" : "bg-line-soft text-foreground"} ${className}`}
-      style={dark ? { backgroundImage: `var(--field-${variant})` } : undefined}
+      style={dark ? { backgroundImage: glow ? `var(--field-glow, var(--field-${variant}))` : `var(--field-${variant})` } : undefined}
     >
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="mask-edges absolute inset-0 h-full w-full">
         <g fill="none" stroke="currentColor" strokeWidth="1" strokeOpacity={dark ? 0.05 : 0.1}>
