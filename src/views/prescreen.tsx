@@ -18,7 +18,7 @@ import { StickyJoin } from "@/components/sections/creators/screening/sticky-join
 /**
  * Prescreen (creator product on Xura Pulse), "Screening Room" design
  * (`/prescreen`, indexable since 2026-12-21). Built around the free-report offer: paste a
- * posted video, get the report in 48 hours, check it against YouTube Studio. In
+ * YouTube video (posted or not, Shorts too), get the report in 12 hours, check it against YouTube Studio. In
  * Xura's styling, dark throughout (owner, 2026-12-20): Figtree light display
  * type, ink sections with hairlines, dark FlowField bands for the hero and the
  * closing sign-up, white pills, Pulse reaction colours. `theme-sr` maps the
