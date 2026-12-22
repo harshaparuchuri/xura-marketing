@@ -13,8 +13,8 @@ import { siteConfig } from "@/lib/site";
  *
  * No `lastModified`: a build-time date on every URL tells Google every page
  * changed on every deploy, so it learns to ignore the field. Omitted until
- * there is a real per-page edit date. /trial and the VHS creator test page
- * (/pulse/creators) are noindex and not listed.
+ * there is a real per-page edit date. /trial, /waitlist and the VHS creator
+ * test page (/pulse/creators) are noindex and not listed.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (

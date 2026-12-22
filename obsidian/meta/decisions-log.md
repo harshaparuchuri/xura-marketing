@@ -1427,3 +1427,6 @@ Addendum (2026-12-20, dark only): the Screening Room is dark throughout (owner).
 
 ## Addendum — Prescreen pages use a minimal footer (2026-12-22)
 - Owner: drop the quick links on Prescreen only and keep the animated logo. Creators arriving from ads have one job (submit a video), and the full footer's links are for B2B visitors. Privacy, Contact and Cookie settings stay because the page collects emails and EU/UK visitors must be able to change consent. The full footer stays everywhere else for navigation and internal links. Supersedes "the page ends with the main site footer" (2026-12-21).
+
+## Addendum — Prescreen sign-ups land on /waitlist (2026-12-23)
+- Owner: a success page at `/waitlist` for people who filled in the form. A page of its own also gives ads a clean conversion to count (a view of `/waitlist`), next to the existing `generate_lead` event; count one of them, not both. It is noindex, promises the 12-hour report only to people who just took a slot, and carries no personal data in the URL.

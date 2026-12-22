@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { FORM } from "@/components/sections/creators/screening/form-styles";
@@ -13,6 +14,7 @@ import { takeFreeSlot, useFreeSlots } from "@/hooks/use-free-slots";
 import { useSignupRequests } from "@/hooks/use-signup-handoff";
 import { trackEvent } from "@/lib/analytics";
 import { emailError, sendToSheet } from "@/lib/lead-sheet";
+import { saveReceipt } from "@/lib/signup-receipt";
 import {
   youtubeChannelError,
   youtubeChannelUrl,
@@ -30,7 +32,9 @@ import {
  * `PRE_SCREEN_FORM.questions` chips (no visible "optional" heading and no
  * "prescreen my next video" box since 2026-12-21). One submit sends one lead row
  * (`stage: "video"`) and takes a free-report slot; once the slots are gone the
- * same form joins the next batch.
+ * same form joins the next batch. After sending, it goes to `/waitlist`
+ * (client-side, so the lead request is never cut off); the short card shown in
+ * place of the form is only the moment before that page opens.
  *
  * The hero button (`HeroCta` → `useSignupRequests`) scrolls here; the video
  * link field then takes focus and the lead records `placement: "hero"`. Every row carries `source`, `placement` and `utm_*`.
@@ -52,6 +56,7 @@ function utmParams(): Record<string, string> {
 
 export const PreScreenSignup = ({ privacy }: { privacy: string }) => {
   const uid = useId();
+  const router = useRouter();
   const copy = PRE_SCREEN_FORM;
   const handoffs = useSignupRequests();
   const slots = useFreeSlots();
@@ -123,7 +128,10 @@ export const PreScreenSignup = ({ privacy }: { privacy: string }) => {
       full: full ? "yes" : "no",
     });
     if (!full) takeFreeSlot();
-    setDone({ full, id: youtubeVideoId(videoUrl) });
+    const receipt = { full, id: youtubeVideoId(videoUrl) };
+    saveReceipt(receipt);
+    setDone(receipt);
+    router.push("/waitlist");
   };
 
   if (done) {

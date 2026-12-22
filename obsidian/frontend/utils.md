@@ -58,6 +58,9 @@ exception — note it clearly). Group by domain under `utils/<domain>/`.
 
 [[hooks]] · [[seo-metadata]] · [[smooth-scroll]]
 
+## `lib/signup-receipt.ts` — added 2026-12-23
+`saveReceipt({ full, id })`, `rawReceipt()`, `parseReceipt(raw)`: hands the Prescreen sign-up outcome to `/waitlist` through sessionStorage. No email or other personal data.
+
 ## `lib/lead-sheet.ts` — added 2026-12-01
 The site's only lead channel (static export, no server). `SHEETS_URL` (public Google Apps Script Web App), `sendToSheet(payload)` (GET image beacon + no-cors `keepalive` POST, fire-and-forget; the POST survives the page unloading), `SHEET_SEND_GRACE_MS` (400 ms — wait this long after sending before a download or navigation), `emailError(value)` (required + well formed; any domain accepted since 2026-12-01). Used by `TrialForm` and `OrbMenu`; always include `source` and `stage` in the payload. Deck leads (`source: "capabilities-deck"`) land in the sheet's `Deck Downloads` tab, the rest in the first tab — see [[lead-sheet]]. **2026-12-21:** `fetchCreatorSlots()` reads `?action=slots` (`{ data: { taken, cap } }`, checked with zod, 6 s timeout) for the Prescreen counter; `null` on any failure, so callers show no number.
 

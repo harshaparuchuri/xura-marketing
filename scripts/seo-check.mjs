@@ -62,7 +62,7 @@ const routes = new Set(files.map(routeOf));
 // /trial is a form page; /bootcamp is the page that ranks for that intent.
 // /pulse/creators is the VHS design test for the creator page; /prescreen is
 // the page that ranks for creator searches.
-const NOINDEX = new Set(["/trial", "/pulse/creators"]);
+const NOINDEX = new Set(["/trial", "/pulse/creators", "/waitlist"]);
 const seen = { title: new Map(), description: new Map() };
 const results = [];
 

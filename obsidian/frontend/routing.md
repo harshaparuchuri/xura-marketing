@@ -99,6 +99,7 @@ Each route exports `metadata` via the shared generator — see [[seo-metadata]].
 
 [[system-overview]] · [[component-conventions]] · [[new-page]]
 
+| `/waitlist` | `src/app/waitlist/page.tsx` | **New 2026-12-23.** `views/waitlist.tsx` → `WaitlistView`: success page after the Prescreen sign-up. Noindex, standalone, not in the sitemap. |
 | `/prescreen`, `/prescreen/thumbnail-tester`, `/prescreen/guides`, `/prescreen/guides/[slug]` | `src/app/prescreen/…` | **New 2026-12-21.** `views/prescreen.tsx` → `PreScreenView` (the creator landing page, moved from `/pulse/creators/screening-room`, which was removed); `views/prescreen-thumbnail-tester.tsx` → `PreScreenThumbnailTesterView`; `views/prescreen-guides.tsx` → `PreScreenGuidesView` / `PreScreenGuideView` (static params from `PRESCREEN_GUIDES`). Standalone (`STANDALONE_PATHS`), indexable, in the sitemap. Sub-pages use `PreScreenShell`. The VHS test design stays at `/pulse/creators` (noindex, in `NOINDEX`). |
 | `/use-cases`, `/use-cases/[slug]`, `/compare/[slug]` | `src/app/use-cases/…`, `src/app/compare/[slug]/page.tsx` | `views/content-pages.tsx` (ADR-0046): `UseCasesIndexView`, `UseCaseView`, `CompareView`. Copy in `data/use-cases.ts` and `data/compare.ts`; static params from those arrays; all in the sitemap. |
 
