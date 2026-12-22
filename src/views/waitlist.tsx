@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { PreScreenLogo } from "@/components/brand/prescreen-logo";
 import { FlowField } from "@/components/graphics/flow-field";
-import { ScreeningResources } from "@/components/sections/creators/screening/screening-resources";
 import { WaitlistStatus } from "@/components/sections/creators/waitlist/waitlist-status";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { WAITLIST } from "@/data/waitlist";
@@ -10,7 +9,8 @@ import { WAITLIST } from "@/data/waitlist";
 /**
  * `/waitlist`: the success page after the Prescreen sign-up (owner
  * 2026-12-23). Prescreen's violet dark look, standalone, noindex: a
- * confirmation band with what happens next, then the free creator tools.
+ * confirmation band with what happens next, and nothing else to click away to
+ * (owner: no guides or tools here; those stay on `/prescreen`).
  */
 export const WaitlistView = () => (
   <div
@@ -38,9 +38,6 @@ export const WaitlistView = () => (
           </Link>
         </div>
       </section>
-      <div className="pt-16 md:pt-20">
-        <ScreeningResources />
-      </div>
     </main>
     <SiteFooter minimal />
   </div>

@@ -11,7 +11,7 @@ This is a human-curated log — not a mirror of `git log`.
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
 ## 2026-12-23 — /waitlist: success page after the Prescreen sign-up
-- New route **`/waitlist`** (noindex, standalone, not in the sitemap; added to `NOINDEX` and `STANDALONE_PATHS`): "You're on the list.", what happens next, and the free creator tools. The Prescreen form goes there after sending the lead (`router.push`, so the request isn't cut off).
+- New route **`/waitlist`** (noindex, standalone, not in the sitemap; added to `NOINDEX` and `STANDALONE_PATHS`): "You're on the list." and what happens next (no guides or tools: owner, they distract here). The Prescreen form goes there after sending the lead (`router.push`, so the request isn't cut off).
 - Copy follows the outcome: a free-report slot (12 hours), the next batch, or neutral text on a direct visit. The outcome and video id travel in this tab's sessionStorage (`lib/signup-receipt.ts`), never the URL.
 - New: `views/waitlist.tsx`, `sections/creators/waitlist/waitlist-status.tsx`, `data/waitlist.ts`. The VHS test form (`/pulse/creators`) is unchanged.
 
