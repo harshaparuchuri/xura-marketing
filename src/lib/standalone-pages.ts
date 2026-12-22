@@ -6,7 +6,7 @@
 /** Attribute a standalone view sets on its wrapper; `SiteWidgets` hides when it is present. */
 export const STANDALONE_MARKER = "data-standalone-page";
 
-export const STANDALONE_PATHS = ["/pulse/creators", "/prescreen"] as const;
+export const STANDALONE_PATHS = ["/pulse/creators", "/prescreen", "/waitlist"] as const;
 
 /** True when `pathname` is (or is inside) a standalone page. Trailing slashes are ignored. */
 export function isStandalonePage(pathname: string | null): boolean {
