@@ -10,6 +10,9 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-23 — Prescreen form: full page load to /waitlist
+- The form now opens `/waitlist` with `window.location.assign` after `SHEET_SEND_GRACE_MS`, instead of `router.push`. The Google Ads "Sign-up" conversion counts page loads of `/waitlist`, and a client-side route change may not register as one. The lead's `keepalive` POST survives the navigation.
+
 ## 2026-12-23 — /waitlist: grain and grid back in the background
 - Owner: keep the film grain and field pattern here too. `FlowField` has a `glow` prop using a new texture, `field-violet-glow.webp` (one soft light, same palette, grain and folds as the bands). Replaces the plain CSS `glow-violet` utility and its `--raw-rgb-violet-600` token, both removed.
 
