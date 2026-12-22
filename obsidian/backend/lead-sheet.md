@@ -34,7 +34,7 @@ Apps Script Web App bound to the **"Xura Waitlist"** Google Sheet.
 > Rows with a `videoUrl` were promised a free 3-moment teaser by email within
 > 48 hours: someone must run those and reply.
 >
-> **2026-12-21, Pre-Screen page (`/prescreen`):** the offer is now a
+> **2026-12-21, Prescreen page (`/prescreen`):** the offer is now a
 > **free full report on a posted video within 12 hours** (first 100 videos). Step 1 sends
 > `stage: "video"` with `videoUrl` (clean watch URL), `owner: "yes"` and, since the full form (2026-12-21), the required `channel` (clean channel URL) plus the optional answers in the same row (no `price` or `freeTest` from this page) (the creator ticked
 > "it's my channel"); add an `owner` header too. Before running a video, check the channel
@@ -73,9 +73,9 @@ history. What changed:
 
 - Creator sign-ups (`source: "pulse-creators"`) go to their own **Creator Waitlist**
   tab with their own columns (video link, my-channel tick, channel, ideal viewer,
-  size, niche, headache, price, UTM; the Pre-Screen form no longer sends size,
+  size, niche, headache, price, UTM; the Prescreen form no longer sends size,
   niche or price). Stages there are `email → video → details`.
-- `GET ?action=slots` returns `{"data":{"taken":N,"cap":50}}` for the Pre-Screen
+- `GET ?action=slots` returns `{"data":{"taken":N,"cap":50}}` for the Prescreen
   counter: rows on the creator tab with a Video URL and My Channel = yes. One
   free report per email (a repeat sign-up updates the same row). Cached for 60 s,
   cleared on every creator sign-up. `CREATOR_CAP` must match `FREE_REPORTS.cap`
@@ -97,9 +97,9 @@ history. What changed:
  * - Capabilities deck (source "capabilities-deck") → "Deck Downloads" tab.
  *   One row per email; a repeat download refreshes the Timestamp and Page
  *   and adds 1 to Downloads.
- * - Pre-Screen (source "pulse-creators") → "Creator Waitlist" tab. One row per
+ * - Prescreen (source "pulse-creators") → "Creator Waitlist" tab. One row per
  *   email; Stage only moves forward (email → video → details).
- * - GET ?action=slots → { data: { taken, cap } } for the Pre-Screen counter.
+ * - GET ?action=slots → { data: { taken, cap } } for the Prescreen counter.
  *
  * Columns are found by header name and any missing header is added at the
  * end, so column order doesn't matter.
@@ -133,7 +133,7 @@ var CREATOR_FIELDS = {
   niche: 'Niche',
   pain: 'Biggest Headache',
   price: 'Would Pay',
-  freeTest: 'Pre-screen Next',
+  freeTest: 'Prescreen Next',
   utm_source: 'UTM Source',
   utm_medium: 'UTM Medium',
   utm_campaign: 'UTM Campaign',
@@ -146,7 +146,7 @@ var DECK_SOURCE = 'capabilities-deck';
 var DECK_TAB = 'Deck Downloads';
 var CREATOR_SOURCE = 'pulse-creators';
 var CREATOR_TAB = 'Creator Waitlist';
-// Free Pre-Screen reports on offer. Keep equal to FREE_REPORTS.cap on the site.
+// Free Prescreen reports on offer. Keep equal to FREE_REPORTS.cap on the site.
 var CREATOR_CAP = 50;
 var SLOTS_CACHE_KEY = 'creator-slots';
 var DATE_FORMAT = 'dd mmm yyyy, h:mm am/pm "IST"';
@@ -244,7 +244,7 @@ function handle_(data) {
   }
 }
 
-/** Free Pre-Screen reports taken: creator rows with a video link and the my-channel tick. */
+/** Free Prescreen reports taken: creator rows with a video link and the my-channel tick. */
 function slots_() {
   var cache = CacheService.getScriptCache();
   var hit = cache.get(SLOTS_CACHE_KEY);

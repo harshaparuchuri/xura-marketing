@@ -108,7 +108,7 @@ const CheckCard = () => {
         viewBox={`0 0 ${W} ${H}`}
         className="mt-4 h-auto w-full"
         role="img"
-        aria-label="Illustration: the Pre-Screen retention curve and a YouTube Studio retention curve for the sample video follow each other closely, both ending in the mid-50s percent."
+        aria-label="Illustration: the Prescreen retention curve and a YouTube Studio retention curve for the sample video follow each other closely, both ending in the mid-50s percent."
       >
         {[1, 0.7, 0.4].map((r) => (
           <line

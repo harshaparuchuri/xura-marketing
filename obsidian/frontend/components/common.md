@@ -219,6 +219,6 @@ Client wrapper in the root layout around `AiHelpAgent` and `MobileDeckPrompt`. R
 | Export | Role |
 |--------|------|
 | `XuraLogo` (`logo.tsx`) | Xura mark (the supplied PNG) + "Xura AI" wordmark; `markOnly` for the mark alone. |
-| `PreScreenLogo` (`pre-screen-logo.tsx`) | **Rewritten 2026-12-21 (type only, no icon).** The wordmark "Xura prescreen": "Xura" medium, "prescreen" black lowercase on a scrub bar (`bg-sr-hot` under "pre" with a playhead knob, a faint `currentColor` track under "screen"); screen readers get "Xura Pre-Screen". All sizes in `em`: size it with `text-*`. Needs a `.theme-sr` scope. The old `PreScreenMark` and the route favicon `icon.svg` were removed (the page uses the Xura favicon). |
+| `PreScreenLogo` (`prescreen-logo.tsx`) | **Rewritten 2026-12-21 (type only, no icon).** The wordmark "Xura prescreen": "Xura" medium, "prescreen" black lowercase on a scrub bar (`bg-sr-hot` under "pre" with a playhead knob, a faint `currentColor` track under "screen"); screen readers get "Xura Prescreen". All sizes in `em`: size it with `text-*`. Needs a `.theme-sr` scope. The old `PreScreenMark` and the route favicon `icon.svg` were removed (the page uses the Xura favicon). |
 
-Brand rules (logo use, colour, type, voice): the "Pre-Screen brand" Design System artifact. See [[decisions-log]].
+Brand rules (logo use, colour, type, voice): the "Prescreen brand" Design System artifact. See [[decisions-log]].

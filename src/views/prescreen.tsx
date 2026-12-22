@@ -16,7 +16,7 @@ import { ScreeningThumbnails } from "@/components/sections/creators/screening/sc
 import { StickyJoin } from "@/components/sections/creators/screening/sticky-join";
 
 /**
- * Pre-Screen (creator product on Xura Pulse), "Screening Room" design
+ * Prescreen (creator product on Xura Pulse), "Screening Room" design
  * (`/prescreen`, indexable since 2026-12-21). Built around the free-report offer: paste a
  * posted video, get the report in 48 hours, check it against YouTube Studio. In
  * Xura's styling, dark throughout (owner, 2026-12-20): Figtree light display
@@ -30,7 +30,7 @@ const JSON_LD = [
   getPreScreenStructuredData(),
   getBreadcrumbStructuredData([
     { name: "Home", path: "" },
-    { name: "Pre-Screen", path: "/prescreen" },
+    { name: "Prescreen", path: "/prescreen" },
   ]),
 ];
 

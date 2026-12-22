@@ -1,12 +1,12 @@
 import Link from "next/link";
 
-import { PreScreenLogo } from "@/components/brand/pre-screen-logo";
+import { PreScreenLogo } from "@/components/brand/prescreen-logo";
 import { SiteFooter } from "@/components/sections/site-footer";
 
 /**
- * Frame for the Pre-Screen sub-pages (thumbnail tester, guides): the same
+ * Frame for the Prescreen sub-pages (thumbnail tester, guides): the same
  * violet, dark, standalone page as /prescreen, with the wordmark (linking home)
- * and one "Pre-screen a video" pill in the header, then the main site footer.
+ * and one "Prescreen a video" pill in the header, then the main site footer.
  */
 export const PreScreenShell = ({ children }: { children: React.ReactNode }) => (
   <div
@@ -16,7 +16,7 @@ export const PreScreenShell = ({ children }: { children: React.ReactNode }) => (
     <header className="shell flex items-center justify-between gap-4 py-6">
       <Link
         href="/prescreen"
-        aria-label="Xura Pre-Screen home"
+        aria-label="Xura Prescreen home"
         className="text-background"
       >
         <PreScreenLogo className="text-xl sm:text-2xl" />
@@ -25,7 +25,7 @@ export const PreScreenShell = ({ children }: { children: React.ReactNode }) => (
         href="/prescreen#screening-cta"
         className="pill pill-inverse shrink-0"
       >
-        Pre-screen a video
+        Prescreen a video
       </Link>
     </header>
     <main id="main">{children}</main>

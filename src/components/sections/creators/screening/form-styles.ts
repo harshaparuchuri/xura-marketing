@@ -1,4 +1,4 @@
-/** Shared Pre-Screen form classes (tokens only), for the hero link field and the full sign-up. */
+/** Shared Prescreen form classes (tokens only), for the hero link field and the full sign-up. */
 export const FORM = {
   field:
     "w-full rounded-full border border-sr-card-edge bg-sr-card px-5 py-3 text-base text-sr-ink placeholder:text-sr-dim focus:border-sr-ink focus:outline-none transition-colors duration-[var(--duration-fast)] ease-entrance",

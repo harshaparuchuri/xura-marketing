@@ -10,6 +10,10 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-21 — Prescreen: one word, hero button top right
+- Renamed **Pre-Screen → Prescreen** (and "pre-screen" → "prescreen") across the site: titles ("Prescreen: test your YouTube video before you post"), copy, buttons, FAQ, guides, structured data, screen-reader text; the VHS test page too. `brand/pre-screen-logo.tsx` → `brand/prescreen-logo.tsx`.
+- Hero: no text box and no centre button. The page's primary CTA "Prescreen my video" (`HeroCta`) sits top right of the header; it scrolls to the closing heading and focuses the form's video field (`use-signup-handoff.ts` replaces `use-pasted-video.ts`; `HeroLinkForm` removed). `seo-check`: 37 pages, no errors.
+
 ## 2026-12-21 — Pre-Screen at /prescreen: SEO, free thumbnail tester, guides
 - **Route:** the creator page moved to **`/prescreen`** (indexable, sitemap, canonical); `/pulse/creators/screening-room` removed; `/pulse/creators` (VHS test) stays noindex and is now listed in `NOINDEX` (it was failing `seo-check`). `views/pulse-creators-screening.tsx` → `views/prescreen.tsx` (`PreScreenView`).
 - **On-page SEO:** title "Pre-Screen: test your YouTube video before you post", new description, `getPreScreenStructuredData()` (SoftwareApplication, free first pre-screen offer) + breadcrumb, headings "Why viewers leave, moment by moment", "Which YouTube thumbnail gets the click?", "Questions creators ask", and two new FAQs.

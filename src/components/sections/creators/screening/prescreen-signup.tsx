@@ -10,7 +10,7 @@ import {
   PRE_SCREEN_FORM,
 } from "@/data/pulse-creators";
 import { takeFreeSlot, useFreeSlots } from "@/hooks/use-free-slots";
-import { usePastedVideo } from "@/hooks/use-pasted-video";
+import { useSignupRequests } from "@/hooks/use-signup-handoff";
 import { trackEvent } from "@/lib/analytics";
 import { emailError, sendToSheet } from "@/lib/lead-sheet";
 import {
@@ -22,18 +22,18 @@ import {
 } from "@/utils/youtube";
 
 /**
- * The full Pre-Screen sign-up, shown whole in the closing band (owner
+ * The full Prescreen sign-up, shown whole in the closing band (owner
  * 2026-12-21: no popup, no hidden steps), in two columns on wider screens:
  * required on the left (video link, email, channel, "it's my channel"),
  * optional on the right: "Who should watch it?" (the ideal viewer the synthetic
  * audience is built from; blank = the channel's own viewers), and the
  * `PRE_SCREEN_FORM.questions` chips (no visible "optional" heading and no
- * "pre-screen my next video" box since 2026-12-21). One submit sends one lead row
+ * "prescreen my next video" box since 2026-12-21). One submit sends one lead row
  * (`stage: "video"`) and takes a free-report slot; once the slots are gone the
  * same form joins the next batch.
  *
- * A link pasted in the hero (`usePastedVideo`) is prefilled here and the
- * email field takes focus. Every row carries `source`, `placement` and `utm_*`.
+ * The hero button (`HeroCta` → `useSignupRequests`) scrolls here; the video
+ * link field then takes focus and the lead records `placement: "hero"`. Every row carries `source`, `placement` and `utm_*`.
  */
 type Choices = Partial<Record<ChoiceField["name"], string>>;
 type Field = "video" | "email" | "channel" | "owner";
@@ -53,9 +53,10 @@ function utmParams(): Record<string, string> {
 export const PreScreenSignup = ({ privacy }: { privacy: string }) => {
   const uid = useId();
   const copy = PRE_SCREEN_FORM;
-  const pasted = usePastedVideo();
+  const handoffs = useSignupRequests();
   const slots = useFreeSlots();
   const emailRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLInputElement>(null);
 
   const [videoUrl, setVideoUrl] = useState("");
   const [email, setEmail] = useState("");
@@ -75,17 +76,15 @@ export const PreScreenSignup = ({ privacy }: { privacy: string }) => {
   const [via, setVia] = useState("sign-off");
 
   useEffect(() => {
-    if (!pasted.n) return;
-    setVideoUrl(pasted.url);
+    if (!handoffs) return;
     setVia("hero");
-    setErrors((e) => ({ ...e, video: "" }));
     // After the hero's scroll has started; focusing straight away would jump the page.
     const t = window.setTimeout(
-      () => emailRef.current?.focus({ preventScroll: true }),
+      () => videoRef.current?.focus({ preventScroll: true }),
       600,
     );
     return () => window.clearTimeout(t);
-  }, [pasted]);
+  }, [handoffs]);
 
   const check: Record<Exclude<Field, "owner">, (v: string) => string> = {
     video: youtubeUrlError,
@@ -188,15 +187,19 @@ export const PreScreenSignup = ({ privacy }: { privacy: string }) => {
     <form
       onSubmit={submit}
       noValidate
-      aria-label="Pre-screen a video"
+      aria-label="Prescreen a video"
       className="grid gap-6 rounded-3xl border border-sr-card-edge bg-sr-card/80 p-5 text-left backdrop-blur sm:p-7 md:grid-cols-2 md:gap-8"
     >
       <fieldset className="flex flex-col gap-3">
         <legend className="sr-only">{copy.requiredLegend}</legend>
-        {text("video", copy.videoLabel, videoUrl, setVideoUrl, {
-          type: "url",
-          placeholder: copy.videoPlaceholder,
-        })}
+        {text(
+          "video",
+          copy.videoLabel,
+          videoUrl,
+          setVideoUrl,
+          { type: "url", placeholder: copy.videoPlaceholder },
+          videoRef,
+        )}
         {text(
           "email",
           copy.emailLabel,
