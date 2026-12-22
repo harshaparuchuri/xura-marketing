@@ -58,7 +58,7 @@ export const PreScreenView = () => (
       <ScreeningResources />
     </main>
     <ScreeningCta />
-    <SiteFooter />
+    <SiteFooter minimal />
     <StickyJoin afterId="hero-join" targetId="join" anchorId="screening-cta" />
   </div>
 );

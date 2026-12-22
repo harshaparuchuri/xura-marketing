@@ -10,6 +10,9 @@ This is a human-curated log — not a mirror of `git log`.
 
 > Note: entries for 2026-11-16 were appended at the end of this file during that session.
 
+## 2026-12-22 — Prescreen: minimal footer
+- `SiteFooter` has a `minimal` prop: the "Xura AI" wordmark, Privacy / Contact / Cookie settings, and the legal line; no link columns, blurb or buttons. Used on `/prescreen` and its sub-pages (`PreScreenShell`: thumbnail tester, guides). Every other page keeps the full footer.
+
 ## 2026-12-22 — Prescreen: any YouTube video, Shorts included
 - Copy (owner): the free prescreen is open to upcoming and posted videos, long or Short. Changed the hero sub, step 1, the video field label ("Link to your YouTube video") and the FAQ "Should I test a new video or one I've already posted?". "Check us against your own analytics" stays as the reason to try a posted one first.
 - FAQ "Does it work for Shorts?" became "Does it work for Instagram Reels or TikTok?": YouTube videos and Shorts now, Reels and TikTok next. Copy only; the form already accepted Shorts and unlisted links, and still takes YouTube links only.
